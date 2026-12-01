@@ -81,6 +81,22 @@ and Camera. Its accessible description includes the illustrated annotation timin
 
 ## Keeping the site in sync with the app
 
+### Next-release preview
+
+The homepage's `#next-release` section and the next-release sections in
+`docs-editor.html` and `docs-studio.html` highlight the screenshot annotation
+overhaul, multi-clip Studio editing, and video plans on Windows and macOS.
+They are based on the app repository's root, Windows, and Agent **Unreleased**
+changelogs, reviewed on December 1, 2026. No release version or date is assumed.
+The existing hero mockups, gallery, launch video, and interactive simulator are
+not demonstrations of the new workflows; the release illustrations are labeled
+as concepts. Agent functionality is documented upstream; this website change
+does not add or expose any Agent API capability.
+
+Before publishing launch messaging, confirm the shipped version and platform
+availability, replace the coming-next labels, and capture current app imagery.
+Keep the existing 2.3.0 availability statements separate until then.
+
 When a new Tiny Clips release ships, check:
 
 - **Feature lists** in the Highlights, Features, and FAQ sections of `site/index.html`.

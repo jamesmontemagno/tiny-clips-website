@@ -85,6 +85,8 @@
             <p class="docs-toc-title">On this page</p>
             <ul>
               <li><a href="#start">Start a Studio recording</a></li>
+              <li><a href="#multi-clip">Next release: multi-clip editing</a></li>
+              <li><a href="#plan">Next release: plan a video</a></li>
               <li><a href="#look">Set the look</a></li>
               <li><a href="#timeline">Zooms, scenes, cuts, and speed</a></li>
               <li><a href="#annotate">Annotations</a></li>
@@ -99,6 +101,7 @@
           <h1 class="legal-title">Studio</h1>
           <p class="doc-lead">Record now and choose the look afterward. Studio keeps your screen and camera as separate layers you can keep editing.</p>
           <p class="doc-note"><strong>Studio is included in Tiny Clips 2.3.0.</strong> It's on by default unless you turned it off, and your choice is kept. Change it in <strong>Settings → Studio</strong>. Your projects are kept either way.</p>
+          <p class="doc-note"><strong>Coming next on Windows and macOS:</strong> <a href="#multi-clip">multi-clip editing</a> and <a href="#plan">video plans</a>. Those two sections describe unreleased work, not the current store version.</p>
 
           <h2 id="start">Start a Studio recording</h2>
           <figure class="doc-figure">
@@ -116,6 +119,24 @@
             <li><strong>Windows.</strong> Choose the <strong>Studio</strong> tile in the tray popup.</li>
           </ul>
           <p>When you stop recording, the Studio editor opens. Record Video and its shortcut always make a standard recording.</p>
+
+          <h2 id="multi-clip">Next release: multi-clip editing</h2>
+          <p>Assemble video files, Clips Library videos, and new recording segments in one timeline. Add at the end or insert at the playhead, then split, trim, reorder, or remove clips without changing the originals. Linked Studio recordings retain their editable layers, and timeline changes can be undone.</p>
+          <p>At each join, choose <strong>Cut</strong>, <strong>Fade Through Black</strong>, <strong>Fade Through White</strong>, or <strong>Cross-Dissolve</strong>. Color fades keep the timing unchanged. A cross-dissolve blends picture and sound and shortens the project by up to half a second; short clips use shorter transitions.</p>
+          <p>Copy and paste Studio annotations between clips, projects, and open editor windows. A paste starts at the destination playhead and preserves its styling and playback duration across speed changes, within the destination clip's bounds.</p>
+          <p>New projects start on a 1920 × 1080 canvas, with presets and custom dimensions available in the editor. Older projects keep their framing until you change it. Existing single-recording projects stay in the older format until a timeline operation converts them; a portable saved project includes the media needed to reopen the edit.</p>
+
+          <h2 id="plan">Next release: plan a video</h2>
+          <p>The Studio entry in the menu bar or tray, and its shortcut, will ask <strong>How do you want to start?</strong> Choose <strong>Record now</strong>, <strong>Plan a video</strong>, <strong>Start from a template</strong>, or <strong>Continue a planned project</strong>. You can skip the chooser and restore it later with <strong>Ask how to start Studio</strong> in Settings → Studio.</p>
+          <ol class="doc-steps">
+            <li><strong>Build your storyboard.</strong> Add segments with a title, notes, a script, capture choices, and a layout. Reorder or remove segments with undo. Start blank or use <strong>Basic video</strong>, <strong>Tutorial</strong>, or <strong>Feature announcement</strong>.</li>
+            <li><strong>Record when you're ready, in any order.</strong> Choose <strong>Record Segment</strong> on macOS or <strong>Record</strong> on Windows. The guided flow asks you to choose a window when needed and shows the segment script in the teleprompter, even if your usual teleprompter setting is off. The teleprompter is never recorded, and segment choices do not change your recording defaults.</li>
+            <li><strong>Mix screen and camera-only segments.</strong> Basic video pairs a camera-only Intro and Outro with a Demo Recording. Camera-only capture is offered inside plans and asks you to confirm the camera and microphone each time, without recording the screen. You can also import a video file or a Clips Library video into a segment.</li>
+            <li><strong>Choose the right take.</strong> Each recording or import becomes a take. The newest is selected for the video; previous takes stay available. Switch the selected take, or permanently delete one after confirming. Skip or leave a segment out without deleting it, then include it again later.</li>
+            <li><strong>Reuse the plan.</strong> Save your own templates or import and export a <code>.tinyclips-plan.json</code> file. <strong>Create Plan from Timeline</strong> turns an existing edit into a storyboard.</li>
+          </ol>
+          <p>A plan with nothing recorded has no preview or export until its first take. Collapse the timeline and editor controls to make room for planning, and resize the Plan sidebar to fit your script.</p>
+          <p>These workflows are described in both platform changelogs under Unreleased. No release date or version has been announced. Agent Control also gains scoped <code>studio.timeline.*</code> and <code>studio.plan.*</code> commands; it stays opt-in, with permissions and sensitive-action approvals. See the app repository's <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/docs/agent-integration.md">agent integration guide</a> for command-specific behavior.</p>
 
           <h2 id="look">Set the look</h2>
           <figure class="doc-figure">
