@@ -375,9 +375,9 @@ test.describe('pages', () => {
         await expect(hero).toHaveCSS('background-color', theme === 'dark' ? 'rgb(8, 13, 25)' : 'rgb(243, 246, 252)');
         await expect(page.getByRole('heading', { name: 'From quick capture to clear demo.' })).toBeVisible();
         await expect(hero.locator('.studio-version-pill')).toHaveText(
-          /^\s*Coming next: annotation overhaul \+ Studio plans ↗\s*$/
+          /^\s*What's new in Tiny Clips ↗\s*$/
         );
-        await expect(hero.locator('.studio-version-pill')).toHaveAttribute('href', '#coming-next');
+        await expect(hero.locator('.studio-version-pill')).toHaveAttribute('href', './whatsnew.html');
         await expect(hero.locator('.hero-capture-types')).toContainText('Screenshots');
         await expect(hero.locator('.hero-capture-types')).toContainText('Recordings');
         await expect(hero.locator('.hero-capture-types')).toContainText('GIFs');

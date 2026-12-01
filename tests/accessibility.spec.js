@@ -21,6 +21,7 @@ for (const theme of ['light', 'dark']) {
 
       for (const path of [
         '/index.html',
+        '/whatsnew.html',
         '/docs.html',
         '/docs-capture.html',
         '/docs-editor.html',
