@@ -20,6 +20,68 @@ const gotoHome = async (page) => {
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
 };
 
+test.describe('next-release preview', () => {
+  for (const theme of ['light', 'dark']) {
+    for (const width of [320, 1440]) {
+      test(`separates upcoming workflows from current downloads in ${theme} at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.addInitScript((value) => localStorage.setItem('tiny-clips-theme', value), theme);
+        await gotoHome(page);
+        await page.locator('.release-teaser a').click();
+        const preview = page.getByRole('region', { name: 'Explain the detail. Tell the whole story.' });
+        await expect(preview).toBeInViewport();
+        await expect(preview).toContainText('Coming in the next release · Windows and macOS');
+        await expect(preview).toContainText('not a feature list for the current store downloads');
+        await expect(preview).toContainText('No release date or version announced yet');
+        await expect(preview.getByRole('article')).toHaveCount(2);
+        await expect(preview.getByRole('heading', { level: 4 })).toHaveText([
+          'Multi-clip editing',
+          'Plan a video before you record',
+        ]);
+        for (const figure of await preview.locator('figure').all()) {
+          await expect(figure.getByRole('img')).toHaveAccessibleName(/^Illustration/);
+          await expect(figure.locator('figcaption')).toContainText(/not .*app screenshot/);
+          const box = await figure.boundingBox();
+          expect(box.x).toBeGreaterThanOrEqual(0);
+          expect(box.x + box.width).toBeLessThanOrEqual(width);
+          const clippedText = await figure.locator('svg').evaluate((svg) => {
+            const bounds = svg.getBoundingClientRect();
+            return [...svg.querySelectorAll('text')].filter((text) => {
+              const label = text.getBoundingClientRect();
+              return label.left < bounds.left || label.right > bounds.right;
+            }).length;
+          });
+          expect(clippedText).toBe(0);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      });
+    }
+  }
+
+  test('links to clearly labeled editor and Studio release guides from the keyboard', async ({ page }) => {
+    await gotoHome(page);
+    const annotations = page.getByRole('link', { name: 'Explore the annotation overhaul' });
+    await annotations.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/docs-editor\.html#next-release$/);
+    await expect(page.locator('.doc-note').first()).toContainText('not part of the current store release');
+    await expect(page.getByRole('heading', { name: 'Next release: annotation overhaul' })).toBeVisible();
+    await expect(page.locator('article')).toContainText('Windows live previews approximate');
+
+    await gotoHome(page);
+    await page.getByRole('link', { name: "Explore what's next for Studio" }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/docs-studio\.html#multi-clip$/);
+    await expect(page.locator('.doc-note').last()).toContainText('unreleased work, not the current store version');
+    await page
+      .getByRole('navigation', { name: 'On this page' })
+      .getByRole('link', { name: 'Next release: plan a video' })
+      .click();
+    await expect(page).toHaveURL(/#plan$/);
+    await expect(page.locator('article')).toContainText('no preview or export until its first take');
+  });
+});
+
 test.describe('Agent Control setup page', () => {
   const body = async (page) => (await page.locator('body').textContent()).replace(/\s+/g, ' ');
 

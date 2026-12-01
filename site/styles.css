@@ -4012,6 +4012,75 @@ p a,
 }
 
 /* -------------------------------------------------------------------------
+   Next-release preview
+   ------------------------------------------------------------------------- */
+
+.release-teaser {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.release-preview {
+  border-block: 1px solid var(--border);
+  background: var(--bg-2);
+}
+
+.release-status {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.release-feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: 2rem;
+}
+
+.release-feature + .release-feature {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.release-feature-copy h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.release-feature-copy h4 {
+  margin-block: 1.25rem 0.4rem;
+}
+
+.release-feature-copy p {
+  color: var(--text-2);
+}
+
+.release-feature-copy .btn {
+  margin-top: 1.25rem;
+}
+
+.release-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.release-source {
+  margin-top: 1.5rem;
+  color: var(--text-3);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .release-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* -------------------------------------------------------------------------
    Install
    ------------------------------------------------------------------------- */
 
