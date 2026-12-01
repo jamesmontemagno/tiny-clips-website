@@ -91,6 +91,19 @@ When a new Tiny Clips release ships, check:
 - **Documentation**: feature behavior, labels, and shortcuts in `site/docs-*.html` against the app's changelogs and in-app Guide.
 - `lastmod` dates in `site/sitemap.xml`.
 
+The landing page's `#coming-next` preview is based on the **Unreleased** sections of
+the app's [macOS changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md#unreleased)
+and [Windows changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md#unreleased).
+Keep it labeled as upcoming until the features ship; then refresh the hero announcement and availability copy.
+The annotation and Studio visuals are theme-aware illustrations, not app screenshots.
+
+Suggested launch assets (not yet present):
+
+- Matching Windows and macOS screenshot-editor captures showing a bent Tapered arrow, a pointer, and the new inspector controls.
+- A short, captioned annotation demo: draw an arrow, bend it, change opacity, and place a pointer.
+- A Studio screenshot showing the Plan sidebar with scripts and alternate takes alongside a multi-clip timeline.
+- A short, captioned Studio walkthrough: start from a template, record or import segments, choose a take, reorder clips, and export.
+
 ## Deployment
 
 The website is deployed with GitHub Pages from this repository using the workflow in

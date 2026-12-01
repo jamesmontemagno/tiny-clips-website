@@ -4012,6 +4012,263 @@ p a,
 }
 
 /* -------------------------------------------------------------------------
+   Upcoming release
+   ------------------------------------------------------------------------- */
+
+.release-teaser {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.release-teaser:hover {
+  text-decoration: underline;
+}
+
+.release-preview {
+  scroll-margin-top: 6rem;
+  background: var(--bg-2);
+}
+
+.release-kicker {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.release-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.release-copy h3 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.release-copy h4 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1rem;
+}
+
+.release-copy p:not(.release-kicker),
+.release-copy li {
+  color: var(--text-2);
+}
+
+.release-copy ul {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding-left: 1.2rem;
+}
+
+.release-copy strong {
+  color: var(--text);
+}
+
+.release-visual {
+  min-width: 0;
+  margin: 0;
+}
+
+.annotation-preview,
+.plan-preview {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+
+.release-window-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.annotation-stage {
+  margin: 1rem;
+  border-radius: var(--r-sm);
+  background: var(--accent-soft);
+}
+
+.annotation-stage svg {
+  display: block;
+  width: 100%;
+}
+
+.preview-paper {
+  fill: var(--surface);
+  stroke: var(--border);
+}
+
+.preview-svg-title {
+  fill: var(--text);
+  font: 600 18px var(--font);
+}
+
+.preview-placeholder {
+  stroke: var(--border);
+  stroke-width: 7px;
+  stroke-linecap: round;
+}
+
+.preview-target {
+  fill: var(--surface-2);
+  stroke: var(--accent);
+}
+
+.preview-svg-label {
+  fill: var(--accent);
+  font: 600 14px var(--font);
+}
+
+.preview-arrow {
+  fill: var(--accent);
+  opacity: 0.8;
+}
+
+.preview-ink {
+  stroke: var(--accent-2);
+  stroke-width: 4px;
+  stroke-linecap: round;
+}
+
+.preview-handle,
+.preview-pointer {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 2px;
+}
+
+.preview-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0 1rem 1.25rem;
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.preview-settings strong {
+  display: block;
+  color: var(--text);
+}
+
+.release-visual figcaption,
+.release-source {
+  margin-top: 1rem;
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.plan-storyboard {
+  padding: 1.25rem;
+}
+
+.plan-segments {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-segments li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: 0.85rem;
+}
+
+.plan-segments li > span {
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.plan-segments small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--text-2);
+}
+
+.plan-segments b {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+.plan-segments .plan-current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.plan-script {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.plan-timeline {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.75rem;
+}
+
+.plan-timeline > div {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0.6rem 0;
+}
+
+.plan-timeline b {
+  flex: 1;
+  padding: 0.65rem 0.3rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--accent);
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .release-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 390px) {
+  .plan-storyboard {
+    padding: 0.85rem;
+  }
+
+  .plan-segments li {
+    flex-wrap: wrap;
+  }
+}
+
+/* -------------------------------------------------------------------------
    Install
    ------------------------------------------------------------------------- */
 
