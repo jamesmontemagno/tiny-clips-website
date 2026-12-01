@@ -99,6 +99,8 @@ and [Windows changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/
 Keep 2.4 and its homepage feature entries labeled as upcoming until the features ship.
 Then update the status and release details on both pages; don't imply store availability before release.
 Historical highlights summarize the major-version release family rather than every patch, and retain platform-specific limitations.
+The release page uses five labeled inline SVG product illustrations: annotation tools, video plans, Studio projects, local captions and permissions, and the editable capture workflow.
+They reuse the documentation's `--mock-*` theme tokens, stay readable on mobile, and are explicitly identified as illustrations rather than app screenshots.
 
 Suggested launch assets (not yet present):
 

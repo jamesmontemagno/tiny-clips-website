@@ -4021,26 +4021,46 @@ p a,
    Release history
    ------------------------------------------------------------------------- */
 
+.legal-content.release-history {
+  max-width: 64rem;
+}
+
+.release-intro {
+  max-width: 42rem;
+}
+
 .release-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin: 1.5rem 0 2.5rem;
+  gap: 0.5rem;
+  margin: 1.75rem 0 2.5rem;
   padding: 0;
   list-style: none;
 }
 
 .release-nav a {
   display: inline-block;
-  padding: 0.5rem 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
   color: var(--accent);
   font-weight: 600;
 }
 
+.release-nav a:hover {
+  background: var(--surface-2);
+}
+
 .release-entry {
-  padding: 2rem 0;
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
   border-top: 1px solid var(--border);
   scroll-margin-top: 6rem;
+}
+
+.release-history .release-entry h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
 }
 
 .release-entry h3 {
@@ -4049,8 +4069,59 @@ p a,
 }
 
 .release-entry .release-meta {
+  margin-bottom: 1.5rem;
   color: var(--text-2);
   font-size: 0.9rem;
+}
+
+.release-status {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  margin-right: 0.5rem;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.release-art-grid,
+.release-details,
+.release-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+.release-art-grid {
+  margin-top: 1.75rem;
+}
+
+.release-details {
+  margin-bottom: 1rem;
+}
+
+.release-figure.doc-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.release-figure svg {
+  box-shadow: var(--shadow-md);
+}
+
+.release-figure figcaption strong {
+  display: block;
+  margin: 0.75rem 0 0.2rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+@media (max-width: 760px) {
+  .release-art-grid,
+  .release-details,
+  .release-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* -------------------------------------------------------------------------

@@ -97,9 +97,34 @@ for (const theme of ['light', 'dark']) {
       for (const entry of await page.locator('.release-entry').all()) {
         expect(await entry.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
       }
+      for (const figure of await page.locator('.release-figure').all()) {
+        await expect(figure.getByRole('img')).toHaveAccessibleName(/^Illustration:/);
+        const bounds = await figure.locator('svg').boundingBox();
+        expect(bounds.width).toBeGreaterThan(240);
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+      }
     });
   }
 }
+
+test('every release has labeled product artwork that follows the selected theme', async ({ page }) => {
+  await page.goto('/whatsnew.html');
+  for (const version of ['2-4', '2-3', '2-1', '2-0']) {
+    const artwork = page.locator(`#v${version} .release-figure`);
+    await expect(artwork).toHaveCount(version === '2-4' ? 2 : 1);
+    for (const figure of await artwork.all()) {
+      await expect(figure.locator('figcaption')).toContainText('Illustration');
+    }
+  }
+  const surfaces = () =>
+    page.locator('.release-figure .fg-win').evaluateAll((items) => items.map((item) => getComputedStyle(item).fill));
+  const light = await surfaces();
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
+  const dark = await surfaces();
+  expect(light.length).toBeGreaterThan(0);
+  expect(dark.every((color, index) => color !== light[index])).toBe(true);
+});
 
 test('homepage to release history navigation works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
