@@ -86,6 +86,36 @@ test('release page is discoverable and its section links work from the keyboard'
   expect(errors).toEqual([]);
 });
 
+test('2.4 covers new capture tools and clearly scopes sharing and HDR changes', async ({ page }) => {
+  await page.goto('/whatsnew.html');
+  const upcoming = page.locator('#v2-4');
+  for (const text of [
+    'Callouts with personality',
+    'rectangle, oval, or thought cloud',
+    'canvas expands automatically',
+    'preserving transparency',
+    'Redactions stay inside',
+    'pixel-grid magnifier',
+    'Keep at least one output enabled',
+    'Copy and paste Studio annotations',
+    '1920 × 1080',
+    'resize the Plan pane',
+    'Video, GIF, and scrolling captures are not yet covered',
+  ]) {
+    await expect(upcoming).toContainText(text);
+  }
+  await expect(upcoming.locator('kbd')).toHaveText('M');
+  const sharing = upcoming.getByRole('complementary', { name: 'Before you upgrade: sharing changes' });
+  await expect(sharing).toContainText('Uploadcare uploading is being removed on Windows and macOS');
+  await expect(sharing).toContainText('Existing upload links remain available');
+  await expect(sharing).toContainText('previously uploaded files stay in your Uploadcare project');
+  await expect(sharing).toContainText('system Share');
+  await expect(sharing).toContainText('cloud-synced');
+  await expect(upcoming.getByRole('img').first()).toHaveAccessibleName(
+    /thought-cloud callout extending beyond the screenshot into an expanded canvas/
+  );
+});
+
 for (const theme of ['light', 'dark']) {
   for (const width of [320, 390, 1440]) {
     test(`release history fits the ${theme} theme at ${width}px`, async ({ page }) => {

@@ -82,7 +82,7 @@
             <div class="release-art-grid">
               <figure class="doc-figure release-figure">
                 <svg class="fg" viewBox="0 0 480 280" role="img" aria-labelledby="release-annotation-art">
-                  <title id="release-annotation-art">Illustration: a screenshot with a bendable arrow, smooth ink, and an editable pointer.</title>
+                  <title id="release-annotation-art">Illustration: a screenshot with a bendable arrow, smooth ink, and an editable pointer, with a thought-cloud callout extending beyond the screenshot into an expanded canvas.</title>
                   <rect class="fg-win" x="30" y="24" width="420" height="232" rx="14" />
                   <rect class="fg-bar" x="30" y="24" width="420" height="30" rx="14" />
                   <circle class="fg-sk" cx="48" cy="39" r="4" /><circle class="fg-sk" cx="62" cy="39" r="4" /><circle class="fg-sk" cx="76" cy="39" r="4" />
@@ -96,8 +96,14 @@
                   <path class="fg-primary" d="M76 211Q112 197 150 209T223 209Q188 220 149 214T76 211Z" />
                   <path class="fg-win" d="m352 188 7 40 11-13 17-3Z" />
                   <path class="fg-ink" d="m352 188 7 40 11-13 17-3Z" />
+                  <path class="fg-sel" d="M296 72c-12-17 5-33 24-28 4-17 29-20 41-8 15-13 40-7 43 9 23-5 38 14 26 29 10 17-7 33-27 28-8 15-31 16-43 5-17 11-42 5-44-11-18 3-32-11-20-24Z" />
+                  <rect class="fg-sk" x="319" y="61" width="86" height="7" rx="3.5" />
+                  <rect class="fg-sk" x="330" y="78" width="64" height="6" rx="3" />
+                  <circle class="fg-sel" cx="315" cy="116" r="7" />
+                  <circle class="fg-sel" cx="304" cy="131" r="4" />
+                  <circle class="fg-sel" cx="296" cy="141" r="2" />
                 </svg>
-                <figcaption><strong>A little more finesse.</strong> Illustration of the upcoming annotation tools, not an app screenshot.</figcaption>
+                <figcaption><strong>A little more room for your ideas.</strong> Illustration of the upcoming annotation tools: the canvas expands to fit a thought-cloud callout beyond the screenshot edge. Not an app screenshot.</figcaption>
               </figure>
               <figure class="doc-figure release-figure">
                 <svg class="fg" viewBox="0 0 480 280" role="img" aria-labelledby="release-plan-art">
@@ -133,6 +139,8 @@
                   <li><strong>Smoother ink and precise pointers.</strong> Draw with smooth, tapered strokes. Place editable arrow, hand, and I-beam pointers, and resize them without moving the tip.</li>
                   <li><strong>Style after placement.</strong> Adjust selected annotations with opacity, stroke position, cap and corner controls, and undo.</li>
                   <li><strong>A dedicated Background tool.</strong> Bring padding, backgrounds, and frames together before you copy or save.</li>
+                  <li><strong>Callouts with personality.</strong> Turn text into a rectangle, oval, or thought cloud. Pick a quick style, then aim the tail or trail of dots where you want it.</li>
+                  <li><strong>Room for your annotations.</strong> The canvas expands automatically when markup crosses an edge, reusing existing padding and preserving transparency. Redactions stay inside the screenshot; turn expansion off under Padding if you prefer.</li>
                 </ul>
               </div>
 
@@ -146,9 +154,22 @@
                   <li><strong>Record in any order.</strong> Read each segment's script in the teleprompter, including camera-only intros and outros. The teleprompter stays out of the recording.</li>
                   <li><strong>Keep your takes.</strong> Record again or import footage, choose which take plays, and leave segments out without deleting them.</li>
                   <li><strong>Keep planning as you edit.</strong> Turn an existing timeline into a plan, or continue an unfinished project later.</li>
+                  <li><strong>Reuse your markup.</strong> Copy and paste Studio annotations between clips, projects, and editor windows, keeping their styling and playback duration.</li>
+                  <li><strong>Make room for your work.</strong> New projects start on a 1920 × 1080 canvas, with presets and custom dimensions available. Collapse the timeline or editor controls and resize the Plan pane to suit your workflow.</li>
                 </ul>
               </div>
             </div>
+            <h3>Small touches. Smoother captures.</h3>
+            <ul class="legal-list">
+              <li><strong>Pixel-perfect selection.</strong> Press <kbd>M</kbd> while selecting a region to toggle a pixel-grid magnifier for screenshots, scrolling capture, text recognition, and recording. Tiny Clips remembers your choice.</li>
+              <li><strong>Choose where screenshots go.</strong> Independently enable saving to disk, copying to the clipboard, and opening the editor. Skip saving to your chosen folder for temporary captures, and save explicitly from the editor when you need to. Keep at least one output enabled.</li>
+              <li><strong>Clearer HDR screenshots on Windows.</strong> Fixes washed-out screenshots and text recognition for affected HDR windows. Video, GIF, and scrolling captures are not yet covered by this fix.</li>
+            </ul>
+            <aside class="doc-note" aria-labelledby="v2-4-sharing-title">
+              <h3 id="v2-4-sharing-title">Before you upgrade: sharing changes</h3>
+              <p>In 2.4, Uploadcare uploading is being removed on Windows and macOS, including automatic uploads and automatic upload-link copying. Existing upload links remain available, and previously uploaded files stay in your Uploadcare project.</p>
+              <p>Share by saving to a folder you choose, copying, dragging, or using the system Share action. Choosing a cloud-synced save or export folder now shows a warning because syncing can lock files while Tiny Clips writes them. Choose another location, continue anyway, or turn the warning off in Settings.</p>
+            </aside>
             <p>Follow development in the <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md#unreleased">macOS Unreleased notes</a> and <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md#unreleased">Windows Unreleased notes</a>.</p>
           </article>
 
