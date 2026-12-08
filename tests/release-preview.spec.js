@@ -1,0 +1,174 @@
+import { test, expect } from '@playwright/test';
+
+test('homepage integrates upcoming features into the existing lists, not a spotlight', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#coming-next, .release-preview')).toHaveCount(0);
+  const polish = page
+    .locator('.feature-step')
+    .filter({ has: page.getByRole('heading', { name: 'Polish', exact: true }) });
+  await expect(polish).toContainText(
+    'Coming in 2.4: bendable Classic and Tapered arrows, smooth ink, editable pointers'
+  );
+  await expect(page.locator('#studio')).toContainText('Multi-clip editing, coming in 2.4');
+  await expect(page.locator('#studio')).toContainText('Plan a video, coming in 2.4');
+  await expect(page.locator('.footer-links').getByRole('link', { name: "What's new" })).toHaveAttribute(
+    'href',
+    './whatsnew.html'
+  );
+
+  await page
+    .locator('.hero')
+    .getByRole('link', { name: /What's new in Tiny Clips/ })
+    .click();
+  await expect(page).toHaveURL(/\/whatsnew\.html$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("What's new");
+});
+
+test('release history separates upcoming 2.4 from released milestones', async ({ page }) => {
+  await page.goto('/whatsnew.html');
+  await expect(page.locator('.release-entry h2')).toHaveText([
+    '2.4 — Make your point. Plan your story.',
+    '2.3 — Studio, ready for everyday work',
+    '2.1 — Clearer demos, on your terms',
+    '2.0 — Beyond the quick capture',
+  ]);
+  const upcoming = page.locator('#v2-4');
+  await expect(upcoming.locator('.release-meta')).toContainText('Coming next');
+  await expect(upcoming).toContainText('not part of the current store version');
+  for (const text of [
+    'Classic and Tapered',
+    'I-beam',
+    'opacity',
+    'Background tool',
+    'cross-dissolves',
+    'MP4',
+    'storyboard',
+    'templates',
+    'teleprompter',
+    'takes',
+  ]) {
+    await expect(upcoming).toContainText(text);
+  }
+  await expect(upcoming.getByRole('link', { name: 'macOS Unreleased notes' })).toHaveAttribute(
+    'href',
+    /CHANGELOG\.md#unreleased$/
+  );
+  await expect(upcoming.getByRole('link', { name: 'Windows Unreleased notes' })).toHaveAttribute(
+    'href',
+    /windows\/CHANGELOG\.md#unreleased$/
+  );
+  await expect(page.locator('#v2-3')).toContainText('generally available');
+  await expect(page.locator('#v2-1')).toContainText("It's off by default");
+  await expect(page.locator('#v2-1')).toContainText('macOS 26 or later');
+  await expect(page.locator('#v2-0')).toContainText('Studio preview');
+});
+
+test('release page is discoverable and its section links work from the keyboard', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/whatsnew.html');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://tinyclips.app/whatsnew.html');
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    'https://tinyclips.app/whatsnew.html'
+  );
+  const response = await page.request.get('/sitemap.xml');
+  expect(await response.text()).toContain('<loc>https://tinyclips.app/whatsnew.html</loc>');
+  const releases = page.getByRole('navigation', { name: 'Releases', exact: true });
+  for (const version of ['2.4', '2.3', '2.1', '2.0']) {
+    await releases.getByRole('link', { name: new RegExp(`^${version.replace('.', '\\.')}`) }).focus();
+    await page.keyboard.press('Enter');
+    const id = `v${version.replace('.', '-')}`;
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect(page.locator(`#${id} h2`)).toBeInViewport();
+  }
+  expect(errors).toEqual([]);
+});
+
+test('2.4 covers new capture tools and clearly scopes sharing and HDR changes', async ({ page }) => {
+  await page.goto('/whatsnew.html');
+  const upcoming = page.locator('#v2-4');
+  for (const text of [
+    'Callouts with personality',
+    'rectangle, oval, or thought cloud',
+    'canvas expands automatically',
+    'preserving transparency',
+    'Redactions stay inside',
+    'pixel-grid magnifier',
+    'Keep at least one output enabled',
+    'Copy and paste Studio annotations',
+    '1920 × 1080',
+    'resize the Plan pane',
+    'Video, GIF, and scrolling captures are not yet covered',
+  ]) {
+    await expect(upcoming).toContainText(text);
+  }
+  await expect(upcoming.locator('kbd')).toHaveText('M');
+  const sharing = upcoming.getByRole('complementary', { name: 'Before you upgrade: sharing changes' });
+  await expect(sharing).toContainText('Uploadcare uploading is being removed on Windows and macOS');
+  await expect(sharing).toContainText('Existing upload links remain available');
+  await expect(sharing).toContainText('previously uploaded files stay in your Uploadcare project');
+  await expect(sharing).toContainText('system Share');
+  await expect(sharing).toContainText('cloud-synced');
+  await expect(upcoming.getByRole('img').first()).toHaveAccessibleName(
+    /thought-cloud callout extending beyond the screenshot into an expanded canvas/
+  );
+});
+
+for (const theme of ['light', 'dark']) {
+  for (const width of [320, 390, 1440]) {
+    test(`release history fits the ${theme} theme at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.addInitScript((value) => localStorage.setItem('tiny-clips-theme', value), theme);
+      await page.goto('/whatsnew.html');
+      await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      for (const entry of await page.locator('.release-entry').all()) {
+        expect(await entry.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+      }
+      for (const figure of await page.locator('.release-figure').all()) {
+        await expect(figure.getByRole('img')).toHaveAccessibleName(/^Illustration:/);
+        const bounds = await figure.locator('svg').boundingBox();
+        expect(bounds.width).toBeGreaterThan(240);
+        expect(bounds.x).toBeGreaterThanOrEqual(0);
+        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+      }
+    });
+  }
+}
+
+test('every release has labeled product artwork that follows the selected theme', async ({ page }) => {
+  await page.goto('/whatsnew.html');
+  for (const version of ['2-4', '2-3', '2-1', '2-0']) {
+    const artwork = page.locator(`#v${version} .release-figure`);
+    await expect(artwork).toHaveCount(version === '2-4' ? 2 : 1);
+    for (const figure of await artwork.all()) {
+      await expect(figure.locator('figcaption')).toContainText('Illustration');
+    }
+  }
+  const surfaces = () =>
+    page.locator('.release-figure .fg-win').evaluateAll((items) => items.map((item) => getComputedStyle(item).fill));
+  const light = await surfaces();
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
+  const dark = await surfaces();
+  expect(light.length).toBeGreaterThan(0);
+  expect(dark.every((color, index) => color !== light[index])).toBe(true);
+});
+
+test('homepage to release history navigation works without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  const link = page.getByRole('link', { name: /What's new in Tiny Clips/ });
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/whatsnew\.html$/);
+  await page
+    .getByRole('navigation', { name: 'Releases', exact: true })
+    .getByRole('link', { name: '2.0', exact: true })
+    .click();
+  await expect(page.locator('#v2-0 h2')).toBeInViewport();
+  await expect(page.locator('[data-theme-toggle]')).toBeHidden();
+  await context.close();
+});

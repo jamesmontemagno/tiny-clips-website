@@ -15,6 +15,7 @@ This repository contains the static marketing website for Tiny Clips, published 
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `site/index.html`                                              | Homepage: platform-aware hero with screenshot editor, Studio, and Agent Control previews, highlights, platform-aware install section, interactive demo, features, shortcuts, gallery, video, trust, FAQ. Also holds all SEO metadata and JSON-LD (`SoftwareApplication`, `FAQPage`, `VideoObject`, `Organization`).                                                                                                                  |
 | `site/agents.html`                                             | Agent Control setup guide. Keep it in sync with `docs/agent-integration.md` and `docs/agent-plugin.md` in the app repository.                                                                                                                                                                                                                                                                                                        |
+| `site/whatsnew.html`                                           | Curated release highlights for 2.0, 2.1, 2.3, and upcoming 2.4, linked from the homepage hero and footer.                                                                                                                                                                                                                                                                                                                            |
 | `site/docs.html`, `site/docs-*.html`                           | Documentation home (top features) and one page per topic. Every docs page, including `agents.html`, repeats the same left page list, and topic pages have a right-hand "On this page" list. Illustrations are inline SVG (`.doc-figure`) drawn with the `--mock-*` tokens so they follow the theme. There is no build step, so add a new page to the list on every docs page and to `sitemap.xml`; `tests/site.spec.js` checks this. |
 | `site/styles.css`                                              | Site design system and page styles.                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `site/demo.css` / `site/demo.js`                               | The interactive "Try Tiny Clips" simulator: a fake Windows/macOS desktop with the tray flyout / menu bar menu, capture picker, region/window/screen selection, scrolling capture, OCR, screenshot editor (annotations, redaction, backgrounds, export frames), recording with webcam + teleprompter overlays, video/GIF trimmer, Clips Library, and Settings. Self-contained, no dependencies.                                       |
@@ -90,6 +91,23 @@ When a new Tiny Clips release ships, check:
 - **Agent Control guide**: commands, permissions, and troubleshooting in `site/agents.html` against the app repository's `docs/agent-integration.md` and `docs/agent-plugin.md`.
 - **Documentation**: feature behavior, labels, and shortcuts in `site/docs-*.html` against the app's changelogs and in-app Guide.
 - `lastmod` dates in `site/sitemap.xml`.
+
+Upcoming items are integrated into the homepage's existing Polish and Studio feature lists.
+The release history in `site/whatsnew.html` highlights 2.0, 2.1, and 2.3, with a 2.4 preview based on the **Unreleased** sections of
+the app's [macOS changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md#unreleased)
+and [Windows changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md#unreleased).
+Keep 2.4 and its homepage feature entries labeled as upcoming until the features ship.
+Then update the status and release details on both pages; don't imply store availability before release.
+Historical highlights summarize the major-version release family rather than every patch, and retain platform-specific limitations.
+The release page uses five labeled inline SVG product illustrations: annotation tools, video plans, Studio projects, local captions and permissions, and the editable capture workflow.
+They reuse the documentation's `--mock-*` theme tokens, stay readable on mobile, and are explicitly identified as illustrations rather than app screenshots.
+
+Suggested launch assets (not yet present):
+
+- Matching Windows and macOS screenshot-editor captures showing a bent Tapered arrow, a pointer, and the new inspector controls.
+- A short, captioned annotation demo: draw an arrow, bend it, change opacity, and place a pointer.
+- A Studio screenshot showing the Plan sidebar with scripts and alternate takes alongside a multi-clip timeline.
+- A short, captioned Studio walkthrough: start from a template, record or import segments, choose a take, reorder clips, and export.
 
 ## Deployment
 
