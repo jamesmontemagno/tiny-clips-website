@@ -1,16 +1,16 @@
 import { test, expect } from '@playwright/test';
 
-test('homepage integrates upcoming features into the existing lists, not a spotlight', async ({ page }) => {
+test('homepage integrates 2.4 features into the existing lists, not a spotlight', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#coming-next, .release-preview')).toHaveCount(0);
   const polish = page
     .locator('.feature-step')
     .filter({ has: page.getByRole('heading', { name: 'Polish', exact: true }) });
   await expect(polish).toContainText(
-    'Coming in 2.4: bendable Classic and Tapered arrows, smooth ink, editable pointers'
+    'New in 2.4: bendable Classic and Tapered arrows, smooth ink, editable pointers'
   );
-  await expect(page.locator('#studio')).toContainText('Multi-clip editing, coming in 2.4');
-  await expect(page.locator('#studio')).toContainText('Plan a video, coming in 2.4');
+  await expect(page.locator('#studio')).toContainText('Multi-clip editing, new in 2.4');
+  await expect(page.locator('#studio')).toContainText('Plan a video, new in 2.4');
   await expect(page.locator('.footer-links').getByRole('link', { name: "What's new" })).toHaveAttribute(
     'href',
     './whatsnew.html'
@@ -24,7 +24,7 @@ test('homepage integrates upcoming features into the existing lists, not a spotl
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("What's new");
 });
 
-test('release history separates upcoming 2.4 from released milestones', async ({ page }) => {
+test('release history presents 2.4 as available now', async ({ page }) => {
   await page.goto('/whatsnew.html');
   await expect(page.locator('.release-entry h2')).toHaveText([
     '2.4 — Make your point. Plan your story.',
@@ -32,9 +32,10 @@ test('release history separates upcoming 2.4 from released milestones', async ({
     '2.1 — Clearer demos, on your terms',
     '2.0 — Beyond the quick capture',
   ]);
-  const upcoming = page.locator('#v2-4');
-  await expect(upcoming.locator('.release-meta')).toContainText('Coming next');
-  await expect(upcoming).toContainText('not part of the current store version');
+  const release = page.locator('#v2-4');
+  await expect(page.getByRole('link', { name: '2.4 · Available now', exact: true })).toHaveAttribute('href', '#v2-4');
+  await expect(release.locator('.release-meta')).toHaveText('Available now Windows & macOS');
+  await expect(release).not.toContainText('not part of the current store version');
   for (const text of [
     'Classic and Tapered',
     'I-beam',
@@ -47,15 +48,15 @@ test('release history separates upcoming 2.4 from released milestones', async ({
     'teleprompter',
     'takes',
   ]) {
-    await expect(upcoming).toContainText(text);
+    await expect(release).toContainText(text);
   }
-  await expect(upcoming.getByRole('link', { name: 'macOS Unreleased notes' })).toHaveAttribute(
+  await expect(release.getByRole('link', { name: 'macOS changelog' })).toHaveAttribute(
     'href',
-    /CHANGELOG\.md#unreleased$/
+    /\/main\/CHANGELOG\.md$/
   );
-  await expect(upcoming.getByRole('link', { name: 'Windows Unreleased notes' })).toHaveAttribute(
+  await expect(release.getByRole('link', { name: 'Windows changelog' })).toHaveAttribute(
     'href',
-    /windows\/CHANGELOG\.md#unreleased$/
+    /windows\/CHANGELOG\.md$/
   );
   await expect(page.locator('#v2-3')).toContainText('generally available');
   await expect(page.locator('#v2-1')).toContainText("It's off by default");
@@ -88,7 +89,7 @@ test('release page is discoverable and its section links work from the keyboard'
 
 test('2.4 covers new capture tools and clearly scopes sharing and HDR changes', async ({ page }) => {
   await page.goto('/whatsnew.html');
-  const upcoming = page.locator('#v2-4');
+  const release = page.locator('#v2-4');
   for (const text of [
     'Callouts with personality',
     'rectangle, oval, or thought cloud',
@@ -102,16 +103,16 @@ test('2.4 covers new capture tools and clearly scopes sharing and HDR changes', 
     'resize the Plan pane',
     'Video, GIF, and scrolling captures are not yet covered',
   ]) {
-    await expect(upcoming).toContainText(text);
+    await expect(release).toContainText(text);
   }
-  await expect(upcoming.locator('kbd')).toHaveText('M');
-  const sharing = upcoming.getByRole('complementary', { name: 'Before you upgrade: sharing changes' });
-  await expect(sharing).toContainText('Uploadcare uploading is being removed on Windows and macOS');
+  await expect(release.locator('kbd')).toHaveText('M');
+  const sharing = release.getByRole('complementary', { name: 'Before you upgrade: sharing changes' });
+  await expect(sharing).toContainText('Version 2.4 removes Uploadcare uploading on Windows and macOS');
   await expect(sharing).toContainText('Existing upload links remain available');
   await expect(sharing).toContainText('previously uploaded files stay in your Uploadcare project');
   await expect(sharing).toContainText('system Share');
   await expect(sharing).toContainText('cloud-synced');
-  await expect(upcoming.getByRole('img').first()).toHaveAccessibleName(
+  await expect(release.getByRole('img').first()).toHaveAccessibleName(
     /thought-cloud callout extending beyond the screenshot into an expanded canvas/
   );
 });
