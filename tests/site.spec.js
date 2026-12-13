@@ -397,15 +397,20 @@ test.describe('pages', () => {
         await expect(editor).toContainText('not an app screenshot');
         await expect(editor.locator('.editor-redact-card')).toContainText('Pixelate');
         await expect(editor.locator('.editor-frame-card')).toContainText('9:16');
-        await expect(hero).toContainText('Illustrative mockup of the screenshot editor');
+        const editorCaption = hero.locator('#showcase-editor .showcase-caption');
+        await expect(editorCaption).toContainText('Add arrows, text, and numbered steps');
+        await expect(editorCaption).toContainText('Blur or pixelate private details');
+        await expect(editorCaption.getByRole('link', { name: 'See real screenshots' })).toHaveAttribute('href', '#gallery');
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
         await studioTab.click();
         await expect(studioTab).toHaveAttribute('aria-selected', 'true');
         await expect(editor).toBeHidden();
-        await expect(hero).toContainText('included in Tiny Clips 2.3.0 and is on by default unless previously disabled');
-        await expect(hero).toContainText('Saved opt-outs stay off');
-        await expect(hero).toContainText('Video remains a standard recording');
+        const studioCaption = hero.locator('#showcase-studio .showcase-caption');
+        await expect(studioCaption).toBeVisible();
+        await expect(editorCaption).toBeHidden();
+        await expect(studioCaption).toContainText('Turn a screen recording into a demo');
+        await expect(studioCaption.getByRole('link', { name: 'Explore Studio' })).toHaveAttribute('href', './docs-studio.html');
 
         const showcase = page.getByRole('img', { name: /Illustrative Tiny Clips Studio preview interface/ });
         await expect(showcase).toBeVisible();
@@ -464,9 +469,12 @@ test.describe('pages', () => {
         await expect(agent).toContainText('not an app screenshot');
         await expect(agent.locator('.agent-steps li')).toHaveCount(3);
         await expect(agent.locator('.agent-scope')).toHaveText(['capture', 'capture', 'edit']);
-        await expect(hero).toContainText('off by default');
-        await expect(hero).toContainText('Tiny Clips provides the tools, not an AI model');
-        await expect(hero.getByRole('link', { name: 'Set up Agent Control' })).toHaveAttribute('href', './agents.html');
+        const agentCaption = hero.locator('#showcase-agent .showcase-caption');
+        await expect(agentCaption).toBeVisible();
+        await expect(studioCaption).toBeHidden();
+        await expect(agentCaption).toContainText('Let your own AI agent take screenshots');
+        await expect(agentCaption).toContainText('Agent Control is off by default');
+        await expect(agentCaption.getByRole('link', { name: 'Set up Agent Control' })).toHaveAttribute('href', './agents.html');
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
         const tabBar = await tabs.boundingBox();
         expect(tabBar.x).toBeGreaterThanOrEqual(0);
