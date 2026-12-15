@@ -24,14 +24,21 @@ test('homepage integrates 2.4 features into the existing lists, not a spotlight'
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("What's new");
 });
 
-test('release history presents 2.4 as available now', async ({ page }) => {
+test('release history distinguishes upcoming 2.5 from available 2.4', async ({ page }) => {
   await page.goto('/whatsnew.html');
   await expect(page.locator('.release-entry h2')).toHaveText([
+    '2.5 — Sharper focus, clearer sound',
     '2.4 — Make your point. Plan your story.',
     '2.3 — Studio, ready for everyday work',
     '2.1 — Clearer demos, on your terms',
     '2.0 — Beyond the quick capture',
   ]);
+  await expect(page.getByRole('link', { name: '2.5 · Upcoming', exact: true })).toHaveAttribute('href', '#v2-5');
+  await expect(page.locator('#v2-5 .release-meta')).toHaveText('Upcoming Windows & macOS');
+  for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    await expect(page.locator(selector)).toHaveAttribute('content', /coming in Tiny Clips 2\.5/);
+  }
+
   const release = page.locator('#v2-4');
   await expect(page.getByRole('link', { name: '2.4 · Available now', exact: true })).toHaveAttribute('href', '#v2-4');
   await expect(release.locator('.release-meta')).toHaveText('Available now Windows & macOS');
@@ -64,6 +71,20 @@ test('release history presents 2.4 as available now', async ({ page }) => {
   await expect(page.locator('#v2-0')).toContainText('Studio preview');
 });
 
+test('2.5 calls out project compatibility and platform-specific capture changes', async ({ page }) => {
+  await page.goto('/whatsnew.html');
+  const release = page.locator('#v2-5');
+  const compatibility = release.getByRole('complementary', { name: 'Before you edit: Studio project compatibility' });
+  await expect(compatibility).toContainText(/format v3, which older versions of Tiny Clips can't open/);
+  await expect(compatibility).toContainText('original recording rather than the edited mix');
+  await expect(release.getByRole('listitem').filter({ hasText: 'Snap inside apps on macOS' })).toContainText(
+    'No additional permission is needed'
+  );
+  await expect(release.getByRole('listitem').filter({ hasText: 'Windows multi-monitor fix' })).toContainText(
+    'before you start selecting'
+  );
+});
+
 test('release page is discoverable and its section links work from the keyboard', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -77,7 +98,7 @@ test('release page is discoverable and its section links work from the keyboard'
   const response = await page.request.get('/sitemap.xml');
   expect(await response.text()).toContain('<loc>https://tinyclips.app/whatsnew.html</loc>');
   const releases = page.getByRole('navigation', { name: 'Releases', exact: true });
-  for (const version of ['2.4', '2.3', '2.1', '2.0']) {
+  for (const version of ['2.5', '2.4', '2.3', '2.1', '2.0']) {
     await releases.getByRole('link', { name: new RegExp(`^${version.replace('.', '\\.')}`) }).focus();
     await page.keyboard.press('Enter');
     const id = `v${version.replace('.', '-')}`;
@@ -141,7 +162,7 @@ for (const theme of ['light', 'dark']) {
 
 test('every release has labeled product artwork that follows the selected theme', async ({ page }) => {
   await page.goto('/whatsnew.html');
-  for (const version of ['2-4', '2-3', '2-1', '2-0']) {
+  for (const version of ['2-5', '2-4', '2-3', '2-1', '2-0']) {
     const artwork = page.locator(`#v${version} .release-figure`);
     await expect(artwork).toHaveCount(version === '2-4' ? 2 : 1);
     for (const figure of await artwork.all()) {
@@ -165,10 +186,10 @@ test('homepage to release history navigation works without JavaScript', async ({
   await link.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/whatsnew\.html$/);
-  await page
-    .getByRole('navigation', { name: 'Releases', exact: true })
-    .getByRole('link', { name: '2.0', exact: true })
-    .click();
+  const releases = page.getByRole('navigation', { name: 'Releases', exact: true });
+  await releases.getByRole('link', { name: '2.5 · Upcoming', exact: true }).click();
+  await expect(page.locator('#v2-5 h2')).toBeInViewport();
+  await releases.getByRole('link', { name: '2.0', exact: true }).click();
   await expect(page.locator('#v2-0 h2')).toBeInViewport();
   await expect(page.locator('[data-theme-toggle]')).toBeHidden();
   await context.close();
