@@ -20,6 +20,7 @@ test('light is the default and a keyboard-selected theme persists across every p
     '/whatsnew.html',
     '/docs.html',
     '/agents.html',
+    '/nightly.html',
     '/privacy.html',
     '/terms.html',
     '/404.html',

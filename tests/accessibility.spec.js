@@ -24,6 +24,7 @@ for (const theme of ['light', 'dark']) {
         '/whatsnew.html',
         '/docs.html',
         '/docs-capture.html',
+        '/nightly.html',
         '/docs-editor.html',
         '/docs-recording.html',
         '/docs-scrolling-ocr.html',
