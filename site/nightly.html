@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiny Clips Nightly for macOS and Windows</title>
+    <meta name="description" content="Try changes before they ship. Install Tiny Clips Nightly alongside Tiny Clips on macOS or Windows, check for updates, and pair the Agent CLI." />
+    <meta name="author" content="Refractored LLC" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="./theme.js"></script>
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://tinyclips.app/nightly.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tinyclips.app/nightly.html" />
+    <meta property="og:title" content="Tiny Clips Nightly for macOS and Windows" />
+    <meta property="og:description" content="Try changes before they ship. Install Tiny Clips Nightly alongside Tiny Clips on macOS or Windows, check for updates, and pair the Agent CLI." />
+    <meta property="og:image" content="https://tinyclips.app/assets/og-image.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="./assets/app-icon-128.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon-256.png" />
+    <link rel="apple-touch-icon" href="./assets/app-icon-256.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="./index.html" aria-label="Tiny Clips home">
+          <img src="./assets/app-icon-128.png" alt="" width="32" height="32" decoding="async" />
+          <span>Tiny Clips</span>
+        </a>
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="./index.html#try">Try it</a></li>
+            <li><a href="./index.html#features">Features</a></li>
+            <li><a href="./index.html#gallery">Screens</a></li>
+            <li><a href="./docs.html" aria-current="true">Documentation</a></li>
+            <li><a href="./index.html#faq">FAQ</a></li>
+          </ul>
+          <a class="btn btn-primary btn-sm nav-cta" href="./index.html#download" data-store-link>Download free</a>
+        </nav>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3Z" fill="currentColor" /><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" /></svg>
+            <span class="theme-toggle-label">Dark mode</span>
+          </button>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="docs-layout">
+      <nav class="docs-sidebar" aria-label="Documentation pages">
+        <details class="docs-disclosure" data-docs-pages open>
+          <summary>Documentation pages</summary>
+          <p class="docs-nav-label">Start here</p>
+          <ul>
+            <li><a href="./docs.html">Overview</a></li>
+            <li><a href="./docs-capture.html">Capture basics</a></li>
+            <li><a href="./nightly.html" aria-current="page">Tiny Clips Nightly</a></li>
+          </ul>
+          <p class="docs-nav-label">Features</p>
+          <ul>
+            <li><a href="./docs-editor.html">Screenshot editor</a></li>
+            <li><a href="./docs-recording.html">Video and GIF recording</a></li>
+            <li><a href="./docs-scrolling-ocr.html">Scrolling capture and OCR</a></li>
+            <li><a href="./docs-library.html">Clips Library</a></li>
+            <li><a href="./docs-studio.html">Studio</a></li>
+            <li><a href="./agents.html">Agent Control</a></li>
+          </ul>
+          <p class="docs-nav-label">Help</p>
+          <ul>
+            <li><a href="./docs-help.html">Permissions and troubleshooting</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <main id="main-content" class="docs-main has-toc" tabindex="-1">
+        <details class="docs-disclosure docs-toc" data-docs-toc open>
+          <summary>On this page</summary>
+          <nav aria-label="On this page">
+            <p class="docs-toc-title">On this page</p>
+            <ul>
+              <li><a href="#install">Install and update</a></li>
+              <li><a href="#separate">What stays separate</a></li>
+              <li><a href="#builds">When builds ship</a></li>
+              <li><a href="#agent-cli">Pair the Agent CLI</a></li>
+              <li><a href="#report">Report a problem</a></li>
+            </ul>
+          </nav>
+        </details>
+
+        <article class="legal-content doc-content docs-article">
+          <h1 class="legal-title">Tiny Clips Nightly</h1>
+          <p class="doc-lead">Try a new feature or check a fix before it ships. Nightly is a separate app built from <code>main</code>. It installs alongside Tiny Clips and updates itself.</p>
+          <p class="doc-note"><strong>Expect rough edges.</strong> Use the <a href="./index.html#download">release app</a> for work you can't redo. It never updates to Nightly.</p>
+
+          <h2 id="install">Install and update</h2>
+          <div class="shortcuts-table-wrap doc-table-wrap" role="region" aria-labelledby="install" tabindex="0">
+            <table class="nightly-installs">
+              <caption class="visually-hidden">Tiny Clips Nightly downloads and updates by platform</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Platform</th>
+                  <th scope="col">Install</th>
+                  <th scope="col">Updates</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">macOS</th>
+                  <td>
+                    <div class="cta-row">
+                      <a class="btn btn-primary btn-sm" href="https://github.com/jamesmontemagno/tiny-clips/releases/download/mac-nightly/TinyClips-Nightly.zip" aria-label="Download ZIP for macOS">Download ZIP</a>
+                    </div>
+                    Unzip the file and move <strong>Tiny Clips Nightly</strong> to Applications.
+                  </td>
+                  <td>Sparkle checks the <a href="https://github.com/jamesmontemagno/tiny-clips/releases/tag/mac-nightly">mac-nightly</a> feed for updates.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Windows</th>
+                  <td>
+                    <div class="cta-row">
+                      <a class="btn btn-primary btn-sm" href="https://github.com/jamesmontemagno/tiny-clips/releases/download/windows-nightly/TinyClips-Nightly-x64.appinstaller" aria-label="Download Windows x64 App Installer">x64</a>
+                      <a class="btn btn-primary btn-sm" href="https://github.com/jamesmontemagno/tiny-clips/releases/download/windows-nightly/TinyClips-Nightly-arm64.appinstaller" aria-label="Download Windows ARM64 App Installer">ARM64</a>
+                    </div>
+                    Open the App Installer file for your PC.
+                  </td>
+                  <td>App Installer checks the <a href="https://github.com/jamesmontemagno/tiny-clips/releases/tag/windows-nightly">windows-nightly</a> feed in the background and when the app starts.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Agent CLI</th>
+                  <td>
+                    <div class="command-line">
+                      <code>dotnet tool install <span class="nowrap">-g</span> TinyClips <span class="nowrap">--prerelease</span></code>
+                      <button class="copy-command-btn" type="button" aria-label="Copy Agent CLI install command" data-copy-command="dotnet tool install -g TinyClips --prerelease">Copy</button>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="command-line">
+                      <code>dotnet tool update <span class="nowrap">-g</span> TinyClips <span class="nowrap">--prerelease</span></code>
+                      <button class="copy-command-btn" type="button" aria-label="Copy Agent CLI update command" data-copy-command="dotnet tool update -g TinyClips --prerelease">Copy</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="doc-after-command">The Microsoft Store and winget carry release builds only.</p>
+          <p>Like release builds, macOS nightlies are signed with Developer ID and notarized. Windows nightlies are signed with Azure Artifact Signing.</p>
+
+          <h2 id="separate">What stays separate</h2>
+          <p>Nightly has its own settings, permissions and Agent Control pairing. On macOS, you'll need to grant Screen Recording, camera, microphone and accessibility access again because it's a different app.</p>
+          <p>Nightly saves captures in its own <code>TinyClips Nightly</code> folders. On Windows, look under Pictures and Videos.</p>
+          <figure class="doc-figure">
+            <svg class="fg" viewBox="0 0 420 122" role="img" aria-labelledby="nightly-folders">
+              <title id="nightly-folders">Illustration of the two Windows capture folders: Pictures\TinyClips Nightly and Videos\TinyClips Nightly.</title>
+              <rect class="fg-win" x="12" y="12" width="396" height="98" rx="10" />
+              <path class="fg-rule" d="M12 61h396" />
+              <g transform="translate(28 36)">
+                <rect class="fg-ink" x="0" y="-8" width="22" height="17" rx="3" />
+                <circle class="fg-solid" cx="6" cy="-3" r="2" />
+                <path class="fg-ink" d="m2 7 6-5 3 2 5-6 5 6" />
+                <text class="fg-t-title" x="34" y="5">Pictures</text>
+                <path class="fg-ink" d="m136-5 5 5-5 5" />
+                <path class="fg-sel" d="M180-9h9l4 4h13V9h-26Z" />
+                <text x="216" y="5">TinyClips Nightly</text>
+              </g>
+              <g transform="translate(28 85)">
+                <rect class="fg-ink" x="0" y="-8" width="22" height="17" rx="3" />
+                <path class="fg-solid" d="M8-4v9l8-4.5Z" />
+                <text class="fg-t-title" x="34" y="5">Videos</text>
+                <path class="fg-ink" d="m136-5 5 5-5 5" />
+                <path class="fg-sel" d="M180-9h9l4 4h13V9h-26Z" />
+                <text x="216" y="5">TinyClips Nightly</text>
+              </g>
+            </svg>
+            <figcaption>Illustration: where to find your Nightly captures on Windows.</figcaption>
+          </figure>
+
+          <h2 id="builds">When builds ship</h2>
+          <p>Every day at 08:00 UTC, we check each app and the CLI separately. We publish a nightly only if something included in that app or package has changed since its last nightly. Documentation or changelog edits alone don't trigger a build.</p>
+          <p>The feeds always point to the latest builds. Each macOS and Windows build also has its own fixed <a href="https://github.com/jamesmontemagno/tiny-clips/releases">GitHub release</a> listing the commits since the previous build. We keep the newest 10 releases for each platform.</p>
+
+          <h2 id="agent-cli">Pair the Agent CLI</h2>
+          <p>Use the <a href="#install">install or update command</a> above with the .NET SDK. To run a specific version without installing it globally, use <code>dnx TinyClips@&lt;version&gt;</code>. Nightly versions look like <code>X.Y.Z-nightly.yyyyMMddHHmm</code>.</p>
+          <p>In Tiny Clips Nightly, open <strong>Settings → Agent Control</strong> and turn on Agent Control. Leave Nightly running.</p>
+          <p>The CLI never falls back to Nightly on its own. Set the endpoint and use a separate config file so pairing won't overwrite the release app's token. Run the commands for your platform in the same terminal, then approve the pairing in Nightly.</p>
+
+          <h3>macOS</h3>
+          <pre class="doc-code nightly-pair"><code>export TINYCLIPS_AUTOMATION_ENDPOINT=<wbr>"$HOME/Library/Application Support/<wbr>TinyClips Nightly/automation.sock"
+export TINYCLIPS_AGENT_CONFIG=<wbr>"$HOME/.config/<wbr>tinyclips/agent-nightly.json"
+tinyclips pair --name "My agent (nightly)"</code></pre>
+
+          <h3>Windows (PowerShell)</h3>
+          <pre class="doc-code nightly-pair"><code>$env:TINYCLIPS_AUTOMATION_ENDPOINT = "\\.\pipe\TinyClips.Nightly.Automation.<wbr>$env:USERNAME"
+$env:TINYCLIPS_AGENT_CONFIG = "$env:APPDATA\TinyClips\agent-nightly.json"
+tinyclips pair --name "My agent (nightly)"</code></pre>
+          <p>Use the same two environment variables each time you open a new terminal for Nightly. For permissions and troubleshooting, see <a href="./agents.html">Set up Agent Control</a>.</p>
+          <p>For the full command reference, see the <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/docs/agent-integration.md" target="_blank" rel="noopener noreferrer">agent integration guide</a> and <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/docs/agent-plugin.md" target="_blank" rel="noopener noreferrer">plugin guide</a> on GitHub.</p>
+
+          <h2 id="report">Report a problem</h2>
+          <p>Use <strong>File a Bug</strong> in Tiny Clips Nightly. The report includes the commit the app was built from. If you <a href="https://github.com/jamesmontemagno/tiny-clips/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a> yourself, include the commit from <strong>Settings → About</strong>, your platform and the steps to reproduce the problem.</p>
+        </article>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <img src="./assets/app-icon-128.png" alt="" width="28" height="28" decoding="async" />
+          <div>
+            <p>© <span id="year">2026</span> Refractored LLC</p>
+            <p class="footer-tool-note">
+              Find more tiny tools like this at
+              <a href="https://www.tinytooltown.com/" target="_blank" rel="noopener noreferrer">Tiny Tool Town</a>.
+            </p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="https://apps.microsoft.com/detail/9ndt5p7lcjwg?cid=DevShareMCLPCS" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
+          <a href="https://apps.apple.com/us/app/tiny-clips/id6759208660?mt=12" target="_blank" rel="noopener noreferrer">Mac App Store</a>
+          <a href="https://github.com/jamesmontemagno/tiny-clips" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

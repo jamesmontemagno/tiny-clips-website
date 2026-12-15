@@ -5098,7 +5098,7 @@ tbody td {
 }
 
 .doc-steps a,
-.doc-content td a {
+.doc-content td a:not(.btn) {
   text-decoration: underline;
 }
 
@@ -5116,6 +5116,58 @@ tbody td {
 
 .doc-table-wrap {
   margin-top: 0.75rem;
+}
+
+.nightly-installs .cta-row {
+  margin-bottom: 0.5rem;
+}
+
+.nightly-installs .command-line {
+  margin: 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nightly-installs code {
+  flex-basis: 12ch;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.nightly-pair {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 601px) {
+  .nightly-installs td {
+    width: 42%;
+  }
+}
+
+@media (max-width: 600px) {
+  .nightly-installs thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .nightly-installs tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nightly-installs tbody th {
+    font-weight: 700;
+    background: var(--bg-2);
+  }
+
+  .nightly-installs td:first-of-type {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
 }
 
 .doc-prompts {

@@ -115,6 +115,7 @@ test.describe('documentation', () => {
   const DOCS = [
     ['/docs.html', 'Overview', 'Tiny Clips documentation'],
     ['/docs-capture.html', 'Capture basics', 'Capture basics'],
+    ['/nightly.html', 'Tiny Clips Nightly', 'Tiny Clips Nightly'],
     ['/docs-editor.html', 'Screenshot editor', 'Screenshot editor'],
     ['/docs-recording.html', 'Video and GIF recording', 'Video and GIF recording'],
     ['/docs-scrolling-ocr.html', 'Scrolling capture and OCR', 'Scrolling capture and OCR'],
@@ -282,6 +283,33 @@ test.describe('documentation', () => {
 });
 
 test.describe('pages', () => {
+  test('both install tabs lead to the Nightly guide and its platform-specific downloads', async ({ page }) => {
+    await gotoHome(page);
+    const downloads = page.locator('#download');
+    const nightly = downloads.getByRole('link', { name: 'Try the nightly build' });
+    for (const platform of ['Windows', 'macOS']) {
+      await downloads.getByRole('tab', { name: platform }).click();
+      await expect(nightly).toBeVisible();
+    }
+    await nightly.click();
+    await expect(page).toHaveURL(/\/nightly\.html$/);
+    const url = 'https://tinyclips.app/nightly.html';
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
+
+    const table = page.getByRole('table', { name: /Tiny Clips Nightly/ });
+    const releases = 'https://github.com/jamesmontemagno/tiny-clips/releases';
+    for (const [name, path] of [
+      ['Download ZIP for macOS', 'download/mac-nightly/TinyClips-Nightly.zip'],
+      ['Download Windows x64 App Installer', 'download/windows-nightly/TinyClips-Nightly-x64.appinstaller'],
+      ['Download Windows ARM64 App Installer', 'download/windows-nightly/TinyClips-Nightly-arm64.appinstaller'],
+      ['mac-nightly', 'tag/mac-nightly'],
+      ['windows-nightly', 'tag/windows-nightly'],
+    ]) {
+      await expect(table.getByRole('link', { name })).toHaveAttribute('href', `${releases}/${path}`);
+    }
+  });
+
   test('sitemap lists the Agent Control page', async ({ page }) => {
     const response = await page.request.get('/sitemap.xml');
     expect(await response.text()).toContain('<loc>https://tinyclips.app/agents.html</loc>');
