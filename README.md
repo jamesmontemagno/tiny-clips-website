@@ -94,7 +94,8 @@ When a new Tiny Clips release ships, check:
 - `lastmod` dates in `site/sitemap.xml`.
 
 The homepage's Polish and Studio feature lists highlight new 2.4 features.
-The release history in `site/whatsnew.html` covers 2.0, 2.1, 2.3, 2.4, and the upcoming 2.5. Check the app's
+The release history in `site/whatsnew.html` shows the two newest entries by default: 2.5.0 and 2.5.1 together, then 2.4.
+Keep articles newest first and move older links into **Past releases**. Their fragment links reveal the selected article without JavaScript. Check the app's
 [macOS changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md)
 and [Windows changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md)
 when updating release details. Keep the availability copy in sync on both pages.

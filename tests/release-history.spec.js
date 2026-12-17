@@ -24,24 +24,23 @@ test('homepage integrates 2.4 features into the existing lists, not a spotlight'
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("What's new");
 });
 
-test('release history distinguishes upcoming 2.5 from available 2.4', async ({ page }) => {
+test('release history shows the combined 2.5 release and 2.4 by default', async ({ page }) => {
   await page.goto('/whatsnew.html');
-  await expect(page.locator('.release-entry h2')).toHaveText([
-    '2.5 — Sharper focus, clearer sound',
+  await expect(page.locator('.release-entry:visible h2')).toHaveText([
+    '2.5.0 & 2.5.1 — Sharper focus, clearer sound',
     '2.4 — Make your point. Plan your story.',
-    '2.3 — Studio, ready for everyday work',
-    '2.1 — Clearer demos, on your terms',
-    '2.0 — Beyond the quick capture',
   ]);
-  await expect(page.getByRole('link', { name: '2.5 · Upcoming', exact: true })).toHaveAttribute('href', '#v2-5');
-  await expect(page.locator('#v2-5 .release-meta')).toHaveText('Upcoming Windows & macOS');
+  await expect(page.getByRole('link', { name: '2.5.0 & 2.5.1', exact: true })).toHaveAttribute('href', '#v2-5');
+  await expect(page.locator('#v2-5 .release-meta')).toHaveText('Available now Windows & macOS');
+  await expect(page.locator('#v2-5')).toContainText('nine shapes');
+  await expect(page.locator('#v2-5')).toContainText('Fill opacity');
   for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
-    await expect(page.locator(selector)).toHaveAttribute('content', /coming in Tiny Clips 2\.5/);
+    await expect(page.locator(selector)).toHaveAttribute('content', /new in Tiny Clips 2\.5\.0 and 2\.5\.1/);
   }
 
   const release = page.locator('#v2-4');
-  await expect(page.getByRole('link', { name: '2.4 · Available now', exact: true })).toHaveAttribute('href', '#v2-4');
-  await expect(release.locator('.release-meta')).toHaveText('Available now Windows & macOS');
+  await expect(page.getByRole('link', { name: '2.4', exact: true })).toHaveAttribute('href', '#v2-4');
+  await expect(release.locator('.release-meta')).toHaveText('Windows & macOS');
   await expect(release).not.toContainText('not part of the current store version');
   for (const text of [
     'Classic and Tapered',
@@ -98,13 +97,20 @@ test('release page is discoverable and its section links work from the keyboard'
   const response = await page.request.get('/sitemap.xml');
   expect(await response.text()).toContain('<loc>https://tinyclips.app/whatsnew.html</loc>');
   const releases = page.getByRole('navigation', { name: 'Releases', exact: true });
+  await expect(releases.getByRole('link')).toHaveCount(2);
+  await releases.getByText('Past releases').press('Enter');
   for (const version of ['2.5', '2.4', '2.3', '2.1', '2.0']) {
     await releases.getByRole('link', { name: new RegExp(`^${version.replace('.', '\\.')}`) }).focus();
     await page.keyboard.press('Enter');
     const id = `v${version.replace('.', '-')}`;
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(page.locator(`#${id} h2`)).toBeInViewport();
+    await expect(page.locator('.release-entry:visible')).toHaveCount(['2.5', '2.4'].includes(version) ? 2 : 3);
   }
+  await page.reload();
+  await expect(page.locator('#v2-0 h2')).toBeInViewport();
+  await releases.getByRole('link', { name: '2.4' }).click();
+  await expect(page.locator('#v2-0')).toBeHidden();
   expect(errors).toEqual([]);
 });
 
@@ -146,15 +152,20 @@ for (const theme of ['light', 'dark']) {
       await page.goto('/whatsnew.html');
       await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await page.getByText('Past releases').click();
       for (const entry of await page.locator('.release-entry').all()) {
+        const id = await entry.getAttribute('id');
+        await page.locator(`.release-nav a[href="#${id}"]`).click();
+        await expect(entry).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
         expect(await entry.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
-      }
-      for (const figure of await page.locator('.release-figure').all()) {
-        await expect(figure.getByRole('img')).toHaveAccessibleName(/^Illustration:/);
-        const bounds = await figure.locator('svg').boundingBox();
-        expect(bounds.width).toBeGreaterThan(240);
-        expect(bounds.x).toBeGreaterThanOrEqual(0);
-        expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+        for (const figure of await entry.locator('.release-figure').all()) {
+          await expect(figure.getByRole('img')).toHaveAccessibleName(/^Illustration:/);
+          const bounds = await figure.locator('svg').boundingBox();
+          expect(bounds.width).toBeGreaterThan(240);
+          expect(bounds.x).toBeGreaterThanOrEqual(0);
+          expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+        }
       }
     });
   }
@@ -187,8 +198,9 @@ test('homepage to release history navigation works without JavaScript', async ({
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/whatsnew\.html$/);
   const releases = page.getByRole('navigation', { name: 'Releases', exact: true });
-  await releases.getByRole('link', { name: '2.5 · Upcoming', exact: true }).click();
+  await releases.getByRole('link', { name: '2.5.0 & 2.5.1', exact: true }).click();
   await expect(page.locator('#v2-5 h2')).toBeInViewport();
+  await releases.getByText('Past releases').click();
   await releases.getByRole('link', { name: '2.0', exact: true }).click();
   await expect(page.locator('#v2-0 h2')).toBeInViewport();
   await expect(page.locator('[data-theme-toggle]')).toBeHidden();
