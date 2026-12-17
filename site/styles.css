@@ -4038,18 +4038,32 @@ p a,
   list-style: none;
 }
 
-.release-nav a {
-  display: inline-block;
+.release-nav a,
+.release-nav summary {
   padding: 0.6rem 1rem;
   border: 1px solid var(--border);
   border-radius: var(--r-md);
   background: var(--surface);
   color: var(--accent);
   font-weight: 600;
+  cursor: pointer;
 }
 
-.release-nav a:hover {
+.release-nav a {
+  display: block;
+}
+
+.release-nav details a {
+  margin-top: 0.25rem;
+}
+
+.release-nav a:hover,
+.release-nav summary:hover {
   background: var(--surface-2);
+}
+
+.release-history > article:nth-of-type(n + 3):not(:target) {
+  display: none;
 }
 
 .release-entry {
