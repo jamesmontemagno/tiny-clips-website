@@ -125,6 +125,87 @@
     }
   }
 
+  /* ---- Tiny Clips 3.0 handoffs: one take, three outputs ---- */
+  const handoffLab = document.querySelector('[data-handoff-lab]');
+  if (handoffLab) {
+    const tablist = handoffLab.querySelector('[role="tablist"]');
+    const tabs = Array.from(handoffLab.querySelectorAll('[role="tab"]'));
+    const uses = handoffLab.querySelector('[data-handoff-uses]');
+    const selectHandoff = (selected) => {
+      tabs.forEach((tab) => {
+        const isActive = tab === selected;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.tabIndex = isActive ? 0 : -1;
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !isActive;
+      });
+      handoffLab.dataset.active = selected.dataset.handoff;
+      if (uses) {
+        const label = selected.querySelector('.handoff-tab-label');
+        const name = Array.from(label.children).find((node) => getComputedStyle(node).display !== 'none') || label;
+        uses.replaceChildren();
+        const strong = document.createElement('strong');
+        strong.textContent = name.textContent;
+        uses.append(strong, ` uses ${selected.dataset.uses}`);
+      }
+    };
+
+    if (tablist && tabs.length) {
+      // Without JavaScript all three outputs stay visible below the take.
+      tabs.forEach((tab) => {
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (!panel) return;
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.tabIndex = 0;
+      });
+      tablist.hidden = false;
+      selectHandoff(tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0]);
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectHandoff(tab));
+        tab.addEventListener('keydown', (event) => {
+          let next = null;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          if (next !== null) {
+            event.preventDefault();
+            selectHandoff(tabs[next]);
+            tabs[next].focus();
+          }
+        });
+      });
+    }
+  }
+
+  /* ---- Tiny Clips 3.0 Demo Kit: the files you choose are the files you get ---- */
+  const demoKit = document.querySelector('[data-demo-kit]');
+  if (demoKit) {
+    const boxes = Array.from(demoKit.querySelectorAll('[data-kit-output]'));
+    const files = new Map(
+      Array.from(demoKit.querySelectorAll('[data-kit-file]')).map((item) => [item.dataset.kitFile, item])
+    );
+    const count = demoKit.querySelector('[data-kit-count]');
+    const empty = demoKit.querySelector('[data-kit-empty]');
+    const refreshKit = () => {
+      let chosen = 0;
+      boxes.forEach((box) => {
+        const file = files.get(box.dataset.kitOutput);
+        if (file) file.hidden = !box.checked;
+        if (box.checked) chosen += 1;
+      });
+      if (count) count.textContent = chosen === 1 ? '1 file will be saved' : `${chosen} files will be saved`;
+      if (empty) empty.hidden = chosen > 0;
+    };
+    boxes.forEach((box) => {
+      box.disabled = false;
+      box.addEventListener('change', refreshKit);
+    });
+    refreshKit();
+  }
+
   /* ---- Install platform tabs ---- */
   const platformTabs = Array.from(document.querySelectorAll('.platform-tab'));
   const platformPanels = Array.from(document.querySelectorAll('.platform-panel'));

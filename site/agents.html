@@ -89,6 +89,7 @@
             <p class="docs-toc-title">On this page</p>
             <ul>
               <li><a href="#what-agents-can-do">What agents can do</a></li>
+              <li><a href="#whats-new-3">New for agents in 3.0</a></li>
               <li><a href="#requirements">Requirements</a></li>
               <li><a href="#turn-on">Turn it on</a></li>
               <li><a href="#plugin">Install the plugin</a></li>
@@ -134,6 +135,16 @@
             <li>List, reveal, and copy clips in your library</li>
           </ul>
           <p>Tiny Clips can't click, type, or scroll in other apps. An agent needs its own browser or desktop tools for that, including to scroll a page during a scrolling capture.</p>
+
+          <h2 id="whats-new-3">New for agents in 3.0</h2>
+          <p><span class="doc-tag">New in 3.0</span>These commands and limits arrive with <a href="./whatsnew.html#v3-0">Tiny Clips 3.0</a>.</p>
+          <ul class="legal-list">
+            <li><strong>Export one step.</strong> Pass <code>segmentId</code> to <code>studio.export</code> to render only that step's active take, with its own transitions and none into or out of other steps. The project, its timeline, and its export list don't change, and private notes, scripts, and other takes are never included.</li>
+            <li><strong>Styles.</strong> List, read, save, and delete screenshot styles with <code>screenshot.style.*</code>. Do the same for Studio styles with <code>studio.style.*</code>, and apply one to a project as a single undoable edit. Deleting a style always asks for approval in the app.</li>
+            <li><strong>Pointer polish.</strong> Set <code>overlays.cursor</code> through <code>studio.project.edit</code> to enable the pointer and change its size, smoothing, and idle hiding. It applies to new Studio recordings made without the pointer in their video.</li>
+            <li><strong>GIF length.</strong> A GIF an agent records keeps running until stopped, with the same limit as a manual-length GIF in the app.</li>
+            <li><strong>Interactive only.</strong> Agents can't use Demo Kit, the floating screenshot preview, Pin to screen, or Show keyboard shortcuts, and they can't request Input Monitoring. Finished captions are reviewed and applied in Studio. Agents can't run Find sensitive text or Find name or phrase, so use <code>editor.annotate</code> with known bounds and solid redactions instead.</li>
+          </ul>
 
           <h2 id="requirements">Requirements</h2>
           <ul class="legal-list">

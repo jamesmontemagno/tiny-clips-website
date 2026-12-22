@@ -91,6 +91,9 @@
               <li><a href="#webcam">Webcam overlay</a></li>
               <li><a href="#teleprompter">Teleprompter</a></li>
               <li><a href="#trim">Trim the result</a></li>
+              <li><a href="#trimmer-handoffs">From the trimmer to your next step</a></li>
+              <li><a href="#mark-moments">Mark moments</a></li>
+              <li><a href="#gif-editor">GIF length and the GIF editor</a></li>
             </ul>
           </nav>
         </details>
@@ -98,6 +101,7 @@
         <article class="legal-content doc-content docs-article">
           <h1 class="legal-title">Video and GIF recording</h1>
           <p class="doc-lead">Record your screen to MP4 or an animated GIF, with the extras you need for a clear demo.</p>
+          <p class="doc-note"><strong>New in Tiny Clips 3.0.</strong> Sections marked <span class="doc-tag">New in 3.0</span> describe features added in 3.0. Read <a href="./whatsnew.html#v3-0">what's new in 3.0</a> for the full list.</p>
 
           <h2 id="record">Make a recording</h2>
           <ol class="doc-steps">
@@ -159,6 +163,40 @@
             <li>Step frame by frame, and choose a speed preset.</li>
             <li>Export a single frame as an image.</li>
             <li>Remove the audio from a video.</li>
+          </ul>
+
+          <h2 id="trimmer-handoffs">From the trimmer to your next step</h2>
+          <p><span class="doc-tag">New in 3.0</span>The trimmer is redesigned around one idea: record once, then choose what to make. Set In and Out with <kbd>I</kbd> and <kbd>O</kbd>, play the selection with <kbd>Space</kbd>, and park the playhead on a moment that matters. The footer states the result before you save, and nothing is exported until you choose it.</p>
+          <ul class="legal-list">
+            <li><strong>Annotate this frame.</strong> Opens the picture at the playhead in the <a href="./docs-editor.html">screenshot editor</a>.</li>
+            <li><strong>Make GIF from selection.</strong> Opens up to 30 seconds in the GIF editor, silent at 1x. If the selection is longer, Tiny Clips asks for 30 seconds or less.</li>
+            <li><strong>Continue in Studio.</strong> Opens the selection at the playhead in <a href="./docs-studio.html">Studio</a>, paused, with trim and mute still editable. It saves an editable draft, not another MP4. If a project already uses the video, open it unchanged or make a separate draft.</li>
+            <li><strong>Come back to the same take.</strong> Close the screenshot editor or GIF editor to return to the same paused video with your edits intact, and without saving an unsaved take.</li>
+            <li><strong>Saving.</strong> The primary button reads <strong>Done</strong> for an unchanged saved recording, and <strong>Save a Copy</strong> for an edited one, which keeps the original. A failed save stays in the trimmer with a <strong>Retry</strong> button, and never replaces an existing file.</li>
+            <li><strong>Originals and audio.</strong> <strong>Delete original…</strong> is a separate button and always asks first. <strong>No audio</strong> replaces <strong>Remove audio</strong> only when the recording has no audio track. A warning stays visible while the saved MP4 will have retimed sound.</li>
+            <li><strong>Closing an unsaved recording.</strong> On macOS, Esc, the close button, and <kbd>⌘</kbd>+<kbd>W</kbd> always ask before discarding it, even with Esc confirmation turned off, and <strong>Keep Editing</strong> is the default. On Windows, closing the trimmer with <strong>X</strong> keeps the original.</li>
+          </ul>
+          <p class="os-macos-only"><strong>On macOS,</strong> <strong>Output speed</strong> offers exact presets from 0.5x to 2x and changes the saved movie. Continue in Studio keeps the original audio at 1x, or uses your chosen speed with the original audio silenced.</p>
+          <p class="os-windows-only"><strong>On Windows,</strong> <strong>Preview speed</strong> changes playback in the trimmer only. The saved MP4 is always 1x, and Continue in Studio opens at 1x.</p>
+
+          <h2 id="mark-moments">Mark moments</h2>
+          <p><span class="doc-tag">New in 3.0</span>While recording a video, press <kbd>M</kbd> while the recording panel is in front, or choose its Mark moment button, to note the current time without pausing. Nothing is added to the picture or the sound, and pressing it adds no click ring. Screen readers confirm each mark.</p>
+          <ul class="legal-list">
+            <li>Marks made while paused or before the first frame are ignored.</li>
+            <li>In the trimmer, moments appear on the waveform. Jump between them with <strong>Previous moment</strong> and <strong>Next moment</strong> or the <kbd>↑</kbd> and <kbd>↓</kbd> keys. A jump moves only the playhead, not In, Out, speed, or sound.</li>
+            <li>Marks are never saved in the video, a GIF, or Studio.</li>
+          </ul>
+
+          <h2 id="gif-editor">GIF length and the GIF editor</h2>
+          <p><span class="doc-tag">New in 3.0</span>Before you record a GIF, choose a length: <strong>5 s</strong>, <strong>10 s</strong>, or <strong>Manual</strong>, up to the longest GIF that fits the area at the current frame rate (at most 900 frames). A length that doesn't fit is unavailable, and the recorder says why. The recorder shows the time left, and a GIF that reaches its length finishes exactly as if you pressed Stop.</p>
+          <ul class="legal-list">
+            <li><strong>File size limit.</strong> Fit a copy under 1, 2, 5, or 10 MB, or a custom limit. Choose <strong>Sharp text</strong> or <strong>Smooth motion</strong>, and compare <strong>Edited</strong> and <strong>Fitted</strong> before you save. The original is never replaced.</li>
+            <li><strong>Loop it well.</strong> <strong>Preview loop join</strong> plays the end into the start without changing the trim, and <strong>Final frame hold</strong> adds time to the last frame.</li>
+            <li><strong>More room.</strong> Crop the whole loop with the picture enlarged. Cancel returns to the same frame and zoom.</li>
+            <li><strong>True timing.</strong> Captured GIFs keep each frame's real timing, so a still screen or a pause no longer makes the GIF shorter or faster than your recording.</li>
+            <li><strong>Copy a frame.</strong> On Windows, press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy the displayed frame without saving a PNG.</li>
+            <li><strong>Saving.</strong> <strong>Save a Copy</strong> (<strong>Save Fitted Copy</strong> when fitting is on) keeps the original and every earlier edit. For an unsaved take or a video selection, <strong>Save GIF</strong> creates the first file. <strong>Frame</strong> saves or copies the displayed frame, or saves all source frames. The trash button and <strong>Discard…</strong> ask before deleting or discarding anything.</li>
+            <li><strong>Preview.</strong> On Windows, the preview shows the first selected frame right away and keeps long pauses. A failed save keeps the selected frame in view so you can retry.</li>
           </ul>
         </article>
       </main>

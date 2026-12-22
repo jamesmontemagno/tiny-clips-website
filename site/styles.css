@@ -5284,6 +5284,13 @@ tbody td {
   fill: var(--mock-track);
 }
 
+.fg-wave {
+  fill: none;
+  stroke: var(--mock-track);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
 .fg-rule {
   fill: none;
   stroke: var(--mock-line);
@@ -5536,6 +5543,960 @@ tbody td {
 @media (max-width: 600px) {
   .doc-toc ul {
     columns: 1;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Tiny Clips 3.0 handoffs (homepage) and version tags (docs)
+   ------------------------------------------------------------------------- */
+
+.section-handoffs {
+  background: linear-gradient(to bottom, var(--bg-2), var(--bg));
+}
+
+.handoffs-status-row {
+  margin-bottom: 0.9rem;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.handoffs-status,
+.doc-tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--mock-current-border);
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.handoffs-status {
+  margin-right: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.doc-tag {
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+li > .doc-tag,
+p > .doc-tag:first-child {
+  margin: 0 0.4rem 0 0;
+}
+
+.handoff-story {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.handoff-story + .handoff-story {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--border);
+}
+
+.handoff-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+  margin-bottom: 1.5rem;
+}
+
+.handoff-head h3 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.handoff-head p {
+  color: var(--text-2);
+}
+
+.handoff-head .trust-list {
+  margin-top: 0;
+  font-size: 0.92rem;
+}
+
+.handoff-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+  padding: clamp(0.9rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+
+.handoff-take,
+.handoff-pick {
+  min-width: 0;
+}
+
+.handoff-take .mock-window,
+.handoff-panel .mock-window {
+  box-shadow: var(--shadow-md);
+}
+
+.ho-body {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.8rem;
+  background: var(--mock-panel);
+}
+
+.ho-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+  color: var(--mock-muted);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.ho-readout strong {
+  color: var(--mock-text);
+}
+
+.handoff-uses {
+  margin-top: 0.9rem;
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+/* A small sample app that every output below is made from */
+.ho-ui {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--mock-border);
+  border-radius: 8px;
+  background: var(--mock-surface);
+  aspect-ratio: 16 / 10;
+  color: var(--mock-text);
+  container-type: inline-size;
+}
+
+.ho-ui-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  height: 9.5%;
+  align-items: center;
+  gap: 1.4cqi;
+  padding: 0 2.6cqi;
+  border-bottom: 1px solid var(--mock-line);
+  background: var(--mock-bar);
+  color: var(--mock-muted);
+  font-size: max(7px, 2.5cqi);
+  font-weight: 600;
+}
+
+.ho-ui-bar i {
+  width: 1.8cqi;
+  height: 1.8cqi;
+  border-radius: 50%;
+  background: var(--mock-track);
+}
+
+.ho-ui-nav {
+  position: absolute;
+  inset: 9.5% auto 0 0;
+  display: grid;
+  width: 20%;
+  align-content: start;
+  gap: 3cqi;
+  padding: 4cqi 3cqi;
+  border-right: 1px solid var(--mock-line);
+  background: var(--mock-panel);
+}
+
+.ho-ui-nav i {
+  height: 1.5cqi;
+  border-radius: 99px;
+  background: var(--mock-track);
+}
+
+.ho-ui-nav i:first-child {
+  width: 70%;
+  background: var(--mock-accent);
+}
+
+.ho-ui-heading,
+.ho-ui-label,
+.ho-ui-field,
+.ho-ui-button {
+  position: absolute;
+  left: 26%;
+  font-size: max(7px, 2.6cqi);
+}
+
+.ho-ui-heading {
+  top: 17%;
+  font-size: max(9px, 3.6cqi);
+  font-weight: 700;
+}
+
+.ho-ui-label {
+  top: 31%;
+  color: var(--mock-muted);
+}
+
+.ho-ui-field {
+  top: 39%;
+  display: flex;
+  width: 46%;
+  height: 11%;
+  align-items: center;
+  padding-left: 2cqi;
+  border: 1px solid var(--mock-border);
+  border-radius: 5px;
+}
+
+.ho-ui-button {
+  top: 60%;
+  display: grid;
+  width: 26%;
+  height: 12%;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--mock-track);
+  color: var(--mock-muted);
+  font-weight: 700;
+}
+
+.ho-ui-card {
+  position: absolute;
+  top: 17%;
+  right: 4%;
+  display: grid;
+  width: 17%;
+  height: 30%;
+  align-content: start;
+  gap: 2.5cqi;
+  padding: 2.4cqi;
+  border: 1px solid var(--mock-line);
+  border-radius: 5px;
+  background: var(--mock-panel);
+}
+
+.ho-ui-card i {
+  height: 1.4cqi;
+  border-radius: 99px;
+  background: var(--mock-track);
+}
+
+.ho-time {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(8, 13, 25, 0.84);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.ho-frame {
+  position: relative;
+}
+
+/* Take timeline: waveform, In/Out selection, playhead, and a marked moment */
+.ho-timeline {
+  position: relative;
+  height: 3.4rem;
+  border: 1px solid var(--mock-line);
+  border-radius: 8px;
+  background: var(--mock-surface);
+}
+
+.ho-wave {
+  position: absolute;
+  inset: 0.45rem 0.4rem;
+  width: calc(100% - 0.8rem);
+  height: calc(100% - 0.9rem);
+  fill: none;
+  stroke: var(--mock-track);
+  stroke-linecap: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.ho-selection {
+  position: absolute;
+  inset: 3px auto 3px 16.667%;
+  width: 66.667%;
+  border: 2px solid var(--mock-current-border);
+  border-radius: 6px;
+  background: var(--mock-select);
+  transition:
+    border-color var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+.ho-playhead {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: 41.667%;
+  width: 2px;
+  background: var(--mock-playhead);
+  transition: box-shadow var(--dur) var(--ease);
+}
+
+.ho-playhead::before {
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mock-playhead);
+  content: '';
+}
+
+.ho-flag {
+  position: absolute;
+  top: 3px;
+  left: calc(41.667% + 6px);
+  display: block;
+  width: 9px;
+  height: 7px;
+  background: var(--rec);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.handoff-lab[data-active='gif'] .ho-selection,
+.handoff-lab[data-active='studio'] .ho-selection {
+  border-color: var(--mock-accent);
+  background: color-mix(in srgb, var(--mock-accent) 22%, transparent);
+}
+
+.handoff-lab[data-active='frame'] .ho-playhead,
+.handoff-lab[data-active='studio'] .ho-playhead {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mock-playhead) 28%, transparent);
+}
+
+/* Handoff chooser */
+.handoff-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.handoff-tabs[hidden] {
+  display: none;
+}
+
+.handoff-tab {
+  display: grid;
+  min-height: 44px;
+  align-content: start;
+  gap: 0.15rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.handoff-tab:hover {
+  border-color: var(--border-strong);
+}
+
+.handoff-tab[aria-selected='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.handoff-tab-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.handoff-tab-sub {
+  color: var(--text-2);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.handoff-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.handoff-panel[hidden] {
+  display: none;
+}
+
+.handoff-panel + .handoff-panel {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.handoff-panel:focus-visible {
+  outline-offset: 6px;
+}
+
+.handoff-output {
+  min-width: 0;
+}
+
+.handoff-output-copy h4 {
+  margin-bottom: 0.4rem;
+}
+
+.handoff-output-copy p {
+  color: var(--text-2);
+  font-size: 0.93rem;
+}
+
+.handoff-output-copy p + p {
+  margin-top: 0.5rem;
+}
+
+.ho-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.ho-chip {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--mock-line);
+  border-radius: var(--r-pill);
+  background: var(--mock-surface);
+  color: var(--mock-text-2);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ho-chip.is-current {
+  border-color: var(--mock-current-border);
+  background: var(--mock-current-bg);
+  color: var(--mock-current-text);
+}
+
+.ho-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ho-primary {
+  flex: none;
+  padding: 0.2rem 0.7rem;
+  border-radius: 7px;
+  background: var(--mock-primary);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Annotations drawn on the frame (the app draws these in its own colors) */
+.ho-anno-rect {
+  position: absolute;
+  top: 57%;
+  left: 24.5%;
+  width: 30%;
+  height: 18%;
+  border: 2px solid #d0293a;
+  border-radius: 4px;
+}
+
+.ho-anno-badge {
+  position: absolute;
+  top: 52%;
+  left: 21.5%;
+  display: grid;
+  width: 5cqi;
+  height: 5cqi;
+  place-items: center;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #d0293a;
+  color: #fff;
+  font-size: max(7px, 2.8cqi);
+  font-weight: 700;
+}
+
+.ho-anno-arrow {
+  position: absolute;
+  top: 66%;
+  left: 52%;
+  width: 22%;
+  height: 20%;
+  overflow: visible;
+  fill: none;
+  stroke: #d0293a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.ho-anno-callout {
+  position: absolute;
+  top: 82%;
+  left: 55%;
+  padding: 1cqi 2.2cqi;
+  border-radius: 5px;
+  background: #d0293a;
+  color: #fff;
+  font-size: max(7px, 2.6cqi);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* GIF editor: filmstrip with a looping scan */
+.ho-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--mock-current-border);
+  border-radius: 7px;
+  background: var(--mock-select);
+}
+
+.ho-strip i {
+  height: 2.1rem;
+  border-radius: 4px;
+  background:
+    linear-gradient(160deg, transparent 50%, rgba(255, 255, 255, 0.25) 51%, transparent 80%),
+    linear-gradient(145deg, #8ca9e4, #455d97);
+}
+
+.ho-strip i:nth-child(even) {
+  filter: saturate(0.85) brightness(1.08);
+}
+
+.ho-strip b {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  left: 3px;
+  width: calc((100% - 27px) / 8);
+  border: 2px solid var(--mock-surface);
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px var(--mock-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ho-strip b {
+    animation: ho-scan 4s steps(8, jump-none) infinite;
+  }
+}
+
+@keyframes ho-scan {
+  to {
+    transform: translateX(calc(700% + 21px));
+  }
+}
+
+/* Studio draft: one clip, original audio, paused at the playhead */
+.ho-lanes {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 0.5rem 0.5rem 0.5rem 4.2rem;
+  border: 1px solid var(--mock-line);
+  border-radius: 8px;
+  background: var(--mock-timeline);
+}
+
+.ho-lane {
+  position: relative;
+  display: flex;
+  height: 1.55rem;
+  align-items: center;
+  border: 1px solid var(--mock-line);
+  border-radius: 5px;
+  background: var(--mock-panel);
+}
+
+.ho-lane > span:first-child {
+  position: absolute;
+  left: -3.85rem;
+  width: 3.5rem;
+  color: var(--mock-text-2);
+  font-size: 0.62rem;
+}
+
+.ho-clip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background:
+    linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.28) 41%, transparent 75%),
+    linear-gradient(145deg, #8ca9e4, #455d97);
+}
+
+.ho-clip.is-audio {
+  background: repeating-linear-gradient(90deg, var(--mock-track) 0 2px, transparent 2px 5px);
+}
+
+.ho-lane-empty {
+  padding-left: 0.5rem;
+  color: var(--mock-muted);
+  font-size: 0.62rem;
+}
+
+.ho-lanes .ho-playhead {
+  left: calc(4.2rem + (100% - 4.7rem) * 0.375);
+  top: 0.2rem;
+  bottom: 0.2rem;
+}
+
+.ho-lanes .ho-playhead::before {
+  top: -3px;
+}
+
+/* Demo Kit */
+.dk {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(0.9rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+
+.dk-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--mock-line);
+  border-radius: var(--r-md);
+  background: var(--mock-panel);
+  color: var(--mock-text);
+}
+
+.dk-plan-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.dk-steps {
+  display: flex;
+  flex: 1 1 18rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dk-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--mock-line);
+  border-radius: var(--r-pill);
+  background: var(--mock-surface);
+  color: var(--mock-text-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.dk-steps li.is-highlighted {
+  border-color: var(--mock-current-border);
+  background: var(--mock-current-bg);
+  color: var(--mock-current-text);
+}
+
+.dk-steps small {
+  color: inherit;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.dk-open {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--mock-current-border);
+  border-radius: 8px;
+  background: var(--mock-current-bg);
+  color: var(--mock-current-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.dk-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.dk-sheet,
+.dk-files {
+  display: grid;
+  min-width: 0;
+  gap: 0.6rem;
+  padding: 1rem;
+  border: 1px solid var(--mock-border);
+  border-radius: 14px;
+  background: var(--mock-surface);
+  box-shadow: var(--shadow-md);
+  color: var(--mock-text);
+}
+
+.dk-sheet h4,
+.dk-files h4 {
+  font-size: 1rem;
+}
+
+.dk-sheet-sub {
+  color: var(--mock-muted);
+  font-size: 0.82rem;
+}
+
+.dk-options {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dk-option {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0 0.7rem;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--mock-line);
+  border-radius: 10px;
+  background: var(--mock-surface);
+  cursor: pointer;
+}
+
+.dk-option:has(input:checked) {
+  border-color: var(--mock-current-border);
+  background: var(--mock-current-bg);
+}
+
+.dk-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.dk-option input {
+  width: 1.5rem;
+  height: 1.5rem;
+  grid-row: span 2;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.dk-option-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.dk-option-detail {
+  color: var(--mock-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.dk-option:has(input:checked) .dk-option-detail {
+  color: var(--mock-current-text);
+}
+
+.dk-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--mock-muted);
+  font-size: 0.8rem;
+}
+
+.dk-folder {
+  margin: 0;
+  color: var(--mock-muted);
+  font-size: 0.8rem;
+}
+
+.dk-file-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dk-file {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 0 0.7rem;
+  align-items: center;
+  padding: 0.45rem;
+  border: 1px solid var(--mock-line);
+  border-radius: 10px;
+  background: var(--mock-panel);
+}
+
+.dk-file[hidden] {
+  display: none;
+}
+
+.dk-thumb {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #7a95d6, #3f548d);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+}
+
+.dk-thumb.is-gif {
+  background: linear-gradient(135deg, #e49a4b, #b15a3a);
+}
+
+.dk-thumb.is-doc {
+  background: var(--mock-raised);
+  color: var(--mock-text-2);
+}
+
+.dk-thumb.is-still {
+  background: linear-gradient(135deg, #8a7cf0, #5b4cb8);
+}
+
+.dk-file-name {
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.dk-file-kind {
+  display: block;
+  color: var(--mock-muted);
+  font-size: 0.74rem;
+  font-weight: 400;
+}
+
+.dk-chapters {
+  display: grid;
+  grid-column: 2;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  color: var(--mock-text-2);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  list-style: none;
+}
+
+.dk-empty {
+  margin: 0;
+  padding: 0.8rem;
+  border: 1px dashed var(--mock-border);
+  border-radius: 10px;
+  color: var(--mock-muted);
+  font-size: 0.82rem;
+}
+
+.dk-empty[hidden] {
+  display: none;
+}
+
+.dk-not-saved {
+  margin: 0;
+  color: var(--mock-muted);
+  font-size: 0.8rem;
+}
+
+.handoff-foot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem clamp(1rem, 3vw, 2rem);
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handoff-foot li {
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+.handoff-foot strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--text);
+}
+
+.handoffs-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.handoffs-disclaimer {
+  max-width: 46rem;
+  margin: 1rem auto 0;
+  color: var(--text-3);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .handoff-head,
+  .handoff-lab,
+  .dk-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .handoff-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .handoff-panel,
+  .handoff-foot {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
