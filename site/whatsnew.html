@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>What's new — Tiny Clips</title>
-    <meta name="description" content="What's new in Tiny Clips 2.5.0 and 2.5.1 for Windows and macOS: Studio voiceovers, timeline zoom, Magnify lenses, new shapes, and image backdrops." />
+    <meta name="description" content="What's new in Tiny Clips 3.0 for Windows and macOS: one recording to a screenshot, GIF, or Studio draft, plus Demo Kit. See what's new in 2.5 too." />
     <meta name="author" content="Refractored LLC" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="color-scheme" content="light dark" />
@@ -14,11 +14,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinyclips.app/whatsnew.html" />
     <meta property="og:title" content="What's new — Tiny Clips" />
-    <meta property="og:description" content="What's new in Tiny Clips 2.5.0 and 2.5.1 for Windows and macOS: Studio voiceovers, timeline zoom, Magnify lenses, new shapes, and image backdrops." />
+    <meta property="og:description" content="What's new in Tiny Clips 3.0 for Windows and macOS: one recording to a screenshot, GIF, or Studio draft, plus Demo Kit. See what's new in 2.5 too." />
     <meta property="og:image" content="https://tinyclips.app/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="What's new — Tiny Clips" />
-    <meta name="twitter:description" content="What's new in Tiny Clips 2.5.0 and 2.5.1 for Windows and macOS: Studio voiceovers, timeline zoom, Magnify lenses, new shapes, and image backdrops." />
+    <meta name="twitter:description" content="What's new in Tiny Clips 3.0 for Windows and macOS: one recording to a screenshot, GIF, or Studio draft, plus Demo Kit. See what's new in 2.5 too." />
     <meta name="twitter:image" content="https://tinyclips.app/assets/og-image.png" />
     <link rel="icon" type="image/png" sizes="128x128" href="./assets/app-icon-128.png" />
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon-256.png" />
@@ -67,11 +67,12 @@
           </div>
           <nav aria-label="Releases">
             <ul class="release-nav">
+              <li><a href="#v3-0">3.0</a></li>
               <li><a href="#v2-5">2.5.0 &amp; 2.5.1</a></li>
-              <li><a href="#v2-4">2.4</a></li>
               <li>
                 <details>
                   <summary>Past releases</summary>
+                  <a href="#v2-4">2.4</a>
                   <a href="#v2-3">2.3</a>
                   <a href="#v2-1">2.1</a>
                   <a href="#v2-0">2.0</a>
@@ -80,9 +81,159 @@
             </ul>
           </nav>
 
+          <article class="release-entry" id="v3-0" aria-labelledby="v3-0-title">
+            <h2 id="v3-0-title">3.0 — One take. Every output you need.</h2>
+            <p class="release-meta"><strong class="release-status">Available now</strong> Windows &amp; macOS</p>
+
+            <div class="release-art-grid">
+              <figure class="doc-figure release-figure">
+                <svg class="fg" viewBox="0 0 480 288" role="img" aria-labelledby="release-handoff-art">
+                  <title id="release-handoff-art">Illustration: a video trimmer with a selection and a playhead leads to three results: an annotated screenshot, a GIF filmstrip, and a Studio draft timeline.</title>
+                  <rect class="fg-win" x="30" y="16" width="420" height="106" rx="12" />
+                  <rect class="fg-bar" x="30" y="16" width="420" height="26" rx="12" />
+                  <text class="fg-t-title" x="48" y="34">Video trimmer</text>
+                  <rect class="fg-panel" x="46" y="52" width="388" height="60" rx="8" />
+                  <path class="fg-rule" d="M60 82h360" />
+                  <path class="fg-wave" d="M64 74v16m10-24v32m10-20v8m10-18v28m10-24v20m10-14v8m10-22v36m10-18v10m10-24v30m10-16v8m10-24v32m10-20v10m10-22v28m10-14v8m10-24v32m10-18v10m10-24v28m10-14v8m10-22v32m10-18v10m10-24v28m10-14v8m10-22v32m10-18v10m10-24v28m10-14v8m10-22v32" />
+                  <rect class="fg-sel" x="146" y="60" width="188" height="44" rx="6" />
+                  <path class="fg-accent" d="M240 54v60" />
+                  <circle class="fg-solid" cx="240" cy="54" r="5" />
+                  <path class="fg-accent" d="M240 122v10M90 132h300M90 132v12M240 132v12M390 132v12" />
+                  <rect class="fg-win" x="30" y="144" width="120" height="116" rx="10" />
+                  <rect class="fg-sk" x="42" y="156" width="96" height="58" rx="5" />
+                  <rect class="fg-sel" x="56" y="170" width="56" height="26" rx="4" />
+                  <circle class="fg-rec" cx="56" cy="170" r="9" />
+                  <text class="fg-t-on" x="52.5" y="175">1</text>
+                  <text class="fg-t-title" x="42" y="236">Screenshot</text>
+                  <text class="fg-t-muted" x="42" y="252">One frame</text>
+                  <rect class="fg-win" x="180" y="144" width="120" height="116" rx="10" />
+                  <rect class="fg-sk" x="190" y="156" width="46" height="34" rx="4" />
+                  <rect class="fg-sk" x="240" y="156" width="46" height="34" rx="4" />
+                  <rect class="fg-sel" x="190" y="196" width="46" height="18" rx="4" />
+                  <rect class="fg-sk" x="240" y="196" width="46" height="18" rx="4" />
+                  <text class="fg-t-title" x="192" y="236">GIF</text>
+                  <text class="fg-t-muted" x="192" y="252">30 s, silent</text>
+                  <rect class="fg-win" x="330" y="144" width="120" height="116" rx="10" />
+                  <rect class="fg-sk" x="342" y="156" width="96" height="36" rx="5" />
+                  <rect class="fg-sel" x="342" y="198" width="96" height="8" rx="3" />
+                  <rect class="fg-sk" x="342" y="210" width="62" height="8" rx="3" />
+                  <text class="fg-t-title" x="342" y="236">Studio draft</text>
+                  <text class="fg-t-muted" x="342" y="252">Editable</text>
+                </svg>
+                <figcaption><strong>One take, three ways forward.</strong> Illustration of the trimmer handing a frame, a selection, or both to the next editor. Not an app screenshot.</figcaption>
+              </figure>
+              <figure class="doc-figure release-figure">
+                <svg class="fg" viewBox="0 0 480 288" role="img" aria-labelledby="release-demokit-art">
+                  <title id="release-demokit-art">Illustration: a Studio window with a Demo Kit button leads to five local files: an MP4 video, subtitles, a GIF loop, a PNG still, and a chapters text file. The private Studio project is not included.</title>
+                  <rect class="fg-win" x="24" y="24" width="188" height="250" rx="12" />
+                  <rect class="fg-bar" x="24" y="24" width="188" height="26" rx="12" />
+                  <text class="fg-t-title" x="40" y="42">Studio</text>
+                  <rect class="fg-panel" x="38" y="62" width="160" height="92" rx="8" />
+                  <rect class="fg-sk" x="52" y="76" width="96" height="9" rx="4" />
+                  <rect class="fg-sk" x="52" y="93" width="66" height="7" rx="3" />
+                  <rect class="fg-sel" x="52" y="112" width="132" height="28" rx="6" />
+                  <text class="fg-t-muted" x="58" y="130">Highlight</text>
+                  <rect class="fg-sk" x="38" y="166" width="160" height="12" rx="4" />
+                  <rect class="fg-sk" x="38" y="184" width="108" height="12" rx="4" />
+                  <rect class="fg-primary" x="38" y="226" width="106" height="30" rx="8" />
+                  <text class="fg-t-on" x="52" y="245">Demo Kit…</text>
+                  <path class="fg-accent" d="M222 148h28m-9-8 9 8-9 8" />
+                  <rect class="fg-panel" x="262" y="24" width="194" height="250" rx="12" />
+                  <text class="fg-t-title" x="278" y="46">Saved to your folder</text>
+                  <rect class="fg-win" x="276" y="58" width="166" height="32" rx="7" />
+                  <rect class="fg-primary" x="284" y="66" width="30" height="16" rx="4" />
+                  <text class="fg-t-title" x="324" y="78">Video · MP4</text>
+                  <rect class="fg-win" x="276" y="96" width="166" height="32" rx="7" />
+                  <rect class="fg-sel" x="284" y="104" width="30" height="16" rx="4" />
+                  <text class="fg-t-title" x="324" y="116">Subtitles</text>
+                  <rect class="fg-win" x="276" y="134" width="166" height="32" rx="7" />
+                  <rect class="fg-rec" x="284" y="142" width="30" height="16" rx="4" />
+                  <text class="fg-t-title" x="324" y="154">Loop · GIF</text>
+                  <rect class="fg-win" x="276" y="172" width="166" height="32" rx="7" />
+                  <rect class="fg-ok" x="284" y="180" width="30" height="16" rx="4" />
+                  <text class="fg-t-title" x="324" y="192">Still · PNG</text>
+                  <rect class="fg-win" x="276" y="210" width="166" height="32" rx="7" />
+                  <rect class="fg-sk" x="284" y="218" width="30" height="16" rx="4" />
+                  <text class="fg-t-title" x="324" y="230">Chapters</text>
+                  <text class="fg-t-muted" x="278" y="262">Not saved: the project</text>
+                </svg>
+                <figcaption><strong>From Studio to a release you can share.</strong> Illustration of Demo Kit saving local files you choose, never the private project. Not an app screenshot.</figcaption>
+              </figure>
+            </div>
+
+            <div class="release-details">
+              <div>
+                <h3>Turn one recording into the right output</h3>
+                <p>Open a finished recording in the trimmer, set In and Out, park the playhead on the moment that matters, then choose what to make. Nothing is exported in between, and each choice shows what it uses.</p>
+                <ul class="legal-list">
+                  <li><strong>Annotate this frame.</strong> Open the picture at the playhead in the screenshot editor, then draw, redact, copy, or save it.</li>
+                  <li><strong>Make a GIF from a selection.</strong> Open up to 30 seconds in the GIF editor. The GIF is silent at 1x. A longer selection asks for 30 seconds or less.</li>
+                  <li><strong>Continue in Studio.</strong> Open the selection at the playhead with trim and mute still editable. It saves an editable draft, not another MP4. If a project already uses the video, open it unchanged or make a separate draft.</li>
+                  <li><strong>Come back to the same take.</strong> Close either editor to return to the paused video with your edits intact. An unsaved take is not saved until you choose to.</li>
+                </ul>
+                <p class="os-macos-only"><strong>On macOS,</strong> Output speed changes the saved movie. Studio plays original audio only at 1x, or uses your chosen speed with the original audio silenced.</p>
+                <p class="os-windows-only"><strong>On Windows,</strong> Preview speed changes playback in the trimmer only. The saved MP4 is always 1x, and Studio opens at 1x.</p>
+              </div>
+
+              <div>
+                <h3>Finish in Studio, then share the files</h3>
+                <ul class="legal-list">
+                  <li><strong>Demo Kit.</strong> Choose a finished MP4, reviewed subtitles, a size-limited step or Highlight GIF, a PNG from the final video, and reviewed public chapters. Everything saves to a local folder. Nothing is uploaded, and your private project is never shared. Existing files are kept, and a failed file can be retried by itself.</li>
+                  <li><strong>Highlights.</strong> Mark In and Out inside a recorded step to save a named moment. Replay it, adjust it, or export it as its own MP4 without trimming the main video. A retake or edit that removes its bounds asks for review.</li>
+                  <li><strong>Export Step.</strong> Preview one recorded step on its own and save it as a new MP4, with its own transitions, framing, and annotations. Notes, scripts, and other takes are never included. Agents can do the same with <code>studio.export</code> and a segment ID.</li>
+                  <li><strong>Plan → Chapters.</strong> Jump to recorded steps, then review and copy timestamps and public titles. Chapters aren't embedded in the video.</li>
+                  <li><strong>Caption finished video.</strong> Listen to the whole edit, including replacement narration. Review, replay, and correct a draft, or import SRT or WebVTT, before you apply it.</li>
+                </ul>
+                <p>Demo Kit is interactive only. Regular MP4 export is unchanged, and the preset remembers which outputs you pick, not the project or the folder.</p>
+              </div>
+            </div>
+
+            <h3>A look that stays yours</h3>
+            <ul class="legal-list">
+              <li><strong>Styles for screenshots and Studio.</strong> Create, edit, and import or export styles in <strong>Settings → Styles</strong>. A screenshot style remembers the canvas and each tool, shape, and callout, and can restyle existing marks in one undo. A Studio style holds the background, framing, screen card, camera, click rings, caption look, and annotation colors, and travels with the project.</li>
+              <li><strong>Default style.</strong> The screenshot editor remembers settings like stroke width, fill, and color for your next screenshot.</li>
+              <li><strong>Pointer polish.</strong> New Studio recordings keep the pointer out of the screen video and record its position and shape, so you can smooth its movement, draw it larger, or fade it out while it rests.</li>
+              <li><strong>Show keyboard shortcuts.</strong> Add editable shortcut labels to a Studio recording. It's off by default and leaves out regular typing. Review or remove labels before exporting. On macOS, it needs Input Monitoring.</li>
+            </ul>
+
+            <h3>Screenshots with more control</h3>
+            <ul class="legal-list">
+              <li><strong>Crop you can change later.</strong> An applied crop keeps the full screenshot, so you can widen, move, or remove it. Annotations stay editable.</li>
+              <li><strong>Replace Image.</strong> Keep your marks editable over a different file or a fresh capture. Preview their placement and review privacy before you save a new flattened copy.</li>
+              <li><strong>Find what to hide.</strong> Redact → Find name or phrase searches the cropped image on your device, and Find sensitive text now suggests likely payment cards and common API keys or tokens. You approve each match, and OCR can miss text.</li>
+              <li><strong>Floating preview and Pin to screen.</strong> Recent screenshots stack up without taking focus. Drag one into another app, copy it, annotate it, or pin it above your other windows.</li>
+              <li><strong>Freeze before selecting.</strong> Freeze the screen to capture menus and tooltips. If the display changes, the capture cancels instead of saving the wrong area.</li>
+              <li><strong>Precision tools.</strong> Pick a pixel as HEX, RGB, or HSL, measure a region, or read QR codes and barcodes locally. Results aren't saved.</li>
+            </ul>
+
+            <h3>Recording, trimming, and GIFs</h3>
+            <ul class="legal-list">
+              <li><strong>GIFs that stop on their own.</strong> Choose 5 s, 10 s, or a manual limit that fits the area. The recorder shows the time left and explains a length that doesn't fit.</li>
+              <li><strong>Mark moment.</strong> Press <kbd>M</kbd> during a recording to flag a moment without pausing. Marks appear on the trimmer waveform for jumping between moments, and are never saved in the video, GIF, or Studio.</li>
+              <li><strong>A redesigned trimmer.</strong> A compact waveform, <kbd>I</kbd> and <kbd>O</kbd> to set In and Out, <kbd>Space</kbd> to play the selection, and a footer that states the result before you save. A failed save stays open with a Retry button.</li>
+              <li><strong>A roomier GIF editor.</strong> Fit a copy under a file size limit, choose Sharp text or Smooth motion, compare Edited and Fitted, preview the loop join, and hold the final frame. Captured GIFs keep each frame's real timing.</li>
+              <li><strong>Calmer Studio and Settings.</strong> Single recordings show their name beside Clip. Background and Captions lead with what you adjust most. Settings gains Capture Behavior and Files &amp; Saving pages.</li>
+            </ul>
+
+            <aside class="doc-note" aria-labelledby="v3-0-platform-title">
+              <h3 id="v3-0-platform-title">Platform differences</h3>
+              <ul class="legal-list">
+                <li><strong>GIF size choices in Demo Kit.</strong> macOS offers 1, 2, 4, 8, or 16 MB. Windows offers 1, 2, 5, or 10 MB.</li>
+                <li><strong>Captions.</strong> On a Mac, generating captions needs macOS 26 or later and supported hardware. On Windows, you choose a speech model that downloads the first time. On either, you can import SRT or WebVTT.</li>
+                <li><strong>Where it lives.</strong> On Windows, Export step is in a segment's More menu, and Copy frame (<kbd>Ctrl</kbd>+<kbd>C</kbd>) is in the GIF editor.</li>
+              </ul>
+            </aside>
+
+            <aside class="doc-note" aria-labelledby="v3-0-projects-title">
+              <h3 id="v3-0-projects-title">Before you upgrade: Studio project compatibility</h3>
+              <p>New Studio recordings use project format v4. Apps that only support v3 or earlier can't open them, and Studio asks before it upgrades an older project.</p>
+            </aside>
+            <p>Read the <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md">macOS changelog</a> and <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md">Windows changelog</a> for more details. Learn the new tools in the <a href="./docs-recording.html#trimmer-handoffs">recording</a> and <a href="./docs-studio.html#demo-kit">Studio</a> guides.</p>
+          </article>
+
           <article class="release-entry" id="v2-5" aria-labelledby="v2-5-title">
             <h2 id="v2-5-title">2.5.0 &amp; 2.5.1 — Sharper focus, clearer sound</h2>
-            <p class="release-meta"><strong class="release-status">Available now</strong> Windows &amp; macOS</p>
+            <p class="release-meta">Windows &amp; macOS</p>
 
             <div class="release-layout">
               <figure class="doc-figure release-figure">

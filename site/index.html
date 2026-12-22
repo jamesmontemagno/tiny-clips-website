@@ -206,6 +206,14 @@
               },
               {
                 "@type": "Question",
+                "name": "What's new in Tiny Clips 3.0?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tiny Clips 3.0 for Windows and macOS lets one recording become an annotated screenshot, a GIF from a selection, or an editable Studio draft without exporting first. Studio adds Highlights, step export, and a local Demo Kit that saves release files: a finished MP4, reviewed subtitles, a GIF loop, a PNG still, and public chapters."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Which versions of Windows and macOS are supported?",
                 "acceptedAnswer": {
                   "@type": "Answer",
@@ -258,9 +266,9 @@
       <section class="hero hero-studio" aria-labelledby="hero-title">
         <div class="container hero-grid hero-studio-grid">
           <div class="hero-content">
-            <a class="studio-version-pill" href="./whatsnew.html">
+            <a class="studio-version-pill" href="./whatsnew.html#v3-0">
               <span class="studio-status-dot" aria-hidden="true"></span>
-              <span>What's new in Tiny Clips <span aria-hidden="true">↗</span></span>
+              <span>What's new in Tiny Clips 3.0 <span aria-hidden="true">↗</span></span>
             </a>
             <ul class="hero-capture-types">
               <li>Screenshots</li>
@@ -708,6 +716,343 @@
         </div>
       </section>
 
+      <!-- ============================== 3.0 HANDOFFS ============================== -->
+      <section class="section section-handoffs" id="handoffs" aria-labelledby="handoffs-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="handoffs-status-row"><span class="handoffs-status">New in Tiny Clips 3.0</span> Windows &amp; macOS</p>
+            <h2 id="handoffs-title">One take. Every output you need.</h2>
+            <p class="section-copy">
+              In Tiny Clips 3.0, a finished recording doesn't wait for an export. Turn it into a screenshot, a GIF, or an
+              editable Studio draft, then let Studio hand you the files you ship.
+            </p>
+          </div>
+
+          <!-- Story 1: one recording, three ways forward -->
+          <article class="handoff-story" aria-labelledby="handoff-take-title">
+            <div class="handoff-head">
+              <div>
+                <h3 id="handoff-take-title">One recording, three ways forward</h3>
+                <p>
+                  You recorded 12 seconds of a bug. In the trimmer, set In and Out, park the playhead on the moment that
+                  matters, then choose what to make. Nothing is exported in between.
+                </p>
+              </div>
+              <ul class="trust-list handoff-notes">
+                <li>Pick the frame, the selection, or both. Each option shows what it uses.</li>
+                <li>Close either editor to return to the same paused take, edits intact.</li>
+                <li>A GIF from a selection runs up to 30 seconds, silent at 1x.</li>
+              </ul>
+            </div>
+
+            <div class="handoff-lab" data-handoff-lab data-active="frame">
+              <div class="handoff-take" role="group" aria-label="The recorded take">
+                <div class="mock-window">
+                  <div class="mock-titlebar">
+                    <span class="mock-traffic"><i></i><i></i><i></i></span>
+                    <img src="./assets/app-icon-128.png" alt="" width="18" height="18" loading="lazy" decoding="async" />
+                    <strong>Video Trimmer</strong>
+                    <span class="mock-caption-buttons"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="ho-body">
+                    <div aria-hidden="true">
+                      <div class="ho-frame">
+                        <div class="ho-ui">
+                          <span class="ho-ui-bar"><i></i><i></i><i></i>Billing</span>
+                          <span class="ho-ui-nav"><i></i><i></i><i></i><i></i></span>
+                          <span class="ho-ui-heading">Billing settings</span>
+                          <span class="ho-ui-label">Plan</span>
+                          <span class="ho-ui-field">Monthly Supporter</span>
+                          <span class="ho-ui-button">Save changes</span>
+                          <span class="ho-ui-card"><i></i><i></i><i></i></span>
+                        </div>
+                        <span class="ho-time">0:05</span>
+                      </div>
+                      <div class="ho-timeline">
+                        <svg class="ho-wave" viewBox="0 0 240 30" preserveAspectRatio="none" focusable="false">
+                          <path d="M2 9v12M6 8v14M10 11v8M14 10v10M18 8v14M22 7.5v15M26 11.5v7M30 4.5v21M34 7.5v15M38 9v12M42 10.5v9M46 7.5v15M50 9v12M54 13v4M58 11.5v7M62 13v4M66 11v8M70 12.5v5M74 10v10M78 10v10M82 11.5v7M86 12v6M90 4.5v21M94 4v22M98 11v8M102 8v14M106 3.5v23M110 10.5v9M114 8.5v13M118 8v14M122 7.5v15M126 10.5v9M130 12v6M134 8v14M138 11.5v7M142 13v4M146 12v6M150 12v6M154 12.5v5M158 8.5v13M162 10.5v9M166 10v10M170 11.5v7M174 4.5v21M178 10v10M182 4v22M186 8v14M190 10v10M194 7v16M198 9v12M202 6.5v17M206 8v14M210 12v6M214 12v6M218 11v8M222 13.5v3M226 13.5v3M230 12v6M234 10v10M238 9.5v11" />
+                        </svg>
+                        <span class="ho-selection"></span>
+                        <span class="ho-flag"></span>
+                        <span class="ho-playhead"></span>
+                      </div>
+                    </div>
+                    <p class="ho-readout">
+                      <span>In 0:02</span>
+                      <strong>8 s selected</strong>
+                      <span>Out 0:10</span>
+                      <span>Playhead 0:05</span>
+                    </p>
+                  </div>
+                </div>
+                <p class="handoff-uses" data-handoff-uses aria-live="polite">
+                  <strong>Annotate this frame</strong> uses the picture under the playhead.
+                </p>
+              </div>
+
+              <div class="handoff-pick">
+                <div class="handoff-tabs" role="tablist" aria-label="Choose what to make from this take" hidden>
+                  <button class="handoff-tab" type="button" role="tab" id="handoff-tab-frame" aria-controls="handoff-panel-frame" aria-selected="true" data-handoff="frame" data-uses="the picture under the playhead.">
+                    <span class="handoff-tab-label"><span class="os-windows-only">Annotate this frame</span><span class="os-macos-only">Annotate This Frame</span></span>
+                    <span class="handoff-tab-sub">Uses the playhead</span>
+                  </button>
+                  <button class="handoff-tab" type="button" role="tab" id="handoff-tab-gif" aria-controls="handoff-panel-gif" aria-selected="false" tabindex="-1" data-handoff="gif" data-uses="the selection, In to Out.">
+                    <span class="handoff-tab-label"><span class="os-windows-only">Make GIF from selection</span><span class="os-macos-only">Make GIF from Selection</span></span>
+                    <span class="handoff-tab-sub">Uses In to Out</span>
+                  </button>
+                  <button class="handoff-tab" type="button" role="tab" id="handoff-tab-studio" aria-controls="handoff-panel-studio" aria-selected="false" tabindex="-1" data-handoff="studio" data-uses="the selection, the playhead, and your sound choice.">
+                    <span class="handoff-tab-label">Continue in Studio</span>
+                    <span class="handoff-tab-sub">Uses both</span>
+                  </button>
+                </div>
+
+                <div class="handoff-panel" id="handoff-panel-frame" data-handoff-panel="frame">
+                  <div class="handoff-output" aria-hidden="true">
+                    <div class="mock-window">
+                      <div class="mock-titlebar">
+                        <span class="mock-traffic"><i></i><i></i><i></i></span>
+                        <img src="./assets/app-icon-128.png" alt="" width="18" height="18" loading="lazy" decoding="async" />
+                        <strong><span class="os-windows-only">Edit screenshot</span><span class="os-macos-only">Edit Screenshot</span></strong>
+                        <span class="mock-caption-buttons"><i></i><i></i><i></i></span>
+                      </div>
+                      <div class="ho-body">
+                        <div class="ho-toolbar">
+                          <span class="ho-chips"><span class="ho-chip">Undo</span><span class="ho-chip">Copy</span></span>
+                          <span class="ho-primary">Save</span>
+                        </div>
+                        <div class="ho-frame">
+                          <div class="ho-ui">
+                            <span class="ho-ui-bar"><i></i><i></i><i></i>Billing</span>
+                            <span class="ho-ui-nav"><i></i><i></i><i></i><i></i></span>
+                            <span class="ho-ui-heading">Billing settings</span>
+                            <span class="ho-ui-label">Plan</span>
+                            <span class="ho-ui-field">Monthly Supporter</span>
+                            <span class="ho-ui-button">Save changes</span>
+                            <span class="ho-ui-card"><i></i><i></i><i></i></span>
+                            <span class="ho-anno-rect"></span>
+                            <span class="ho-anno-badge">1</span>
+                            <svg class="ho-anno-arrow" viewBox="0 0 100 57" focusable="false"><path d="M44 54C20 50 10 34 8 8M-2 22 8 6 20 18" /></svg>
+                            <span class="ho-anno-callout">Still disabled after edits</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="handoff-output-copy">
+                    <h4>A screenshot you can mark up</h4>
+                    <p>The picture under the playhead opens in the screenshot editor. Draw an arrow, number the steps, redact what's private, then copy or save it.</p>
+                    <p>Close the editor and the take is still paused at 0:05.</p>
+                  </div>
+                </div>
+
+                <div class="handoff-panel" id="handoff-panel-gif" data-handoff-panel="gif">
+                  <div class="handoff-output" aria-hidden="true">
+                    <div class="mock-window">
+                      <div class="mock-titlebar">
+                        <span class="mock-traffic"><i></i><i></i><i></i></span>
+                        <img src="./assets/app-icon-128.png" alt="" width="18" height="18" loading="lazy" decoding="async" />
+                        <strong>GIF Editor</strong>
+                        <span class="mock-caption-buttons"><i></i><i></i><i></i></span>
+                      </div>
+                      <div class="ho-body">
+                        <div class="ho-frame">
+                          <div class="ho-ui">
+                            <span class="ho-ui-bar"><i></i><i></i><i></i>Billing</span>
+                            <span class="ho-ui-nav"><i></i><i></i><i></i><i></i></span>
+                            <span class="ho-ui-heading">Billing settings</span>
+                            <span class="ho-ui-label">Plan</span>
+                            <span class="ho-ui-field">Monthly Supporter</span>
+                            <span class="ho-ui-button">Save changes</span>
+                            <span class="ho-ui-card"><i></i><i></i><i></i></span>
+                          </div>
+                          <span class="ho-time">8 s loop</span>
+                        </div>
+                        <div class="ho-strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+                        <div class="ho-toolbar">
+                          <span class="ho-chips">
+                            <span class="ho-chip is-current">Silent · 1x</span>
+                            <span class="ho-chip"><span class="os-windows-only">File size limit</span><span class="os-macos-only">File Size Limit</span>: under 2 MB</span>
+                          </span>
+                          <span class="ho-primary">Save GIF</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="handoff-output-copy">
+                    <h4>A GIF from the part that matters</h4>
+                    <p>The selection opens in the GIF editor, up to 30 seconds, silent at 1x. Crop it, fit it under 1, 2, 5, or 10 MB, and preview the loop join before you save.</p>
+                    <p>Selected too much? Move Out earlier. Tiny Clips asks for 30 seconds or less.</p>
+                  </div>
+                </div>
+
+                <div class="handoff-panel" id="handoff-panel-studio" data-handoff-panel="studio">
+                  <div class="handoff-output" aria-hidden="true">
+                    <div class="mock-window">
+                      <div class="mock-titlebar">
+                        <span class="mock-traffic"><i></i><i></i><i></i></span>
+                        <img src="./assets/app-icon-128.png" alt="" width="18" height="18" loading="lazy" decoding="async" />
+                        <strong>Tiny Clips Studio</strong>
+                        <span class="mock-caption-buttons"><i></i><i></i><i></i></span>
+                      </div>
+                      <div class="ho-body">
+                        <div class="ho-frame">
+                          <div class="ho-ui">
+                            <span class="ho-ui-bar"><i></i><i></i><i></i>Billing</span>
+                            <span class="ho-ui-nav"><i></i><i></i><i></i><i></i></span>
+                            <span class="ho-ui-heading">Billing settings</span>
+                            <span class="ho-ui-label">Plan</span>
+                            <span class="ho-ui-field">Monthly Supporter</span>
+                            <span class="ho-ui-button">Save changes</span>
+                            <span class="ho-ui-card"><i></i><i></i><i></i></span>
+                          </div>
+                          <span class="ho-time">Paused · 0:03 / 0:08</span>
+                        </div>
+                        <div class="ho-lanes">
+                          <div class="ho-lane"><span>Screen</span><span class="ho-clip"></span></div>
+                          <div class="ho-lane"><span>Audio</span><span class="ho-clip is-audio"></span></div>
+                          <div class="ho-lane"><span>Annotations</span><span class="ho-lane-empty">Arrows, text, zooms…</span></div>
+                          <span class="ho-playhead"></span>
+                        </div>
+                        <div class="ho-chips"><span class="ho-chip is-current">Editable draft</span><span class="ho-chip">Not an MP4</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="handoff-output-copy">
+                    <h4>An editable draft, not another MP4</h4>
+                    <p>Your selection opens in Studio, paused at the playhead, with trim and mute still editable. Add annotations, zooms, and captions, then export when it's ready.</p>
+                    <p class="os-windows-only">Studio opens at 1x. Preview speed stays in the trimmer.</p>
+                    <p class="os-macos-only">Studio keeps sound at 1x, or uses your chosen speed with the original audio silenced.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Story 2: Studio to Demo Kit -->
+          <article class="handoff-story" aria-labelledby="handoff-kit-title">
+            <div class="handoff-head">
+              <div>
+                <h3 id="handoff-kit-title">From Studio to a release you can share</h3>
+                <p>
+                  Finish the video in Studio, then open Demo Kit. Choose the files you need, review what becomes public,
+                  and save them to a local folder. Nothing is uploaded, and your project stays private.
+                </p>
+              </div>
+              <ul class="trust-list handoff-notes">
+                <li>Mark a Highlight in a recorded step to loop just that action.</li>
+                <li>Subtitles, chapters, the loop, and the still are reviewed before anything is saved.</li>
+                <li>It never replaces an existing file, and a failed file retries on its own.</li>
+              </ul>
+            </div>
+
+            <div class="dk" data-demo-kit>
+              <div class="dk-plan">
+                <span class="dk-plan-title">Studio · Feature announcement</span>
+                <ol class="dk-steps">
+                  <li>Intro <small>00:00</small></li>
+                  <li class="is-highlighted">Quick demo <small>00:08 · Highlight</small></li>
+                  <li>Wrap-up <small>00:21</small></li>
+                </ol>
+                <span class="dk-open" aria-hidden="true">Demo Kit…</span>
+              </div>
+
+              <div class="dk-cols">
+                <div class="dk-sheet">
+                  <h4>Export Demo Kit</h4>
+                  <p class="dk-sheet-sub">Save the release files you choose. Nothing is uploaded or copied from the project folder.</p>
+                  <fieldset class="dk-options">
+                    <legend class="visually-hidden">Choose the files to save</legend>
+                    <label class="dk-option">
+                      <input type="checkbox" data-kit-output="movie" checked disabled />
+                      <span class="dk-option-name"><span class="os-windows-only">Finished video · MP4</span><span class="os-macos-only">Video (MP4)</span></span>
+                      <span class="dk-option-detail">The finished edit.</span>
+                    </label>
+                    <label class="dk-option">
+                      <input type="checkbox" data-kit-output="subtitles" disabled />
+                      <span class="dk-option-name"><span class="os-windows-only">Reviewed subtitles</span><span class="os-macos-only">Subtitles</span></span>
+                      <span class="dk-option-detail">SRT or WebVTT, after you review them.</span>
+                    </label>
+                    <label class="dk-option">
+                      <input type="checkbox" data-kit-output="gif" checked disabled />
+                      <span class="dk-option-name"><span class="os-windows-only">Step or highlight · GIF</span><span class="os-macos-only">Loop (GIF)</span></span>
+                      <span class="dk-option-detail">A step or Highlight, size-limited, no sound.</span>
+                    </label>
+                    <label class="dk-option">
+                      <input type="checkbox" data-kit-output="still" disabled />
+                      <span class="dk-option-name"><span class="os-windows-only">Finished frame · PNG</span><span class="os-macos-only">Still (PNG)</span></span>
+                      <span class="dk-option-detail">A frame you pick from the final video.</span>
+                    </label>
+                    <label class="dk-option">
+                      <input type="checkbox" data-kit-output="chapters" checked disabled />
+                      <span class="dk-option-name"><span class="os-windows-only">Public chapters · TXT</span><span class="os-macos-only">Public chapters (TXT)</span></span>
+                      <span class="dk-option-detail">Timestamps and the public titles you review.</span>
+                    </label>
+                  </fieldset>
+                  <p class="dk-save"><span data-kit-count aria-live="polite">3 files will be saved</span></p>
+                </div>
+
+                <div class="dk-files">
+                  <h4>Saved to the folder you choose</h4>
+                  <ul class="dk-file-list">
+                    <li class="dk-file" data-kit-file="movie">
+                      <span class="dk-thumb" aria-hidden="true">MP4</span>
+                      <span class="dk-file-name"><span class="os-windows-only">Feature announcement.mp4</span><span class="os-macos-only">Demo.mp4</span><span class="dk-file-kind">Finished video</span></span>
+                    </li>
+                    <li class="dk-file" data-kit-file="subtitles" hidden>
+                      <span class="dk-thumb is-doc" aria-hidden="true">SRT</span>
+                      <span class="dk-file-name"><span class="os-windows-only">Feature announcement.srt</span><span class="os-macos-only">Subtitles.srt</span><span class="dk-file-kind">Reviewed subtitles</span></span>
+                    </li>
+                    <li class="dk-file" data-kit-file="gif">
+                      <span class="dk-thumb is-gif" aria-hidden="true">GIF</span>
+                      <span class="dk-file-name"><span class="os-windows-only">Feature announcement - loop.gif</span><span class="os-macos-only">Loop.gif</span><span class="dk-file-kind">Quick demo Highlight, no sound</span></span>
+                    </li>
+                    <li class="dk-file" data-kit-file="still" hidden>
+                      <span class="dk-thumb is-still" aria-hidden="true">PNG</span>
+                      <span class="dk-file-name"><span class="os-windows-only">Feature announcement - still.png</span><span class="os-macos-only">Still.png</span><span class="dk-file-kind">Frame from the final video</span></span>
+                    </li>
+                    <li class="dk-file" data-kit-file="chapters">
+                      <span class="dk-thumb is-doc" aria-hidden="true">TXT</span>
+                      <span class="dk-file-name"><span class="os-windows-only">Feature announcement - chapters.txt</span><span class="os-macos-only">Chapters.txt</span><span class="dk-file-kind">Public chapter text</span></span>
+                      <ul class="dk-chapters">
+                        <li>00:00 Intro</li>
+                        <li>00:08 Quick demo</li>
+                        <li>00:21 Wrap-up</li>
+                      </ul>
+                    </li>
+                  </ul>
+                  <p class="dk-empty" data-kit-empty hidden>Choose at least one file to save.</p>
+                  <p class="dk-not-saved">Not saved: the Studio project, notes, scripts, or other takes.</p>
+                </div>
+              </div>
+            </div>
+
+            <ul class="handoff-foot">
+              <li>
+                <strong>Size the loop</strong>
+                <span class="os-windows-only">Fit the GIF under 1, 2, 5, or 10 MB, and prioritize sharp text or smooth motion.</span>
+                <span class="os-macos-only">Fit the GIF under 1, 2, 4, 8, or 16 MB, and prioritize sharp text or smooth motion.</span>
+              </li>
+              <li>
+                <strong>Just one step?</strong>
+                Export Step saves a single planned step as its own MP4, with its own transitions and annotations and none of the steps around it.
+              </li>
+              <li>
+                <strong>Remembers your choices</strong>
+                A preset keeps which outputs you pick, not the project, your selections, or the folder.
+              </li>
+            </ul>
+          </article>
+
+          <div class="handoffs-cta">
+            <a class="btn btn-secondary" href="./whatsnew.html#v3-0">See everything new in 3.0</a>
+            <a href="./docs-studio.html#demo-kit">Read the Demo Kit guide</a>
+          </div>
+          <p class="handoffs-disclaimer">
+            These illustrations show Tiny Clips 3.0 behavior. They are not app screenshots.
+          </p>
+        </div>
+      </section>
+
       <!-- ============================== HIGHLIGHTS ============================== -->
       <section class="section section-highlights" id="highlights" aria-labelledby="highlights-title">
         <div class="container">
@@ -1033,6 +1378,7 @@
                 <li>Optional countdown with a bright region outline</li>
                 <li>Direct hotkeys that skip the picker, all rebindable</li>
                 <li>Multi-monitor aware with per-display targeting</li>
+                <li><strong>New in 3.0:</strong> freeze the screen before you select, plus <a href="./docs-capture.html#capture-helpers">precision tools</a> for picking colors, measuring regions, and reading QR codes</li>
               </ul>
             </article>
 
@@ -1050,6 +1396,7 @@
                 <li><strong>Teleprompter</strong> that scrolls your script and never shows up in the recording</li>
                 <li>Mouse-click highlights, pause/resume, per-recording mute and time limits</li>
                 <li>Optional "Captured on Tiny Clips" watermark and keep-display-awake</li>
+                <li><strong>New in 3.0:</strong> GIFs that stop on their own after 5 s, 10 s, or a limit that fits, and <a href="./docs-recording.html#mark-moments">Mark moment</a> to flag a take while you record</li>
               </ul>
             </article>
 
@@ -1063,6 +1410,7 @@
               <ul class="feature-list">
                 <li><strong>Annotate</strong> with rectangles, ellipses, straight or curved arrows, lines, freehand, rich text, and numbered badges</li>
                 <li><strong>New in 2.4:</strong> bendable Classic and Tapered arrows, smooth ink, editable pointers, and finer styling in the <a href="./whatsnew.html#v2-4">screenshot editor</a></li>
+                <li><strong>New in 3.0:</strong> annotate any video frame, make a GIF from a selection, or continue in Studio straight from the trimmer, plus editable crops, Replace Image, and reusable <a href="./whatsnew.html#v3-0">screenshot styles</a></li>
                 <li><strong>Redact</strong> with blur, pixelate, or solid blocks</li>
                 <li><strong>Backgrounds</strong> — gradients, padding, rounded corners, and shadows</li>
                 <li><strong>Export frames</strong>: Original, 1:1, 4:3, 16:9, 3:4, 9:16 with 3×3 alignment</li>
@@ -1097,6 +1445,7 @@
               <li><strong>Trim and export an MP4</strong>, with a project you can reopen to edit again</li>
               <li><strong>Multi-clip editing, new in 2.4</strong> — combine files, Library videos, and new recordings; split, trim, reorder, and add fades or cross-dissolves without changing the originals</li>
               <li><strong>Plan a video, new in 2.4</strong> — storyboard segments, start from a template, record scripts with the teleprompter, and choose between takes. <a href="./whatsnew.html#v2-4">Explore what's new in 2.4</a></li>
+              <li><strong>Highlights, step export, and Demo Kit, new in 3.0</strong> — loop one action, send a single step as its own MP4, and save release files from a plan. <a href="#handoffs">See the 3.0 handoffs</a></li>
             </ul>
             <p class="section-copy">Your saved opt-out stays off, and the existing Video command always uses the regular recording workflow. <a href="#studio-guide">How to use Studio</a>.</p>
             <a class="btn btn-secondary" href="https://github.com/jamesmontemagno/tiny-clips-marketing/raw/refs/heads/main/marketing/studio-launch/tiny-clips-studio-launch.mp4" data-studio-video>Watch the launch video</a>
@@ -1298,6 +1647,13 @@
                 <p>Studio is included in Tiny Clips 2.3.0 for macOS and Windows. It is on by default unless you previously turned it off in <strong>Settings → Studio</strong>.</p>
                 <p>On macOS, choose <strong>Studio Recording…</strong> from the menu bar menu. On Windows, choose the <strong>Studio</strong> tile in the tray menu. Record, then arrange your layers in Studio and export an MP4.</p>
                 <p>If you do not want Studio, turn it off in <strong>Settings → Studio</strong>; saved opt-outs stay off. The existing Video command still uses the regular recording workflow.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary id="whats-new-3">What's new in Tiny Clips 3.0?</summary>
+              <div class="faq-body">
+                <p>Tiny Clips 3.0 for Windows and macOS lets one recording become an annotated screenshot, a GIF from a selection, or an editable Studio draft without exporting first. Studio adds Highlights, step export, and a local Demo Kit that saves release files: a finished MP4, reviewed subtitles, a GIF loop, a PNG still, and public chapters.</p>
+                <p>Read <a href="./whatsnew.html#v3-0">what's new in 3.0</a> for the full list and platform differences.</p>
               </div>
             </details>
             <details class="faq-item">

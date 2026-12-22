@@ -35,6 +35,7 @@ test.describe('Agent Control setup page', () => {
     await page.goto('/agents.html', { waitUntil: 'load' });
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       'What agents can do',
+      'New for agents in 3.0',
       'Requirements',
       'Turn it on',
       'Install the plugin',
@@ -403,9 +404,9 @@ test.describe('pages', () => {
         await expect(hero).toHaveCSS('background-color', theme === 'dark' ? 'rgb(8, 13, 25)' : 'rgb(243, 246, 252)');
         await expect(page.getByRole('heading', { name: 'From quick capture to clear demo.' })).toBeVisible();
         await expect(hero.locator('.studio-version-pill')).toHaveText(
-          /^\s*What's new in Tiny Clips ↗\s*$/
+          /^\s*What's new in Tiny Clips 3\.0 ↗\s*$/
         );
-        await expect(hero.locator('.studio-version-pill')).toHaveAttribute('href', './whatsnew.html');
+        await expect(hero.locator('.studio-version-pill')).toHaveAttribute('href', './whatsnew.html#v3-0');
         await expect(hero.locator('.hero-capture-types')).toContainText('Screenshots');
         await expect(hero.locator('.hero-capture-types')).toContainText('Recordings');
         await expect(hero.locator('.hero-capture-types')).toContainText('GIFs');
@@ -764,7 +765,7 @@ test.describe('pages', () => {
 
   test('Studio showcase uses its editing controls without a floating screenshot card', async ({ page }) => {
     await gotoHome(page);
-    await page.getByRole('tab', { name: /Studio/ }).click();
+    await page.locator('.hero-studio').getByRole('tab', { name: /Studio/ }).click();
     const showcase = page.locator('#showcase-studio');
     await expect(showcase.locator('.studio-tool-rail .studio-tool span')).toHaveText([
       'Background',

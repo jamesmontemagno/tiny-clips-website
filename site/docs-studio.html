@@ -87,10 +87,13 @@
             <ul>
               <li><a href="#start">Start a Studio recording</a></li>
               <li><a href="#look">Set the look</a></li>
+              <li><a href="#styles">Styles and pointer polish</a></li>
               <li><a href="#timeline">Zooms, scenes, cuts, and speed</a></li>
               <li><a href="#annotate">Annotations</a></li>
               <li><a href="#captions">Captions</a></li>
+              <li><a href="#steps">Highlights, steps, and chapters</a></li>
               <li><a href="#export">Export a video</a></li>
+              <li><a href="#demo-kit">Demo Kit</a></li>
               <li><a href="#projects">Save and reopen projects</a></li>
             </ul>
           </nav>
@@ -100,6 +103,7 @@
           <h1 class="legal-title">Studio</h1>
           <p class="doc-lead">Record now and choose the look afterward. Studio keeps your screen and camera as separate layers you can keep editing.</p>
           <p class="doc-note"><strong>Studio is included in Tiny Clips 2.3.0.</strong> It's on by default unless you turned it off, and your choice is kept. Change it in <strong>Settings → Studio</strong>. Your projects are kept either way.</p>
+          <p class="doc-note"><strong>New in Tiny Clips 3.0.</strong> Sections marked <span class="doc-tag">New in 3.0</span> describe features added in 3.0. Read <a href="./whatsnew.html#v3-0">what's new in 3.0</a> for the full list.</p>
 
           <h2 id="start">Start a Studio recording</h2>
           <figure class="doc-figure">
@@ -134,6 +138,18 @@
             <li>Choose one of four layouts: screen only, camera bubble, side by side, or camera only.</li>
             <li>Choose a camera shape, and drag the camera bubble where you want it.</li>
             <li>Crop the edges of the screen or camera from each one's panel.</li>
+            <li><span class="doc-tag">New in 3.0</span><strong>Background first.</strong> The Background panel leads with Style, Padding, and matching presets. The Captions panel shows the active track and <strong>Show in video</strong> above the transcript, separate from <strong>Export subtitles</strong>. <strong>Split Scene</strong> and <strong>Add Zoom Effect</strong> now say what they edit.</li>
+            <li><span class="doc-tag">New in 3.0</span><strong>A roomier editor.</strong> A single recording shows its name beside <strong>Clip</strong> and <strong>Add Clip</strong>. <strong>Show Track</strong> opens the full strip, and it opens by itself for plans, narration, or several clips. In a narrow window, switch between <strong>Plan</strong> and the inspector, or choose <strong>Both Panes</strong>. Collapsing the timeline keeps playback, frame steps, and the time in view.</li>
+          </ul>
+
+          <h2 id="styles">Styles and pointer polish</h2>
+          <p><span class="doc-tag">New in 3.0</span>Save a video's look once and reuse it. Create, rename, import, or export Studio styles in <strong>Settings → Styles → Studio</strong>, then apply one from the editor's <strong>Styles</strong> flyout in a single undo.</p>
+          <ul class="legal-list">
+            <li><strong>What a style holds.</strong> The background, framing, screen card, camera, click rings, caption look, and the colors new annotations start with. It travels with the project.</li>
+            <li><strong>Start from a screenshot style.</strong> <strong>New from screenshot style</strong> brings over the backdrop, frame shape, and mark colors, and scales padding, corners, and shadow to fit.</li>
+            <li><strong>Share a style.</strong> Import and export <code>.tinyclips-style.json</code> files. A look you saved earlier as the default becomes a style named <strong>Default look</strong> the first time 3.0 opens.</li>
+            <li><strong>Pointer polish.</strong> New Studio recordings keep the pointer out of the screen video and record its position and shape. In the Screen panel's <strong>Pointer</strong> group, smooth its movement, draw it larger, or fade it out while it rests. On Windows, this applies where Windows supports hiding the pointer. Earlier projects and ordinary video recordings keep the pointer they recorded.</li>
+            <li><strong>Show keyboard shortcuts.</strong> In recording setup, add editable shortcut labels for one take, including standalone function keys. It's off by default and leaves out regular typing. Review or remove labels under Annotations before you export. On macOS, it needs Input Monitoring permission.</li>
           </ul>
 
           <h2 id="timeline">Zooms, scenes, cuts, and speed</h2>
@@ -188,10 +204,33 @@
             <li><strong>Import and export.</strong> Use SRT or WebVTT files.</li>
             <li><strong>Edit and fix.</strong> Correct, split, merge, or delete captions. <strong>Auto Fix</strong> repairs captions that are too short or too fast to read where it can.</li>
             <li><strong>Draw on the video.</strong> Off by default. Choose from four looks and three sizes, at the top or bottom. Viewers can't turn these off, so export a caption file as well if that matters.</li>
+            <li><strong>Caption the finished video.</strong> <span class="doc-tag">New in 3.0</span>Listen to the whole edit, including replacement narration. Review, replay, and correct a draft, or import SRT or WebVTT, before you apply it. The finished track is separate, keeps your original captions, and warns you when the audio changes.</li>
           </ul>
+
+          <h2 id="steps">Highlights, steps, and chapters</h2>
+          <p><span class="doc-tag">New in 3.0</span>These tools work on the recorded steps of a Studio plan. Each step is a segment you recorded or imported.</p>
+          <ul class="legal-list">
+            <li><strong>Highlights.</strong> In a step's preview, mark In and Out, name the moment, and replay it. Export a Highlight as its own MP4 without changing the main edit. Earlier steps can change without moving the highlighted action. A new take or a removed boundary asks you to review it.</li>
+            <li><strong>Export Step.</strong> Open a step's menu (<strong>More</strong> on Windows), preview it on its own, and save it as a new MP4, for example as a support reply. It keeps that step's own transitions, framing, annotations, and redactions, with no picture or sound from the steps around it. Choose any overlapping narration after previewing it.</li>
+            <li><strong>Captions on a step.</strong> Finished captions are used only after you mark them reviewed for that step. Otherwise, export the step without captions.</li>
+            <li><strong>Safe by default.</strong> Export Step saves a new file and never replaces an existing movie. Your project, its timeline, and its export list don't change, and notes, scripts, and other takes are never included.</li>
+            <li><strong>Plan → Chapters.</strong> Jump to recorded steps, then review and copy timestamps and public titles. Chapters aren't embedded in the video.</li>
+          </ul>
+          <p>Agents can export one step with <code>studio.export</code> and a segment ID. See <a href="./agents.html">Agent Control</a>.</p>
 
           <h2 id="export">Export a video</h2>
           <p>Choose <strong>Export</strong> to save an MP4. Pick a resolution (Source, 4K, 1440p, 1080p, 720p, or 480p) and a quality (Best, High, Standard, or Small File). You'll see the pixel size and estimated file size first. It starts at 1080p and High, then offers your last choice. A video keeps its canvas's shape and is never scaled up.</p>
+
+          <h2 id="demo-kit">Demo Kit</h2>
+          <p><span class="doc-tag">New in 3.0</span>Open <strong>Demo Kit…</strong> in Studio's toolbar to save a set of release files to a folder you choose. Nothing is uploaded, and your private project is never shared. Choose any of these:</p>
+          <ul class="legal-list">
+            <li><strong>Finished video (MP4).</strong> The finished edit. Saved as <code>Demo.mp4</code> on macOS, or with your project's name on Windows. It's the only output selected at first.</li>
+            <li><strong>Reviewed subtitles.</strong> SRT or WebVTT, saved after you review them.</li>
+            <li><strong>Step or Highlight GIF.</strong> A silent loop from a step or Highlight, fit under a size limit. Choose 1, 2, 4, 8, or 16 MB on macOS (4 MB at first) or 1, 2, 5, or 10 MB on Windows (5 MB at first). Review the loop before saving.</li>
+            <li><strong>Finished frame (PNG).</strong> Pick a frame from the final video with the slider and preview it first.</li>
+            <li><strong>Public chapters (TXT).</strong> Lines like <code>00:00 Title</code>, with the timestamps and public titles you reviewed.</li>
+          </ul>
+          <p>Demo Kit keeps your files safe. It never replaces an existing file, and a failed item can be retried on its own. A preset remembers which outputs, subtitle format, and GIF fit you chose, but not the folder or anything in the project. Demo Kit is interactive only, and regular MP4 export is unchanged.</p>
 
           <h2 id="projects">Save and reopen projects</h2>
           <ul class="legal-list">
@@ -199,6 +238,8 @@
             <li>Reopen a project from <strong>Open in Studio…</strong> in the <a href="./docs-library.html">Clips Library</a>, from <strong>Recent Captures</strong>, or from the drafts list in <strong>Settings → Studio</strong>.</li>
             <li>When you close a recording you haven't saved as a project, Studio asks whether to keep it as a draft or delete it.</li>
             <li><strong>Settings → Studio</strong> also sets how long projects are kept and how much disk space they can use.</li>
+            <li><strong>Continue in Studio.</strong> <span class="doc-tag">New in 3.0</span>Open a selection from the <a href="./docs-recording.html#trimmer-handoffs">video trimmer</a> as an editable draft, without exporting an MP4 first.</li>
+            <li><strong>Project format v4.</strong> <span class="doc-tag">New in 3.0</span>New recordings use format v4, which apps that only support v3 or earlier can't open. Studio asks before it upgrades an older project.</li>
           </ul>
         </article>
       </main>
