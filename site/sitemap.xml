@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://tinyclips.app/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -10,11 +10,15 @@
       <image:title>Tiny Clips for Windows and macOS</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://tinyclips.app/assets/windows-screenshot-editor.png</image:loc>
+      <image:loc>https://tinyclips.app/assets/screens/windows-editor.webp</image:loc>
       <image:title>Tiny Clips for Windows screenshot editor</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://tinyclips.app/assets/app-store-artwork-3.png</image:loc>
+      <image:loc>https://tinyclips.app/assets/screens/macos-studio.webp</image:loc>
+      <image:title>Tiny Clips Studio on macOS</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://tinyclips.app/assets/screens/macos-trimmer.webp</image:loc>
       <image:title>Video trimmer in Tiny Clips for Mac</image:title>
     </image:image>
   </url>
@@ -26,7 +30,7 @@
   </url>
   <url>
     <loc>https://tinyclips.app/docs.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

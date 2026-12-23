@@ -56,7 +56,6 @@
     <link rel="apple-touch-icon" href="./assets/app-icon-256.png" />
     <link rel="manifest" href="./site.webmanifest" />
 
-    <link rel="preload" as="image" href="./assets/tinyclips-main.png" />
     <link rel="preconnect" href="https://www.youtube-nocookie.com" />
     <link rel="dns-prefetch" href="https://i.ytimg.com" />
 
@@ -88,9 +87,14 @@
             "url": "https://tinyclips.app/",
             "image": "https://tinyclips.app/assets/app-icon-512.png",
             "screenshot": [
-              "https://tinyclips.app/assets/windows-screenshot-editor.png",
-              "https://tinyclips.app/assets/app-store-artwork-1.png",
-              "https://tinyclips.app/assets/app-store-artwork-3.png"
+              "https://tinyclips.app/assets/screens/windows-editor.webp",
+              "https://tinyclips.app/assets/screens/macos-studio.webp",
+              "https://tinyclips.app/assets/screens/windows-tray.webp",
+              "https://tinyclips.app/assets/screens/macos-trimmer.webp",
+              "https://tinyclips.app/assets/screens/windows-zoom.webp",
+              "https://tinyclips.app/assets/screens/macos-editor.webp",
+              "https://tinyclips.app/assets/screens/windows-trimmer.webp",
+              "https://tinyclips.app/assets/screens/macos-gif.webp"
             ],
             "description": "Tiny Clips is a free, lightweight screen capture app for Windows 11 and macOS. Capture any region, window, or screen as a PNG screenshot, MP4 recording, or animated GIF, then annotate, trim, and share.",
             "applicationCategory": "MultimediaApplication",
@@ -1516,28 +1520,40 @@
         <div class="container">
           <div class="section-heading">
             <h2 id="gallery-title">The real thing, on both desktops</h2>
-            <p class="section-copy">Screens from the shipping apps. Select any image to enlarge it.</p>
+            <p class="section-copy">Select a screenshot to see the Tiny Clips 3.0 controls up close.</p>
           </div>
           <div class="gallery-grid">
-            <figure class="gallery-item" data-platform-badge="Windows">
-              <img src="./assets/windows-screenshot-editor.png" alt="Tiny Clips for Windows screenshot editor with a red rectangle and arrow annotation, gradient background presets, and stroke controls" width="1708" height="993" loading="lazy" decoding="async" />
-              <figcaption>Screenshot editor with annotations and gradient backgrounds</figcaption>
+            <figure class="gallery-item" data-featured-platform="windows">
+              <img src="./assets/screens/windows-editor.webp" alt="Windows screenshot editor with a glass lens over a hot-air balloon, a curved arrow and a numbered step." width="1552" height="964" loading="lazy" decoding="async" />
+              <figcaption><b>Windows</b> · Magnify and annotate a screenshot</figcaption>
             </figure>
-            <figure class="gallery-item" data-platform-badge="Windows">
-              <img src="./assets/windows-quick-menu.png" alt="Tiny Clips for Windows system tray flyout with Screenshot, Video, and GIF tiles" width="412" height="303" loading="lazy" decoding="async" />
-              <figcaption>Fluent tray flyout: Screenshot, Video, GIF</figcaption>
+            <figure class="gallery-item" data-featured-platform="macos">
+              <img src="./assets/screens/macos-studio.webp" alt="Studio on macOS with a framed night scene, the background gallery open and a zoom effect above the timeline." width="1220" height="679" loading="lazy" decoding="async" />
+              <figcaption><b>macOS</b> · Frame a recording in Studio</figcaption>
             </figure>
-            <figure class="gallery-item" data-platform-badge="Windows">
-              <img src="./assets/windows-video-trimmer.png" alt="Tiny Clips for Windows video trimmer showing trim handles, frame stepping, speed control, and Export frame" width="883" height="752" loading="lazy" decoding="async" />
-              <figcaption>Video trimmer with frame stepping and speed presets</figcaption>
+            <figure class="gallery-item">
+              <img src="./assets/screens/windows-tray.webp" alt="Tiny Clips tray menu on Windows with Screenshot, Video, Studio and GIF actions." width="940" height="586" loading="lazy" decoding="async" />
+              <figcaption><b>Windows</b> · Capture from the tray</figcaption>
             </figure>
-            <figure class="gallery-item" data-platform-badge="macOS">
-              <img src="./assets/app-store-artwork-1.png" alt="Tiny Clips for Mac menu bar menu with Screenshot, Record Video, and Record GIF and their keyboard shortcuts" width="1440" height="900" loading="lazy" decoding="async" />
-              <figcaption>Menu bar access with global shortcuts</figcaption>
+            <figure class="gallery-item">
+              <img src="./assets/screens/macos-trimmer.webp" alt="Mac video trimmer with a marked moment between the In and Out handles on the waveform and an Output speed menu." width="982" height="679" loading="lazy" decoding="async" />
+              <figcaption><b>macOS</b> · Trim on the waveform</figcaption>
             </figure>
-            <figure class="gallery-item" data-platform-badge="macOS">
-              <img src="./assets/app-store-artwork-3.png" alt="Tiny Clips for Mac video trimmer preparing a short recording for export" width="1440" height="900" loading="lazy" decoding="async" />
-              <figcaption>Trim before you share</figcaption>
+            <figure class="gallery-item">
+              <img src="./assets/screens/windows-zoom.webp" alt="Studio on Windows zoomed in on a night mode switch with confetti around the pointer and the zoom controls open." width="1552" height="964" loading="lazy" decoding="async" />
+              <figcaption><b>Windows</b> · Zoom in on a click</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="./assets/screens/macos-editor.webp" alt="Mac screenshot editor with zoom, size and glass optics controls next to a magnified balloon and a numbered arrow." width="1220" height="676" loading="lazy" decoding="async" />
+              <figcaption><b>macOS</b> · Mark up a screenshot</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="./assets/screens/windows-trimmer.webp" alt="Windows video trimmer with four seconds selected and options to save a copy or continue editing in Studio." width="1284" height="1017" loading="lazy" decoding="async" />
+              <figcaption><b>Windows</b> · Trim and continue in Studio</figcaption>
+            </figure>
+            <figure class="gallery-item">
+              <img src="./assets/screens/macos-gif.webp" alt="Mac GIF editor previewing a 4.14 MB fitted copy with a 5 MB limit and a half-second hold on the final frame." width="982" height="679" loading="lazy" decoding="async" />
+              <figcaption><b>macOS</b> · Fit a GIF under 5 MB</figcaption>
             </figure>
           </div>
         </div>

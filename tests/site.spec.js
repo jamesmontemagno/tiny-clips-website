@@ -578,7 +578,7 @@ test.describe('pages', () => {
   };
 
   for (const [os, expected] of Object.entries(PLATFORMS)) {
-    test(`hero download and mockups adapt to ${os}`, async ({ browser }) => {
+    test(`hero download, mockups and gallery adapt to ${os}`, async ({ browser }) => {
       const context = await browser.newContext({ userAgent: expected.userAgent });
       await context.addInitScript(({ platform, uaPlatform }) => {
         Object.defineProperty(navigator, 'platform', { get: () => platform });
@@ -606,6 +606,7 @@ test.describe('pages', () => {
       ).toBeVisible();
       await expect(page.locator('.library-window').getByText(expected.library, { exact: true })).toBeVisible();
       await expect(page.locator('.hl-keycaps').filter({ visible: true })).toHaveCount(1);
+      await expect(page.locator('.gallery-item').first()).toHaveAccessibleName(new RegExp(`^Enlarge: ${expected.uaPlatform}`));
       await context.close();
     });
   }
@@ -780,12 +781,19 @@ test.describe('pages', () => {
     await expect(showcase.locator('.studio-export-card')).toBeVisible();
   });
 
-  test('gallery lightbox opens and closes with Escape', async ({ page }) => {
+  test('gallery lightbox keeps the caption clear of the app window on short screens', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
     await gotoHome(page);
-    await page.locator('.gallery-item').first().click();
-    const lightbox = page.locator('.gallery-lightbox');
-    await expect(lightbox).toBeVisible();
-    await expect(lightbox.locator('img')).toHaveAttribute('src', /assets\//);
+    const item = page.locator('.gallery-item').first();
+    await item.click();
+    const lightbox = page.getByRole('dialog', { name: 'Enlarged screenshot' });
+    const image = lightbox.locator('img');
+    await expect(image).toHaveAttribute('src', await item.locator('img').evaluate((img) => img.src));
+    await image.evaluate((img) => img.decode());
+    const bounds = await image.boundingBox();
+    const caption = await lightbox.locator('.gallery-lightbox-caption').boundingBox();
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(caption.y);
+    await expect(image).toBeInViewport({ ratio: 1 });
     await page.keyboard.press('Escape');
     await expect(lightbox).toBeHidden();
   });
