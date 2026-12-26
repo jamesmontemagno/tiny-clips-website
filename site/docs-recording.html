@@ -106,10 +106,11 @@
           <h2 id="record">Make a recording</h2>
           <ol class="doc-steps">
             <li>Choose video or GIF from the menu bar menu or tray popup, or press its <a href="./docs-capture.html#shortcuts">shortcut</a>.</li>
-            <li>Choose a region, screen, or window. Add a countdown if you want one.</li>
+            <li>Choose a <a href="./docs-capture.html#region-selection">region</a>, screen, or window. Add a countdown if you want one.</li>
             <li>Confirm your options, then start recording.</li>
             <li>Stop from the floating controls or with the stop shortcut: <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd> on Windows or <kbd>⌘</kbd><kbd>.</kbd> on macOS.</li>
           </ol>
+          <p class="os-macos-only"><span class="doc-tag">New in 3.0</span>On macOS, <strong>Window</strong> records only the selected window in video, GIF, and Studio. To include visible menus or other windows in a fixed crop, choose <strong>Window area</strong> from the arrow beside Window.</p>
           <p>You can pause and resume while recording, and set a per-recording mute or time limit. Record Video always makes a standard recording. To keep the screen and camera as separate layers, use <a href="./docs-studio.html">Studio</a>.</p>
 
           <h2 id="formats">Video and GIF settings</h2>
@@ -184,7 +185,7 @@
           <ul class="legal-list">
             <li>Marks made while paused or before the first frame are ignored.</li>
             <li>In the trimmer, moments appear on the waveform. Jump between them with <strong>Previous moment</strong> and <strong>Next moment</strong> or the <kbd>↑</kbd> and <kbd>↓</kbd> keys. A jump moves only the playhead, not In, Out, speed, or sound.</li>
-            <li>Marks are never saved in the video, a GIF, or Studio.</li>
+            <li><strong>Continue in Studio</strong> carries marks into the draft, where you can jump between them after reopening. Marks are never drawn into an export.</li>
           </ul>
 
           <h2 id="gif-editor">GIF length and the GIF editor</h2>
@@ -194,8 +195,8 @@
             <li><strong>Loop it well.</strong> <strong>Preview loop join</strong> plays the end into the start without changing the trim, and <strong>Final frame hold</strong> adds time to the last frame.</li>
             <li><strong>More room.</strong> Crop the whole loop with the picture enlarged. Cancel returns to the same frame and zoom.</li>
             <li><strong>True timing.</strong> Captured GIFs keep each frame's real timing, so a still screen or a pause no longer makes the GIF shorter or faster than your recording.</li>
-            <li><strong>Copy a frame.</strong> On Windows, press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy the displayed frame without saving a PNG.</li>
-            <li><strong>Saving.</strong> <strong>Save a Copy</strong> (<strong>Save Fitted Copy</strong> when fitting is on) keeps the original and every earlier edit. For an unsaved take or a video selection, <strong>Save GIF</strong> creates the first file. <strong>Frame</strong> saves or copies the displayed frame, or saves all source frames. The trash button and <strong>Discard…</strong> ask before deleting or discarding anything.</li>
+            <li><strong>Use a frame.</strong> In the <strong>Frame</strong> menu, choose <strong>Annotate this frame</strong> to open it in the screenshot editor. Close the editor to return to the same spot in the GIF. You can also copy or save the displayed frame, or save all source frames. On Windows, <kbd>Ctrl</kbd>+<kbd>C</kbd> copies the displayed frame.</li>
+            <li><strong>Saving.</strong> <strong>Save a Copy</strong> (<strong>Save Fitted Copy</strong> when fitting is on) keeps the original and every earlier edit. For an unsaved take or a video selection, <strong>Save GIF</strong> creates the first file. The trash button and <strong>Discard…</strong> ask before deleting or discarding anything.</li>
             <li><strong>Preview.</strong> On Windows, the preview shows the first selected frame right away and keeps long pauses. A failed save keeps the selected frame in view so you can retry.</li>
           </ul>
         </article>

@@ -110,6 +110,7 @@ This change is written to merge together with the 3.0 release, so the copy says 
 Before or when merging:
 
 - Confirm the 3.0 details against the shipped changelogs (the Unreleased sections were the source), including platform limits such as GIF size choices.
+- Confirm that the region controls from [tiny-clips#877](https://github.com/jamesmontemagno/tiny-clips/pull/877) are in both store builds, and that the [magnifier fix](https://github.com/jamesmontemagno/tiny-clips/pull/876) is in the macOS build. If either misses launch, hold back the corresponding copy and links.
 - Revisit the demo in `site/demo.js`, which still mirrors the 2.5 trimmer (Export frame).
 - Consider adding 3.0 features to the `SoftwareApplication` description and refresh `lastmod` dates in `site/sitemap.xml`.
 
