@@ -152,30 +152,15 @@ def build() -> Image.Image:
     draw.text((x, 524), "Free · no account · no telemetry", font=font("regular", 19), fill=MUTED)
     draw.text((x, 556), "tinyclips.app", font=font("bold", 26), fill=ACCENT)
 
-    # --- Right column: two real screenshots, layered ---
-    win_shot = framed_screenshot(ASSETS / "windows-screenshot-editor.png", 540)
-    mac_shot = framed_screenshot(ASSETS / "app-store-artwork-1.png", 330)
-
-    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(shadow)
-    sd.rounded_rectangle((640, 96, 640 + win_shot.width, 96 + win_shot.height), radius=16, fill=(0, 0, 0, 170))
-    canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(28)), (0, 22))
-    canvas.alpha_composite(win_shot, (640, 96))
-
-    shadow2 = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow2).rounded_rectangle((840, 372, 840 + mac_shot.width, 372 + mac_shot.height), radius=16, fill=(0, 0, 0, 190))
-    canvas.alpha_composite(shadow2.filter(ImageFilter.GaussianBlur(24)), (0, 18))
-    canvas.alpha_composite(mac_shot, (840, 372))
-
-    draw = ImageDraw.Draw(canvas)
-    corner_brackets(draw, (620, 76, 640 + win_shot.width + 20, 96 + win_shot.height + 20))
-
-    # Platform badges on the screenshots
-    badge_font = font("semibold", 14)
-    for label, bx, by in (("Windows", 656, 110), ("macOS", 856, 386)):
-        tw = draw.textlength(label, font=badge_font)
-        draw.rounded_rectangle((bx, by, bx + tw + 22, by + 26), radius=13, fill=(7, 10, 20, 215), outline=(150, 172, 230, 90))
-        draw.text((bx + 11, by + 4), label, font=badge_font, fill=TEXT)
+    # Overlap the lower edge only, keeping the annotation and the Studio timeline visible.
+    for name, width, left, top in (("windows-editor", 490, 623, 58), ("macos-studio", 439, 709, 326)):
+        shot = framed_screenshot(ASSETS / "screens" / f"{name}.webp", width, radius=8)
+        shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        bounds = (left, top, left + shot.width, top + shot.height)
+        ImageDraw.Draw(shadow).rounded_rectangle(bounds, radius=9, fill=(0, 0, 0, 180))
+        canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(24)), (0, 18))
+        canvas.alpha_composite(shot, (left, top))
+    corner_brackets(ImageDraw.Draw(canvas), (604, 39, 1168, 592))
 
     return canvas.convert("RGB")
 
