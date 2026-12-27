@@ -422,6 +422,9 @@
   /* ---- Gallery lightbox ---- */
   const galleryGrid = document.querySelector('.gallery-grid');
   if (galleryGrid) {
+    const featured = galleryGrid.querySelector(`[data-featured-platform="${preferred}"]`);
+    if (featured) galleryGrid.prepend(featured);
+
     let previouslyFocused = null;
 
     const lightbox = document.createElement('div');

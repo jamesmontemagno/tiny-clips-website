@@ -264,6 +264,7 @@ test('3.0 docs sections exist where the site links to them and are tagged as new
     ['/docs-studio.html', 'demo-kit'],
     ['/docs-studio.html', 'steps'],
     ['/docs-studio.html', 'styles'],
+    ['/docs-studio.html', 'voice-cleanup'],
     ['/docs-recording.html', 'trimmer-handoffs'],
     ['/docs-recording.html', 'mark-moments'],
     ['/docs-recording.html', 'gif-editor'],
@@ -312,6 +313,21 @@ test('3.0 docs sections exist where the site links to them and are tagged as new
     await page.goto(`/${file}`);
     await expect(page.locator(`[id="${hash}"]`), `${href} should exist`).toHaveCount(1);
   }
+});
+
+test('3.0 capture highlights link to the precision region controls', async ({ page }) => {
+  await page.goto('/whatsnew.html#v3-0');
+  await page.getByRole('link', { name: 'all the region selection controls' }).click();
+  await expect(page).toHaveURL(/\/docs-capture\.html#region-selection$/);
+  const heading = page.getByRole('heading', { name: 'Aim a region precisely' });
+  await expect(heading).toBeVisible();
+  const controls = heading.locator('xpath=following-sibling::ul[1]').getByRole('listitem');
+  await expect(controls.filter({ hasText: 'Slow the pointer' })).toContainText(
+    'Ctrl on Windows or Command on macOS'
+  );
+  await expect(controls.filter({ hasText: 'Move the whole region' })).toContainText('Hold Space and drag');
+  const toc = page.getByRole('navigation', { name: 'On this page' });
+  await expect(toc.getByRole('link', { name: 'Aim a region precisely' })).toHaveAttribute('href', '#region-selection');
 });
 
 test.describe('homepage handoffs', () => {

@@ -110,12 +110,21 @@ This change is written to merge together with the 3.0 release, so the copy says 
 Before or when merging:
 
 - Confirm the 3.0 details against the shipped changelogs (the Unreleased sections were the source), including platform limits such as GIF size choices.
+- Confirm that the region controls from [tiny-clips#877](https://github.com/jamesmontemagno/tiny-clips/pull/877) are in both store builds, and that the [magnifier fix](https://github.com/jamesmontemagno/tiny-clips/pull/876) is in the macOS build. If either misses launch, hold back the corresponding copy and links.
 - Revisit the demo in `site/demo.js`, which still mirrors the 2.5 trimmer (Export frame).
 - Consider adding 3.0 features to the `SoftwareApplication` description and refresh `lastmod` dates in `site/sitemap.xml`.
 
+The gallery and docs use native Tiny Clips 3.0 windows with synthetic Alpine content from the
+[store media campaign](https://github.com/jamesmontemagno/tiny-clips-marketing/blob/3d20c2a62206f00329e4395641bd3abb35445008/marketing/hype-video/store/README.md).
+These are **pre-release** captures; compare both sets to the shipping apps before publishing.
+
+To refresh them, export the uncaptioned windows as sRGB WebP in [`site/assets/screens/`](site/assets/screens/).
+Keep screenshot dimensions, alt text, captions, JSON-LD and image sitemap URLs in sync. The lightbox
+uses the same files without the thumbnail backdrop. Regenerate the social card with
+`python site/assets/generate_og_image.py` (Pillow with WebP support). No build step or Git LFS is required to serve the site.
+
 Suggested launch assets (not yet present):
 
-- Matching Windows and macOS screenshot-editor captures showing a bent Tapered arrow, a pointer, and the new inspector controls.
 - A short, captioned annotation demo: draw an arrow, bend it, change opacity, and place a pointer.
 - A Studio screenshot showing the Plan sidebar with scripts and alternate takes alongside a multi-clip timeline.
 - A short, captioned Studio walkthrough: start from a template, record or import segments, choose a take, reorder clips, and export.

@@ -90,6 +90,7 @@
               <li><a href="#styles">Styles and pointer polish</a></li>
               <li><a href="#timeline">Zooms, scenes, cuts, and speed</a></li>
               <li><a href="#annotate">Annotations</a></li>
+              <li><a href="#voice-cleanup">Voice cleanup</a></li>
               <li><a href="#captions">Captions</a></li>
               <li><a href="#steps">Highlights, steps, and chapters</a></li>
               <li><a href="#export">Export a video</a></li>
@@ -145,10 +146,11 @@
           <h2 id="styles">Styles and pointer polish</h2>
           <p><span class="doc-tag">New in 3.0</span>Save a video's look once and reuse it. Create, rename, import, or export Studio styles in <strong>Settings → Styles → Studio</strong>, then apply one from the editor's <strong>Styles</strong> flyout in a single undo.</p>
           <ul class="legal-list">
-            <li><strong>What a style holds.</strong> The background, framing, screen card, camera, click rings, caption look, and the colors new annotations start with. It travels with the project.</li>
-            <li><strong>Start from a screenshot style.</strong> <strong>New from screenshot style</strong> brings over the backdrop, frame shape, and mark colors, and scales padding, corners, and shadow to fit.</li>
+            <li><strong>What a style holds.</strong> The background, framing, screen card, camera, pointer effects, click highlights, caption look, and the colors new annotations start with. It travels with the project.</li>
+            <li><strong>Start from a screenshot style.</strong> <strong>New from screenshot style</strong> brings over the backdrop, frame shape, mark colors, and custom gradients, and scales padding, corners, and shadow to fit.</li>
             <li><strong>Share a style.</strong> Import and export <code>.tinyclips-style.json</code> files. A look you saved earlier as the default becomes a style named <strong>Default look</strong> the first time 3.0 opens.</li>
             <li><strong>Pointer polish.</strong> New Studio recordings keep the pointer out of the screen video and record its position and shape. In the Screen panel's <strong>Pointer</strong> group, smooth its movement, draw it larger, or fade it out while it rests. On Windows, this applies where Windows supports hiding the pointer. Earlier projects and ordinary video recordings keep the pointer they recorded.</li>
+            <li><strong>Click effects.</strong> In the <strong>Pointer</strong> inspector, choose a click highlight such as Ripple or Target, or a bounce such as Pop, Press, or Spring. Click effects stay editable.</li>
             <li><strong>Show keyboard shortcuts.</strong> In recording setup, add editable shortcut labels for one take, including standalone function keys. It's off by default and leaves out regular typing. Review or remove labels under Annotations before you export. On macOS, it needs Input Monitoring permission.</li>
           </ul>
 
@@ -196,6 +198,12 @@
             <li><kbd>M</kbd> emoji</li>
           </ul>
           <p>Drag an annotation in the preview to move it, and use its handles to resize or rotate it. Attach it to the recording to keep it on what it covers through zooms, or to the frame to keep it in place. To duplicate one, press <kbd>Ctrl</kbd>+<kbd>D</kbd> on Windows or <kbd>⌘</kbd>+<kbd>D</kbd> on macOS.</p>
+          <p><span class="doc-tag">New in 3.0</span>Choose <strong>Annotate → Image</strong> or <strong>Annotate → Video</strong> to put an image or muted video over the recording. Resize, rotate, and time it like any other annotation. For video, set the starting point and choose whether it loops or holds its last frame. Studio copies the file into the project so it travels with it.</p>
+          <p>Use the middle handle to bend an arrow, or <strong>Edit gradient</strong> to set two colors for an arrow, line, or shape. You can fade annotations in and out. Redactions never fade.</p>
+
+          <h2 id="voice-cleanup">Voice cleanup</h2>
+          <p><span class="doc-tag">New in 3.0</span>In the <strong>Sound</strong> inspector, turn on <strong>Reduce noise</strong> to lower steady noise such as fan hum, or <strong>Level voice</strong> to even out a quiet voice. Both are off by default and have separate strength controls for microphone tracks and narration.</p>
+          <p>Cleanup runs on your device in previews and exports and leaves the source recordings intact. Computer audio and mixed tracks are left alone unless you opt in. If the microphone is already mixed with computer audio, cleanup affects the whole track. Changing the mix asks you to review any finished captions.</p>
 
           <h2 id="captions">Captions</h2>
           <p>Use the Captions panel to add and fix captions:</p>
@@ -220,6 +228,7 @@
 
           <h2 id="export">Export a video</h2>
           <p>Choose <strong>Export</strong> to save an MP4. Pick a resolution (Source, 4K, 1440p, 1080p, 720p, or 480p) and a quality (Best, High, Standard, or Small File). You'll see the pixel size and estimated file size first. It starts at 1080p and High, then offers your last choice. A video keeps its canvas's shape and is never scaled up.</p>
+          <p><span class="doc-tag">New in 3.0</span>The <strong>Frame</strong> menu beside playback lets you annotate, copy, or save the finished frame at the playhead, including its background, camera, zooms, annotations, pointer, and captions. Closing the screenshot editor returns you to Studio.</p>
 
           <h2 id="demo-kit">Demo Kit</h2>
           <p><span class="doc-tag">New in 3.0</span>Open <strong>Demo Kit…</strong> in Studio's toolbar to save a set of release files to a folder you choose. Nothing is uploaded, and your private project is never shared. Choose any of these:</p>

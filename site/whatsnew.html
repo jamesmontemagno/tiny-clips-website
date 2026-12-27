@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>What's new — Tiny Clips</title>
-    <meta name="description" content="What's new in Tiny Clips 3.0 for Windows and macOS: one recording to a screenshot, GIF, or Studio draft, plus Demo Kit. See what's new in 2.5 too." />
+    <meta name="description" content="What's new in Tiny Clips 3.0 for Windows and macOS: pixel-precise capture, one recording to a screenshot, GIF, or Studio draft, and Demo Kit." />
     <meta name="author" content="Refractored LLC" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="color-scheme" content="light dark" />
@@ -14,11 +14,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinyclips.app/whatsnew.html" />
     <meta property="og:title" content="What's new — Tiny Clips" />
-    <meta property="og:description" content="What's new in Tiny Clips 3.0 for Windows and macOS: one recording to a screenshot, GIF, or Studio draft, plus Demo Kit. See what's new in 2.5 too." />
+    <meta property="og:description" content="What's new in Tiny Clips 3.0 for Windows and macOS: pixel-precise capture, one recording to a screenshot, GIF, or Studio draft, and Demo Kit." />
     <meta property="og:image" content="https://tinyclips.app/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="What's new — Tiny Clips" />
-    <meta name="twitter:description" content="What's new in Tiny Clips 3.0 for Windows and macOS: one recording to a screenshot, GIF, or Studio draft, plus Demo Kit. See what's new in 2.5 too." />
+    <meta name="twitter:description" content="What's new in Tiny Clips 3.0 for Windows and macOS: pixel-precise capture, one recording to a screenshot, GIF, or Studio draft, and Demo Kit." />
     <meta name="twitter:image" content="https://tinyclips.app/assets/og-image.png" />
     <link rel="icon" type="image/png" sizes="128x128" href="./assets/app-icon-128.png" />
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon-256.png" />
@@ -183,36 +183,49 @@
                   <li><strong>Export Step.</strong> Preview one recorded step on its own and save it as a new MP4, with its own transitions, framing, and annotations. Notes, scripts, and other takes are never included. Agents can do the same with <code>studio.export</code> and a segment ID.</li>
                   <li><strong>Plan → Chapters.</strong> Jump to recorded steps, then review and copy timestamps and public titles. Chapters aren't embedded in the video.</li>
                   <li><strong>Caption finished video.</strong> Listen to the whole edit, including replacement narration. Review, replay, and correct a draft, or import SRT or WebVTT, before you apply it.</li>
+                  <li><strong>On-device voice cleanup.</strong> <a href="./docs-studio.html#voice-cleanup">Reduce noise and level voices</a> in microphone tracks or narration without changing the original recordings.</li>
+                  <li><strong>Image and video overlays.</strong> Add a logo, reference image, or muted picture-in-picture clip. Position it on the canvas or attach it to the recorded screen.</li>
                 </ul>
                 <p>Demo Kit is interactive only. Regular MP4 export is unchanged, and the preset remembers which outputs you pick, not the project or the folder.</p>
               </div>
             </div>
 
-            <h3>A look that stays yours</h3>
+            <h3>Capture with more control</h3>
             <ul class="legal-list">
-              <li><strong>Styles for screenshots and Studio.</strong> Create, edit, and import or export styles in <strong>Settings → Styles</strong>. A screenshot style remembers the canvas and each tool, shape, and callout, and can restyle existing marks in one undo. A Studio style holds the background, framing, screen card, camera, click rings, caption look, and annotation colors, and travels with the project.</li>
-              <li><strong>Default style.</strong> The screenshot editor remembers settings like stroke width, fill, and color for your next screenshot.</li>
-              <li><strong>Pointer polish.</strong> New Studio recordings keep the pointer out of the screen video and record its position and shape, so you can smooth its movement, draw it larger, or fade it out while it rests.</li>
-              <li><strong>Show keyboard shortcuts.</strong> Add editable shortcut labels to a Studio recording. It's off by default and leaves out regular typing. Review or remove labels before exporting. On macOS, it needs Input Monitoring.</li>
+              <li><strong>Pixel-precise regions.</strong> Aim before dragging, nudge a corner by one or ten capture pixels, slow the pointer, or move the whole region without resizing it. Lock a ratio for a square or widescreen crop, or draw from the center. See <a href="./docs-capture.html#region-selection">all the region selection controls</a>.</li>
+              <li><strong>Smoother magnifier on macOS.</strong> The pixel grid keeps up with fast pointer moves without flashing a loading message or drawing the crosshair ahead of the image.</li>
+              <li><strong>Copy, Save As, or Share after saving.</strong> Act from the save notification without opening the editor or turning on automatic copying.</li>
+              <li><strong>Floating previews and pins.</strong> Drag a recent screenshot into another app, copy it, annotate it, or pin it on screen. Choose whether previews appear always, only when the editor won't open, or never.</li>
+              <li><strong>Freeze before selecting.</strong> Freeze the screen to capture menus and tooltips. If the display changes, the capture cancels instead of saving the wrong area.</li>
+              <li><strong>Precision tools.</strong> Pick a color and see nearby shades, copy exact measurements of a region, or read QR codes and barcodes on your device. Results aren't saved.</li>
+              <li><strong>Easier to find and recover.</strong> Search Settings to jump straight to a control. Clips you delete from the <a href="./docs-library.html#use">Clips Library</a> or Recent Captures usually go to the Trash or Recycle Bin, so you can restore them.</li>
             </ul>
 
-            <h3>Screenshots with more control</h3>
+            <h3>A look that stays yours</h3>
+            <ul class="legal-list">
+              <li><strong>Styles for screenshots and Studio.</strong> Create, edit, and import or export styles in <strong>Settings → Styles</strong>. A screenshot style remembers the canvas and each tool, shape, and callout, and can restyle existing marks in one undo. A Studio style holds the background, framing, screen card, camera, pointer effects, click highlights, caption look, and annotation colors, and travels with the project.</li>
+              <li><strong>Default style.</strong> The screenshot editor remembers settings like stroke width, fill, and color for your next screenshot.</li>
+              <li><strong>Custom gradients.</strong> Pick two colors for arrows, lines, and shape outlines, with a separate gradient for the fill. Save the look in a style or bring it from a screenshot style into Studio.</li>
+              <li><strong>Pointer polish.</strong> New Studio recordings keep the pointer separate, so you can smooth it, enlarge it, or fade it out while idle. Choose a click highlight or bounce style without changing the original recording.</li>
+              <li><strong>Show keyboard shortcuts.</strong> Add editable shortcut labels to a Studio recording. It's off by default and leaves out regular typing. Review or remove labels before exporting. On macOS, it needs Input Monitoring.</li>
+              <li><strong>A roomier Studio.</strong> Single recordings show their name beside Clip, and the Background and Captions panels put the most-used settings first.</li>
+            </ul>
+
+            <h3>Edit screenshots with more control</h3>
             <ul class="legal-list">
               <li><strong>Crop you can change later.</strong> An applied crop keeps the full screenshot, so you can widen, move, or remove it. Annotations stay editable.</li>
               <li><strong>Replace Image.</strong> Keep your marks editable over a different file or a fresh capture. Preview their placement and review privacy before you save a new flattened copy.</li>
               <li><strong>Find what to hide.</strong> Redact → Find name or phrase searches the cropped image on your device, and Find sensitive text now suggests likely payment cards and common API keys or tokens. You approve each match, and OCR can miss text.</li>
-              <li><strong>Floating preview and Pin to screen.</strong> Recent screenshots stack up without taking focus. Drag one into another app, copy it, annotate it, or pin it above your other windows.</li>
-              <li><strong>Freeze before selecting.</strong> Freeze the screen to capture menus and tooltips. If the display changes, the capture cancels instead of saving the wrong area.</li>
-              <li><strong>Precision tools.</strong> Pick a pixel as HEX, RGB, or HSL, measure a region, or read QR codes and barcodes locally. Results aren't saved.</li>
             </ul>
 
             <h3>Recording, trimming, and GIFs</h3>
             <ul class="legal-list">
               <li><strong>GIFs that stop on their own.</strong> Choose 5 s, 10 s, or a manual limit that fits the area. The recorder shows the time left and explains a length that doesn't fit.</li>
-              <li><strong>Mark moment.</strong> Press <kbd>M</kbd> during a recording to flag a moment without pausing. Marks appear on the trimmer waveform for jumping between moments, and are never saved in the video, GIF, or Studio.</li>
+              <li><strong>Mark moment.</strong> Press <kbd>M</kbd> during a recording to flag a moment without pausing. Jump between marks in the trimmer, or carry them into a Studio draft. They never appear in exports.</li>
               <li><strong>A redesigned trimmer.</strong> A compact waveform, <kbd>I</kbd> and <kbd>O</kbd> to set In and Out, <kbd>Space</kbd> to play the selection, and a footer that states the result before you save. A failed save stays open with a Retry button.</li>
               <li><strong>A roomier GIF editor.</strong> Fit a copy under a file size limit, choose Sharp text or Smooth motion, compare Edited and Fitted, preview the loop join, and hold the final frame. Captured GIFs keep each frame's real timing.</li>
-              <li><strong>Calmer Studio and Settings.</strong> Single recordings show their name beside Clip. Background and Captions lead with what you adjust most. Settings gains Capture Behavior and Files &amp; Saving pages.</li>
+              <li><strong>Window recordings on macOS.</strong> Choose <strong>Window</strong> to record just that window, or <strong>Window area</strong> to include visible menus and other windows in a fixed crop.</li>
+              <li><strong>More ways to reuse a frame.</strong> Annotate the frame at the playhead in the GIF editor or Studio. Studio uses the finished picture with its framing, zooms, and annotations.</li>
             </ul>
 
             <aside class="doc-note" aria-labelledby="v3-0-platform-title">
@@ -228,7 +241,7 @@
               <h3 id="v3-0-projects-title">Before you upgrade: Studio project compatibility</h3>
               <p>New Studio recordings use project format v4. Apps that only support v3 or earlier can't open them, and Studio asks before it upgrades an older project.</p>
             </aside>
-            <p>Read the <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md">macOS changelog</a> and <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md">Windows changelog</a> for more details. Learn the new tools in the <a href="./docs-recording.html#trimmer-handoffs">recording</a> and <a href="./docs-studio.html#demo-kit">Studio</a> guides.</p>
+            <p>Read the <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md">macOS changelog</a> and <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md">Windows changelog</a> for more details. Learn the new tools in the <a href="./docs-capture.html">capture</a>, <a href="./docs-recording.html#trimmer-handoffs">recording</a>, and <a href="./docs-studio.html#demo-kit">Studio</a> guides.</p>
           </article>
 
           <article class="release-entry" id="v2-5" aria-labelledby="v2-5-title">
