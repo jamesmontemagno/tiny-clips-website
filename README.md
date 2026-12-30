@@ -103,18 +103,16 @@ Historical highlights summarize the major-version release family rather than eve
 The release page uses labeled inline SVG product illustrations for layered narration and Magnify, annotation tools, video plans, Studio projects, local captions and permissions, and the editable capture workflow.
 They reuse the documentation's `--mock-*` theme tokens, stay readable on mobile, and are explicitly identified as illustrations rather than app screenshots.
 
-### Next Agent release (MCP toolsets, pairing, prompts)
+### Tiny Clips & Agent Control 3.1 (MCP toolsets, pairing, prompts)
 
-The MCP improvements from the app repository's `agent/CHANGELOG.md` "Unreleased" section are written ahead of the Agent CLI and plugin release that follows TinyClips 3.0.0. Every place that describes them carries a `data-agent-release="next"` marker and the label "Coming in the next Agent release": the `#whats-new-mcp`, `#toolsets` (with `#read-only`), and `#mcp-prompts` sections of `site/agents.html`, plus short notes in its plugin, pairing, security, and troubleshooting sections, the homepage Agent Control caption, and the `docs.html` Agent Control card. The existing 3.0 setup steps are unchanged, so the labelled copy is safe to merge before the release.
+The MCP improvements from the app repository's `agent/CHANGELOG.md` "Unreleased" section are written as available in Tiny Clips & Agent Control 3.1, with "New in 3.1" tags: the `#whats-new-mcp`, `#toolsets` (with `#read-only`), and `#mcp-prompts` sections of `site/agents.html`, plus short notes in its plugin, pairing, security, and troubleshooting sections, the homepage Agent Control caption, and the `docs.html` Agent Control card. Do not merge before 3.1 is live. The existing setup steps are unchanged.
 
-When the release ships:
+Before or when merging:
 
-- Run `rg 'data-agent-release'` in `site/`. Remove each marker and its "Coming in the next Agent release" label, and reword the sentences that call the content upcoming (the `#whats-new-mcp` intro, the "measured for the next Agent release" chart caption, and the "next Agent release" notes in the homepage and docs card).
-- Add the shipped version to the Manual MCP setup pin note in `#toolsets`, and check the tool counts and token sizes in the chart against that release (92 is the Windows count, counted with the o200k tokenizer). The "Setup tips in the app" bullet in `#whats-new-mcp` and the Settings note in `#toolsets` describe the app's Agent Control settings, which are in the app's Unreleased changelogs. Confirm which app update carries them.
-- Update the heading and link checks in `tests/site.spec.js` if the sections move, and drop the `[data-agent-release]` assertions.
+- Confirm the tool counts and token sizes in the `#toolsets` chart against the shipped release (92 is the Windows count, counted with the o200k tokenizer), and confirm the app's Agent Control settings tips (pair from your agent, the `essentials` hint, MCP Skills) shipped in 3.1.
+- Add the shipped version to the unversioned `dnx TinyClips` pin note in `#toolsets` if you want to name it.
 - Refresh `lastmod` in `site/sitemap.xml` for the pages you touched.
-
-`whatsnew.html` is not updated for this: it tracks app releases, and this Agent release has no version or date yet. Add an entry once it ships.
+- `whatsnew.html` is not updated for this. Add a 3.1 entry when you write the release notes.
 
 ### Tiny Clips 3.0
 

@@ -117,7 +117,7 @@ test.describe('Agent Control setup page', () => {
     }
   });
 
-  test('lists every toolset and marks next-release content so it can be flipped', async ({ page }) => {
+  test('lists every toolset and tags the 3.1 content', async ({ page }) => {
     await page.goto('/agents.html', { waitUntil: 'load' });
     const rows = page.getByRole('table', { name: 'MCP toolsets and the tools each one lists' }).locator('tbody th');
     await expect(rows).toHaveText(['core', 'capture', 'record', 'library', 'editor', 'styles', 'studio', 'studio-plan']);
@@ -128,11 +128,8 @@ test.describe('Agent Control setup page', () => {
       'Pick essentials to cut tool definitions by about 75%.'
     );
     await expect(page.locator('#whats-new-mcp ~ ul').first()).toContainText('"--toolsets", "essentials"');
-    const tags = page.locator('[data-agent-release="next"]');
+    const tags = page.locator('article .doc-tag', { hasText: 'New in 3.1' });
     expect(await tags.count()).toBeGreaterThan(4);
-    for (const text of await tags.allTextContents()) {
-      expect(text).toContain('Coming in the next Agent release');
-    }
     for (const id of ['toolsets', 'read-only', 'mcp-prompts', 'whats-new-mcp']) {
       await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
     }
@@ -141,8 +138,7 @@ test.describe('Agent Control setup page', () => {
   test('docs home mentions the toolset options on the Agent Control card', async ({ page }) => {
     await page.goto('/docs.html', { waitUntil: 'load' });
     const card = page.locator('.docs-feature[href="./agents.html"]');
-    await expect(card).toContainText('Coming in the next Agent release');
-    await expect(card.locator('[data-agent-release="next"]')).toHaveCount(1);
+    await expect(card).toContainText('New in 3.1');
   });
 
   test('uses the feature name consistently and does not mention Pro', async ({ page }) => {
@@ -554,7 +550,7 @@ test.describe('pages', () => {
         await expect(agentCaption).toContainText('Let your own AI agent take screenshots');
         await expect(agentCaption).toContainText('Agent Control is off by default');
         await expect(agentCaption.getByRole('link', { name: 'Set up Agent Control' })).toHaveAttribute('href', './agents.html');
-        await expect(agentCaption).toContainText('Coming in the next Agent release');
+        await expect(agentCaption).toContainText('New in 3.1');
         await expect(agentCaption.getByRole('link', { name: 'See the options' })).toHaveAttribute(
           'href',
           './agents.html#toolsets'
