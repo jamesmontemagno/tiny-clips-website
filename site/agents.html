@@ -151,12 +151,13 @@
           <h2 id="whats-new-mcp">New for MCP</h2>
           <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>These improvements to the MCP server ship in the next Agent CLI and plugin release after TinyClips 3.0.0. The setup steps below still work for today's release.</p>
           <ul class="legal-list">
-            <li><strong>Choose your tools.</strong> List only the tools your agent needs with <code>--toolsets capture,library</code>. The default is still every tool, so existing setups don't change. <a href="#toolsets">Toolsets</a>.</li>
+            <li><strong>Choose your tools.</strong> Pick <code>essentials</code> with <code>--toolsets essentials</code> to cut tool definitions by about 75%, or name the toolsets you need. The default is still every tool, so existing setups don't change. <a href="#toolsets">Toolsets</a>.</li>
             <li><strong>Read-only mode.</strong> List only the tools that don't change anything. <a href="#read-only">Read-only mode</a>.</li>
             <li><strong>Pair from the agent.</strong> An MCP agent can ask for just the scopes it needs, and you approve in Tiny Clips. <a href="#pair">Pairing</a>.</li>
             <li><strong>Skills and prompts.</strong> Clients that support MCP Skills get the five workflow Skills from the server. Clients that support MCP prompts show <code>setup</code>, <code>screenshot</code>, <code>record-demo</code>, <code>find-capture</code>, and <code>polish-studio-project</code>. <a href="#mcp-prompts">Prompts</a>.</li>
             <li><strong>Progress and cancelling.</strong> When a client asks for progress, long media commands report it every 10 seconds, and a Studio export runs as a job with progress. Cancelling the call cancels the export, and no file is left. Older apps, and tokens without <code>read</code>, keep the one-request export.</li>
             <li><strong>Clearer tools.</strong> Every tool has a title and read-only, destructive, and idempotent hints that clients can use to decide when to ask you. The server also reports the Tiny Clips name and icon, and now uses the official MCP C# SDK 2.5.0, with protocol versions through 2026-07-28.</li>
+            <li><strong>Setup tips in the app.</strong> The next Tiny Clips app update brings matching tips to <strong>Settings → Agent Control</strong>: you can ask your agent to pair, manual MCP setups can add <code>"--toolsets", "essentials"</code> to give the agent fewer tools, and the MCP server offers the workflow Skills to agents that support MCP Skills.</li>
           </ul>
 
           <h2 id="requirements">Requirements</h2>
@@ -206,7 +207,7 @@
           <h3>Other agents</h3>
           <p>Other Agent Plugins-compatible clients have their own install flow. If your agent doesn't support plugins, use the <a href="#manual-mcp">manual MCP setup</a>.</p>
           <h3>Give it fewer tools</h3>
-          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>The plugin lists every Tiny Clips tool. To trim the list, set <code>TINYCLIPS_MCP_TOOLSETS</code> (for example <code>capture,library</code>) or <code>TINYCLIPS_MCP_READ_ONLY=on</code> in the environment your client launches MCP servers with, if it passes your environment through. Otherwise, use the <a href="#manual-mcp">manual MCP setup</a> with <code>--toolsets</code>. See <a href="#toolsets">Choose your tools</a>. The plugin installs the workflow Skills as files, so it turns off serving them over MCP.</p>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>The plugin lists every Tiny Clips tool. To trim the list, set <code>TINYCLIPS_MCP_TOOLSETS</code> (for example <code>essentials</code>) or <code>TINYCLIPS_MCP_READ_ONLY=on</code> in the environment your client launches MCP servers with, if it passes your environment through. Otherwise, use the <a href="#manual-mcp">manual MCP setup</a> with <code>--toolsets</code>. See <a href="#toolsets">Choose your tools</a>. The plugin installs the workflow Skills as files, so it turns off serving them over MCP.</p>
 
           <h2 id="pair">Pair your agent</h2>
           <figure class="doc-figure">
@@ -270,20 +271,22 @@
           <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>Clients that support MCP Skills can get the five workflow Skills straight from the server, so there's nothing to copy. The server offers only the Skills for the toolsets you enable.</p>
 
           <h2 id="toolsets">Choose your tools</h2>
-          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>By default, <code>tinyclips mcp</code> lists every tool for your platform, and their definitions take roughly 28K tokens of your agent's context. Choose toolsets when the server starts to give your agent a smaller, focused list.</p>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>By default, <code>tinyclips mcp</code> lists every tool for your platform, 92 on Windows. The names, descriptions, and input schemas your agent sees take about 20K tokens of its context. Choose toolsets when the server starts to give your agent a smaller, focused list. <strong>Pick <code>essentials</code> to cut tool definitions by about 75%.</strong></p>
           <figure class="doc-figure">
-            <svg class="fg" viewBox="0 0 560 196" role="img" aria-labelledby="fig-toolsets">
-              <title id="fig-toolsets">Illustration of a bar chart of tool definition size by toolset choice. All toolsets, the default, lists 92 tools in about 28K tokens. Capture, record, library, and editor lists 33 tools in about 9K tokens. Capture alone lists 14 tools in about 3K tokens.</title>
-              <text class="fg-t-title" x="24" y="30">All toolsets (default)</text><text class="fg-t-muted" x="536" y="30" text-anchor="end">92 tools · about 28K tokens</text>
+            <svg class="fg" viewBox="0 0 560 258" role="img" aria-labelledby="fig-toolsets">
+              <title id="fig-toolsets">Illustration of a bar chart of tool definition size by toolset choice, measured as the names, descriptions, and input schemas an agent sees. All toolsets, the default, lists 92 tools in about 20K tokens. Essentials lists 33 tools in about 5K tokens. Capture alone lists 14 tools in about 1.5K tokens. Core alone lists 8 tools in about 0.7K tokens.</title>
+              <text class="fg-t-title" x="24" y="30">All toolsets (default)</text><text class="fg-t-muted" x="536" y="30" text-anchor="end">92 tools · about 20K tokens</text>
               <rect class="fg-sk" x="24" y="40" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="40" width="512" height="16" rx="8" />
-              <text class="fg-t-title" x="24" y="92">capture, record, library, editor</text><text class="fg-t-muted" x="536" y="92" text-anchor="end">33 tools · about 9K tokens</text>
-              <rect class="fg-sk" x="24" y="102" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="102" width="165" height="16" rx="8" />
-              <text class="fg-t-title" x="24" y="154">capture</text><text class="fg-t-muted" x="536" y="154" text-anchor="end">14 tools · about 3K tokens</text>
-              <rect class="fg-sk" x="24" y="164" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="164" width="55" height="16" rx="8" />
+              <text class="fg-t-title" x="24" y="92">essentials</text><text class="fg-t-muted" x="536" y="92" text-anchor="end">33 tools · about 5K tokens</text>
+              <rect class="fg-sk" x="24" y="102" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="102" width="128" height="16" rx="8" />
+              <text class="fg-t-title" x="24" y="154">capture</text><text class="fg-t-muted" x="536" y="154" text-anchor="end">14 tools · about 1.5K tokens</text>
+              <rect class="fg-sk" x="24" y="164" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="164" width="38" height="16" rx="8" />
+              <text class="fg-t-title" x="24" y="216">core only</text><text class="fg-t-muted" x="536" y="216" text-anchor="end">8 tools · about 0.7K tokens</text>
+              <rect class="fg-sk" x="24" y="226" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="226" width="18" height="16" rx="8" />
             </svg>
-            <figcaption>Illustration of approximate tool definition size, measured for the next Agent release. Counts and sizes vary by platform.</figcaption>
+            <figcaption>Illustration of approximate tool definition size (names, descriptions, and input schemas), counted with the o200k tokenizer for the next Agent release. The full list has 92 tools on Windows, and counts vary by platform.</figcaption>
           </figure>
-          <p>Pass <code>--toolsets</code> a comma-separated list, or <code>all</code>, which is the default, so existing setups don't change:</p>
+          <p>Pass <code>--toolsets</code> a comma-separated list, <code>essentials</code>, or <code>all</code>, which is the default, so existing setups don't change. <code>essentials</code> is <code>capture</code>, <code>record</code>, <code>library</code>, and <code>editor</code>: 33 tools in about 5K tokens, for agents that take and share captures but don't edit Studio projects. You can combine it with other toolsets, as in <code>essentials,studio</code>. The toolsets are:</p>
           <div class="shortcuts-table-wrap doc-table-wrap" role="region" aria-label="MCP toolsets" tabindex="0">
             <table>
               <caption class="visually-hidden">MCP toolsets and the tools each one lists</caption>
@@ -305,7 +308,7 @@
               </tbody>
             </table>
           </div>
-          <p class="doc-after-command"><code>tinyclips_status</code> and <code>tinyclips_doctor</code> are always listed, and so is <code>tinyclips_pair</code> unless read-only mode is on. To choose toolsets, add an argument after <code>"mcp"</code>:</p>
+          <p class="doc-after-command"><code>tinyclips_status</code> and <code>tinyclips_doctor</code> are always listed, and so is <code>tinyclips_pair</code> unless read-only mode is on. For example, to use <code>essentials</code>, add an argument after <code>"mcp"</code>:</p>
           <div class="doc-code-block">
             <div class="doc-code-head">
               <span id="mcp-toolsets-args-label">Toolsets as an argument</span>
@@ -317,7 +320,7 @@
       "command": "dotnet",
       "args": [
         "dnx", "TinyClips", "--verbosity", "quiet", "--yes", "--",
-        "mcp", "--toolsets", "capture,library"
+        "mcp", "--toolsets", "essentials"
       ]
     }
   }
@@ -334,7 +337,7 @@
     "tinyclips": {
       "command": "dotnet",
       "args": ["dnx", "TinyClips", "--verbosity", "quiet", "--yes", "--", "mcp"],
-      "env": { "TINYCLIPS_MCP_TOOLSETS": "capture,library" }
+      "env": { "TINYCLIPS_MCP_TOOLSETS": "essentials" }
     }
   }
 }</code></pre>
@@ -342,6 +345,7 @@
           <ul class="legal-list">
             <li>The choice is fixed for each server process. Restart or reload your agent's MCP connection to change it.</li>
             <li>A tool that isn't listed returns the same protocol error as an unknown tool. The server's instructions name the toolsets that aren't enabled, so your agent can ask you to add one.</li>
+            <li>The manual MCP setup steps in <strong>Settings → Agent Control</strong> show the <code>essentials</code> hint too, in the next Tiny Clips app update.</li>
             <li>An unversioned <code>dnx TinyClips</code> can reuse an older cached CLI and omit newer commands. To be sure your agent runs the new release, replace <code>TinyClips</code> in <code>args</code> with <code>TinyClips@&lt;version&gt;</code> for the release you want.</li>
           </ul>
 

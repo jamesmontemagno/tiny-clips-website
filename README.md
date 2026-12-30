@@ -110,7 +110,7 @@ The MCP improvements from the app repository's `agent/CHANGELOG.md` "Unreleased"
 When the release ships:
 
 - Run `rg 'data-agent-release'` in `site/`. Remove each marker and its "Coming in the next Agent release" label, and reword the sentences that call the content upcoming (the `#whats-new-mcp` intro, the "measured for the next Agent release" chart caption, and the "next Agent release" notes in the homepage and docs card).
-- Add the shipped version to the Manual MCP setup pin note in `#toolsets`, and check the tool counts and token sizes in the chart against that release.
+- Add the shipped version to the Manual MCP setup pin note in `#toolsets`, and check the tool counts and token sizes in the chart against that release (92 is the Windows count, counted with the o200k tokenizer). The "Setup tips in the app" bullet in `#whats-new-mcp` and the Settings note in `#toolsets` describe the app's Agent Control settings, which are in the app's Unreleased changelogs. Confirm which app update carries them.
 - Update the heading and link checks in `tests/site.spec.js` if the sections move, and drop the `[data-agent-release]` assertions.
 - Refresh `lastmod` in `site/sitemap.xml` for the pages you touched.
 

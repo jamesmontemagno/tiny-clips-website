@@ -101,10 +101,10 @@ test.describe('Agent Control setup page', () => {
     await page.goto('/agents.html', { waitUntil: 'load' });
     const base = JSON.parse(await page.locator('#mcp-config').textContent()).mcpServers.tinyclips;
     const byArgument = JSON.parse(await page.locator('#mcp-config-toolsets').textContent()).mcpServers.tinyclips;
-    expect(byArgument.args).toEqual([...base.args, '--toolsets', 'capture,library']);
+    expect(byArgument.args).toEqual([...base.args, '--toolsets', 'essentials']);
     const byEnvironment = JSON.parse(await page.locator('#mcp-config-toolsets-env').textContent()).mcpServers.tinyclips;
     expect(byEnvironment.args).toEqual(base.args);
-    expect(byEnvironment.env).toEqual({ TINYCLIPS_MCP_TOOLSETS: 'capture,library' });
+    expect(byEnvironment.env).toEqual({ TINYCLIPS_MCP_TOOLSETS: 'essentials' });
 
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     for (const id of ['mcp-config-toolsets', 'mcp-config-toolsets-env']) {
@@ -122,8 +122,12 @@ test.describe('Agent Control setup page', () => {
     const rows = page.getByRole('table', { name: 'MCP toolsets and the tools each one lists' }).locator('tbody th');
     await expect(rows).toHaveText(['core', 'capture', 'record', 'library', 'editor', 'styles', 'studio', 'studio-plan']);
     await expect(page.locator('svg[aria-labelledby="fig-toolsets"]')).toHaveAccessibleName(
-      /92 tools in about 28K tokens.*33 tools in about 9K tokens.*14 tools in about 3K tokens/
+      /92 tools in about 20K tokens.*33 tools in about 5K tokens.*14 tools in about 1\.5K tokens.*8 tools in about 0\.7K tokens/
     );
+    await expect(page.locator('#toolsets ~ p').first()).toContainText(
+      'Pick essentials to cut tool definitions by about 75%.'
+    );
+    await expect(page.locator('#whats-new-mcp ~ ul').first()).toContainText('"--toolsets", "essentials"');
     const tags = page.locator('[data-agent-release="next"]');
     expect(await tags.count()).toBeGreaterThan(4);
     for (const text of await tags.allTextContents()) {
