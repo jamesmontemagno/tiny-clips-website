@@ -94,7 +94,7 @@ When a new Tiny Clips release ships, check:
 - `lastmod` dates in `site/sitemap.xml`.
 
 The homepage's Polish and Studio feature lists highlight new 2.4 features and mark 3.0 features as "New in 3.0".
-The release history in `site/whatsnew.html` shows the two newest entries by default: 3.0, then 2.5.0 and 2.5.1 together.
+The release history in `site/whatsnew.html` shows the two newest entries by default: 3.1, then 3.0.
 Keep articles newest first and move older links into **Past releases**. Their fragment links reveal the selected article without JavaScript. Check the app's
 [macOS changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md)
 and [Windows changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md)
@@ -112,7 +112,9 @@ Before or when merging:
 - Confirm the tool counts and token sizes in the `#toolsets` chart against the shipped release (92 is the Windows count, counted with the o200k tokenizer), and confirm the app's Agent Control settings tips (pair from your agent, the `essentials` hint, MCP Skills) shipped in 3.1.
 - Add the shipped version to the unversioned `dnx TinyClips` pin note in `#toolsets` if you want to name it.
 - Refresh `lastmod` in `site/sitemap.xml` for the pages you touched.
-- `whatsnew.html` is not updated for this. Add a 3.1 entry when you write the release notes.
+- The `#v3-1` entry in `site/whatsnew.html` and the "New in 3.1" tags in `docs-studio.html` (`#music`), `docs-help.html` (`#language`), `docs-editor.html` (`#open`) and `docs-capture.html` (`#shortcuts`) are written from the app's Unreleased changelogs. Confirm each against the shipped 3.1 changelogs, especially the language list (the changelogs call the translations in progress, so the copy says "preview") and the `Add → Music…` menu wording.
+- The homepage hero's "What's new" link still points at `#v3-0`. Repoint it to `#v3-1` if you want the hero to lead with 3.1.
+- The site's `app-icon-*.png` and `og-image.png` still show the flat icon. The 3.1 entry describes the new 3D icon, so refresh them (`python site/assets/generate_og_image.py` for the social card) if you want the site to match.
 
 ### Tiny Clips 3.0
 

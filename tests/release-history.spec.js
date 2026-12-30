@@ -25,14 +25,15 @@ test('homepage integrates 2.4 features into the existing lists, not a spotlight'
   await expect(page.locator('#v3-0 h2')).toBeInViewport();
 });
 
-test('release history shows 3.0 and the combined 2.5 release by default', async ({ page }) => {
+test('release history shows 3.1 and 3.0 by default', async ({ page }) => {
   await page.goto('/whatsnew.html');
   await expect(page.locator('.release-entry:visible h2')).toHaveText([
+    '3.1 — Set the mood. Use your language.',
     '3.0 — One take. Every output you need.',
-    '2.5.0 & 2.5.1 — Sharper focus, clearer sound',
   ]);
+  await expect(page.getByRole('link', { name: '3.1', exact: true })).toHaveAttribute('href', '#v3-1');
   await expect(page.getByRole('link', { name: '3.0', exact: true })).toHaveAttribute('href', '#v3-0');
-  await expect(page.getByRole('link', { name: '2.5.0 & 2.5.1', exact: true })).toHaveAttribute('href', '#v2-5');
+  await expect(page.locator('#v3-1 .release-meta')).toHaveText('Available now Windows & macOS');
   await expect(page.locator('#v3-0 .release-meta')).toHaveText('Available now Windows & macOS');
   await expect(page.locator('#v2-5 .release-meta')).toHaveText('Windows & macOS');
   await expect(page.locator('#v2-5')).toContainText('nine shapes');
@@ -44,14 +45,18 @@ test('release history shows 3.0 and the combined 2.5 release by default', async 
   ]) {
     await expect(page.locator(selector)).toHaveAttribute(
       'content',
-      /What's new in Tiny Clips 3\.0 for Windows and macOS/
+      /What's new in Tiny Clips 3\.1 for Windows and macOS/
     );
   }
+
+  await page.goto('/whatsnew.html#v2-5');
+  await expect(page.locator('#v2-5')).toBeVisible();
 
   await page.goto('/whatsnew.html#v2-4');
   const release = page.locator('#v2-4');
   await expect(release).toBeVisible();
   await page.getByText('Past releases').click();
+  await expect(page.getByRole('link', { name: '2.5.0 & 2.5.1', exact: true })).toHaveAttribute('href', '#v2-5');
   await expect(page.getByRole('link', { name: '2.4', exact: true })).toHaveAttribute('href', '#v2-4');
   await expect(release.locator('.release-meta')).toHaveText('Windows & macOS');
   await expect(release).not.toContainText('not part of the current store version');
@@ -84,7 +89,7 @@ test('release history shows 3.0 and the combined 2.5 release by default', async 
 });
 
 test('2.5 calls out project compatibility and platform-specific capture changes', async ({ page }) => {
-  await page.goto('/whatsnew.html');
+  await page.goto('/whatsnew.html#v2-5');
   const release = page.locator('#v2-5');
   const compatibility = release.getByRole('complementary', { name: 'Before you edit: Studio project compatibility' });
   await expect(compatibility).toContainText(/format v3, which older versions of Tiny Clips can't open/);
@@ -112,13 +117,13 @@ test('release page is discoverable and its section links work from the keyboard'
   const releases = page.getByRole('navigation', { name: 'Releases', exact: true });
   await expect(releases.getByRole('link')).toHaveCount(2);
   await releases.getByText('Past releases').press('Enter');
-  for (const version of ['3.0', '2.5', '2.4', '2.3', '2.1', '2.0']) {
+  for (const version of ['3.1', '3.0', '2.5', '2.4', '2.3', '2.1', '2.0']) {
     await releases.getByRole('link', { name: new RegExp(`^${version.replace('.', '\\.')}`) }).focus();
     await page.keyboard.press('Enter');
     const id = `v${version.replace('.', '-')}`;
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(page.locator(`#${id} h2`)).toBeInViewport();
-    await expect(page.locator('.release-entry:visible')).toHaveCount(['3.0', '2.5'].includes(version) ? 2 : 3);
+    await expect(page.locator('.release-entry:visible')).toHaveCount(['3.1', '3.0'].includes(version) ? 2 : 3);
   }
   await page.reload();
   await expect(page.locator('#v2-0 h2')).toBeInViewport();
@@ -187,7 +192,7 @@ for (const theme of ['light', 'dark']) {
 
 test('every release has labeled product artwork that follows the selected theme', async ({ page }) => {
   await page.goto('/whatsnew.html');
-  for (const version of ['3-0', '2-5', '2-4', '2-3', '2-1', '2-0']) {
+  for (const version of ['3-1', '3-0', '2-5', '2-4', '2-3', '2-1', '2-0']) {
     const artwork = page.locator(`#v${version} .release-figure`);
     await expect(artwork).toHaveCount(['3-0', '2-4'].includes(version) ? 2 : 1);
     for (const figure of await artwork.all()) {
@@ -213,9 +218,9 @@ test('homepage to release history navigation works without JavaScript', async ({
   await expect(page).toHaveURL(/\/whatsnew\.html#v3-0$/);
   await expect(page.locator('#v3-0 h2')).toBeInViewport();
   const releases = page.getByRole('navigation', { name: 'Releases', exact: true });
+  await releases.getByText('Past releases').click();
   await releases.getByRole('link', { name: '2.5.0 & 2.5.1', exact: true }).click();
   await expect(page.locator('#v2-5 h2')).toBeInViewport();
-  await releases.getByText('Past releases').click();
   await releases.getByRole('link', { name: '2.0', exact: true }).click();
   await expect(page.locator('#v2-0 h2')).toBeInViewport();
   await expect(page.locator('[data-theme-toggle]')).toBeHidden();
@@ -257,6 +262,68 @@ test('3.0 covers platform limits and gives no release date or pre-release wordin
   await page.evaluate(() => (document.documentElement.dataset.platform = 'windows'));
   await expect(release.getByText('Preview speed changes playback in the trimmer only')).toBeVisible();
   await expect(release.getByText('Output speed changes the saved movie')).toBeHidden();
+});
+
+test('3.1 covers music, languages, Windows additions, and Agent Control, and links to real docs sections', async ({
+  page,
+}) => {
+  await page.goto('/whatsnew.html');
+  const release = page.locator('#v3-1');
+  await expect(release).not.toContainText(/coming|unreleased|release date/i);
+  for (const text of [
+    'Music…',
+    'two 5-minute songs fill a 10-minute video',
+    'crossfade',
+    "agents don't see it",
+    'Spanish, French, German, Brazilian Portuguese, Italian, Japanese, Simplified Chinese, and Korean',
+    'some screens still use English',
+    'New 3D app icon',
+    'Highlights lane starts hidden',
+    'Print Screen',
+    'Close all screenshot editors',
+    '--toolsets essentials',
+  ]) {
+    await expect(release).toContainText(text);
+  }
+  await expect(release.getByRole('complementary', { name: /music in older versions/ })).toContainText(
+    'plays the music as narration, without fades'
+  );
+  for (const figure of await release.locator('.release-figure').all()) {
+    await expect(figure.getByRole('img')).toHaveAccessibleName(/^Illustration:/);
+  }
+  const links = await release
+    .locator('a[href]')
+    .evaluateAll((items) => items.map((a) => a.getAttribute('href')).filter((href) => /^\.\/[\w-]+\.html#/.test(href)));
+  expect(links).toEqual(
+    expect.arrayContaining([
+      './docs-studio.html#music',
+      './docs-help.html#language',
+      './docs-capture.html#shortcuts',
+      './docs-editor.html#open',
+      './agents.html#whats-new-mcp',
+    ])
+  );
+  for (const href of new Set(links)) {
+    const [file, hash] = href.slice(2).split('#');
+    await page.goto(`/${file}`);
+    await expect(page.locator(`[id="${hash}"]`), `${href} should exist`).toHaveCount(1);
+  }
+});
+
+test('3.1 docs sections are tagged as new in 3.1', async ({ page }) => {
+  for (const [path, id] of [
+    ['/docs-studio.html', 'music'],
+    ['/docs-help.html', 'language'],
+  ]) {
+    await page.goto(path);
+    const heading = page.locator(`article h2#${id}`);
+    await expect(heading).toHaveCount(1);
+    await expect(heading.locator('xpath=following-sibling::*[1]').locator('.doc-tag')).toHaveText('New in 3.1');
+  }
+  await page.goto('/docs-editor.html');
+  await expect(page.locator('#open ~ p .doc-tag').first()).toHaveText('New in 3.1');
+  await page.goto('/docs-capture.html');
+  await expect(page.locator('#shortcuts ~ p.os-windows-only .doc-tag').first()).toHaveText('New in 3.1');
 });
 
 test('3.0 docs sections exist where the site links to them and are tagged as new in 3.0', async ({ page }) => {

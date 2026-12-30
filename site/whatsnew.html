@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>What's new — Tiny Clips</title>
-    <meta name="description" content="What's new in Tiny Clips 3.0 for Windows and macOS: pixel-precise capture, one recording to a screenshot, GIF, or Studio draft, and Demo Kit." />
+    <meta name="description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Studio music, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
     <meta name="author" content="Refractored LLC" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="color-scheme" content="light dark" />
@@ -14,11 +14,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinyclips.app/whatsnew.html" />
     <meta property="og:title" content="What's new — Tiny Clips" />
-    <meta property="og:description" content="What's new in Tiny Clips 3.0 for Windows and macOS: pixel-precise capture, one recording to a screenshot, GIF, or Studio draft, and Demo Kit." />
+    <meta property="og:description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Studio music, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
     <meta property="og:image" content="https://tinyclips.app/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="What's new — Tiny Clips" />
-    <meta name="twitter:description" content="What's new in Tiny Clips 3.0 for Windows and macOS: pixel-precise capture, one recording to a screenshot, GIF, or Studio draft, and Demo Kit." />
+    <meta name="twitter:description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Studio music, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
     <meta name="twitter:image" content="https://tinyclips.app/assets/og-image.png" />
     <link rel="icon" type="image/png" sizes="128x128" href="./assets/app-icon-128.png" />
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon-256.png" />
@@ -67,11 +67,12 @@
           </div>
           <nav aria-label="Releases">
             <ul class="release-nav">
+              <li><a href="#v3-1">3.1</a></li>
               <li><a href="#v3-0">3.0</a></li>
-              <li><a href="#v2-5">2.5.0 &amp; 2.5.1</a></li>
               <li>
                 <details>
                   <summary>Past releases</summary>
+                  <a href="#v2-5">2.5.0 &amp; 2.5.1</a>
                   <a href="#v2-4">2.4</a>
                   <a href="#v2-3">2.3</a>
                   <a href="#v2-1">2.1</a>
@@ -80,6 +81,97 @@
               </li>
             </ul>
           </nav>
+
+          <article class="release-entry" id="v3-1" aria-labelledby="v3-1-title">
+            <h2 id="v3-1-title">3.1 — Set the mood. Use your language.</h2>
+            <p class="release-meta"><strong class="release-status">Available now</strong> Windows &amp; macOS</p>
+
+            <div class="release-layout">
+              <figure class="doc-figure release-figure">
+                <svg class="fg" viewBox="0 0 480 280" role="img" aria-labelledby="release-music-art">
+                  <title id="release-music-art">Illustration: a Studio timeline with Screen, Narration, and Music rows. Two songs sit on the Music row and crossfade where they overlap. A panel below shows the selected song's volume at 25% with fade in and fade out controls.</title>
+                  <rect class="fg-win" x="24" y="20" width="432" height="244" rx="14" />
+                  <rect class="fg-bar" x="24" y="20" width="432" height="28" rx="14" />
+                  <text class="fg-t-title" x="44" y="39">Studio</text>
+                  <text class="fg-t-muted" x="44" y="80">Screen</text>
+                  <rect class="fg-sk" x="120" y="64" width="320" height="22" rx="5" />
+                  <text class="fg-t-muted" x="44" y="114">Narration</text>
+                  <rect class="fg-pill" x="136" y="98" width="190" height="22" rx="5" />
+                  <text class="fg-t-title" x="44" y="148">Music</text>
+                  <rect class="fg-sel" x="120" y="132" width="200" height="22" rx="5" />
+                  <rect class="fg-sel" x="290" y="132" width="150" height="22" rx="5" />
+                  <path class="fg-accent" d="M290 132l30 22M290 154l30-22" />
+                  <text class="fg-t-muted" x="130" y="148">Song 1</text>
+                  <text class="fg-t-muted" x="332" y="148">Song 2</text>
+                  <rect class="fg-panel" x="44" y="176" width="392" height="72" rx="10" />
+                  <text class="fg-t-title" x="60" y="198">Music volume</text>
+                  <rect class="fg-sk" x="176" y="192" width="190" height="7" rx="3" />
+                  <rect class="fg-primary" x="176" y="192" width="48" height="7" rx="3" />
+                  <circle class="fg-solid" cx="224" cy="195.5" r="7" />
+                  <text class="fg-t-muted" x="378" y="199">25%</text>
+                  <rect class="fg-pill" x="60" y="212" width="76" height="24" rx="12" />
+                  <text class="fg-t-muted" x="76" y="228">Fade in</text>
+                  <rect class="fg-pill" x="146" y="212" width="84" height="24" rx="12" />
+                  <text class="fg-t-muted" x="162" y="228">Fade out</text>
+                </svg>
+                <figcaption><strong>Music under the whole video.</strong> Illustration of a Studio Music row where one song fades out as the next fades in. Not an app screenshot.</figcaption>
+              </figure>
+
+              <div>
+                <h3>Add music to a demo</h3>
+                <p>In Studio's <strong>Audio</strong> panel, choose <strong>Add</strong>, then <strong>Music…</strong>, to play a song under the whole video. Each new song starts where the last one ends, so two 5-minute songs fill a 10-minute video.</p>
+                <ul class="legal-list">
+                  <li><strong>A Music row.</strong> Move, trim, mute, or remove each track on the timeline, or replace its file in <strong>Audio</strong>.</li>
+                  <li><strong>Volume and fades.</strong> Volume starts at 25% and updates the mix as you drag, and each drag is one undo step. Set a fade in and fade out for each track. Overlapping faded tracks crossfade.</li>
+                  <li><strong>Captions ask first.</strong> Finished captions ask for review after a volume or fade change.</li>
+                  <li><strong>Where music doesn't go.</strong> Step exports leave it out, and agents don't see it.</li>
+                </ul>
+                <p>See <a href="./docs-studio.html#music">Add music</a> in the Studio guide.</p>
+              </div>
+            </div>
+
+            <div class="release-details">
+              <div>
+                <h3>Preview: use Tiny Clips in your language</h3>
+                <p>Choose <strong>System</strong> or a preferred interface language in <strong>Settings → General</strong>, then quit and reopen Tiny Clips. Spanish, French, German, Brazilian Portuguese, Italian, Japanese, Simplified Chinese, and Korean are included as a preview, so some screens still use English.</p>
+                <p>On macOS, Tiny Clips keeps your regional formatting preferences and sizes the Settings sidebar to fit translated page names. Studio caption times keep the same format, such as <code>1:05.3</code>, in every language. <a href="./docs-help.html#language">Change the language</a>.</p>
+
+                <h3>A new look, a calmer Studio</h3>
+                <ul class="legal-list">
+                  <li><strong>New 3D app icon.</strong> The extruded focus-bracket icon from the Tiny Clips 3 launch video replaces the flat icon. The macOS menu bar icon, the Windows tray icon, and sizes of 32 px and smaller stay flat so they remain sharp.</li>
+                  <li><strong>Highlights lane starts hidden.</strong> Use the highlighter button in Studio's top toolbar to show or hide it. Your highlights don't change.</li>
+                  <li><strong>A tidier Audio panel.</strong> Narration and Music… sit together under <strong>Add</strong>, with <strong>Select track</strong> below once tracks exist.</li>
+                  <li><strong>Rate Tiny Clips.</strong> In the Mac App Store build, the menu bar item opens the review page, then goes away and Tiny Clips won't ask again. On Windows, the tray item goes away once the Microsoft Store confirms you submitted a review, and stays if you close the review without submitting.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h3>On Windows: closer to your workflow</h3>
+                <ul class="legal-list">
+                  <li><strong>Print Screen shortcuts.</strong> Bind Screenshot or any other shortcut to Print Screen on its own, or with <kbd>Ctrl</kbd>, <kbd>Alt</kbd>, <kbd>Shift</kbd>, or <kbd>Win</kbd>. If Windows opens Snipping Tool instead, the recorder links to the Windows keyboard setting that stops it. See <a href="./docs-capture.html#shortcuts">Keyboard shortcuts</a>.</li>
+                  <li><strong>Close all screenshot editors.</strong> Choose it in the editor's <strong>More</strong> menu or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>. An editor with unsaved work comes forward and asks first. See <a href="./docs-editor.html#open">Open the editor</a>.</li>
+                  <li><strong>Panels stay where you put them.</strong> The capture picker and recording setup panel reopen where you last dragged them, on any monitor, until you quit Tiny Clips. They resize for that monitor's scaling and stay fully on screen.</li>
+                  <li><strong>Recording controls remember their spot.</strong> Video, GIF, and Studio screen recordings reuse it when you restart or start a new take, and camera-only takes remember their own. The controls stay out of the capture and still make room for the teleprompter.</li>
+                  <li><strong>Steadier redactions.</strong> Studio blur and pixelate redactions no longer flicker or show ghost annotations during zooms.</li>
+                </ul>
+              </div>
+            </div>
+
+            <h3>Agent Control: fewer tools, easier pairing</h3>
+            <ul class="legal-list">
+              <li><strong>Choose your tools.</strong> Add <code>--toolsets essentials</code> to your MCP setup to cut tool definitions by about 75%, or use read-only mode. Pairing permissions still decide what an agent can do.</li>
+              <li><strong>Pair from the agent.</strong> An MCP agent can ask for only the scopes it needs, and you approve in Tiny Clips. Settings now says so, and shows the <code>essentials</code> hint for manual MCP setups.</li>
+              <li><strong>Skills and prompts from the server.</strong> Agents that support MCP Skills get the five workflow Skills, and clients that support MCP prompts show <code>setup</code>, <code>screenshot</code>, <code>record-demo</code>, <code>find-capture</code>, and <code>polish-studio-project</code>.</li>
+              <li><strong>Windows editor commands.</strong> Agents can list screenshot editors with <code>editor.list</code> and close only those with nothing to lose with <code>editor.closeAll</code>, as on macOS.</li>
+            </ul>
+            <p>Read <a href="./agents.html#whats-new-mcp">New for MCP</a> for the setup steps.</p>
+
+            <aside class="doc-note" aria-labelledby="v3-1-music-title">
+              <h3 id="v3-1-music-title">Before you edit: music in older versions</h3>
+              <p>If you open a project with music in an earlier version of Tiny Clips, it plays the music as narration, without fades.</p>
+            </aside>
+            <p>Read the <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md">macOS changelog</a> and <a href="https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md">Windows changelog</a> for more details.</p>
+          </article>
 
           <article class="release-entry" id="v3-0" aria-labelledby="v3-0-title">
             <h2 id="v3-0-title">3.0 — One take. Every output you need.</h2>

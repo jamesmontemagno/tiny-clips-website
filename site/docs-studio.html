@@ -91,6 +91,7 @@
               <li><a href="#timeline">Zooms, scenes, cuts, and speed</a></li>
               <li><a href="#annotate">Annotations</a></li>
               <li><a href="#voice-cleanup">Voice cleanup</a></li>
+              <li><a href="#music">Add music</a></li>
               <li><a href="#captions">Captions</a></li>
               <li><a href="#steps">Highlights, steps, and chapters</a></li>
               <li><a href="#export">Export a video</a></li>
@@ -204,6 +205,15 @@
           <h2 id="voice-cleanup">Voice cleanup</h2>
           <p><span class="doc-tag">New in 3.0</span>In the <strong>Sound</strong> inspector, turn on <strong>Reduce noise</strong> to lower steady noise such as fan hum, or <strong>Level voice</strong> to even out a quiet voice. Both are off by default and have separate strength controls for microphone tracks and narration.</p>
           <p>Cleanup runs on your device in previews and exports and leaves the source recordings intact. Computer audio and mixed tracks are left alone unless you opt in. If the microphone is already mixed with computer audio, cleanup affects the whole track. Changing the mix asks you to review any finished captions.</p>
+
+          <h2 id="music">Add music</h2>
+          <p><span class="doc-tag">New in 3.1</span>In <strong>Audio</strong>, choose <strong>Add</strong>, then <strong>Music…</strong>, to play a song under the whole video. Each new song starts where the last one ends, so two 5-minute songs fill a 10-minute video.</p>
+          <ul class="legal-list">
+            <li><strong>Music row.</strong> Every track sits on its own <strong>Music</strong> row. Move, trim, mute, or remove it there.</li>
+            <li><strong>Volume and fades.</strong> <strong>Audio</strong> sets a track's volume (25% to start), fade in, and fade out, or replaces its file. Volume updates the mix as you drag, and each drag is one undo step. Overlapping faded tracks crossfade.</li>
+            <li><strong>Captions.</strong> Finished captions ask for review after a volume or fade change.</li>
+            <li><strong>Exports and agents.</strong> Step exports leave music out, and agents don't see it. Earlier versions of Tiny Clips play music as narration, without fades.</li>
+          </ul>
 
           <h2 id="captions">Captions</h2>
           <p>Use the Captions panel to add and fix captions:</p>
