@@ -90,6 +90,7 @@
               <li><a href="#styles">Styles and pointer polish</a></li>
               <li><a href="#timeline">Zooms, scenes, cuts, and speed</a></li>
               <li><a href="#annotate">Annotations</a></li>
+              <li><a href="#spotlight">Spotlight</a></li>
               <li><a href="#voice-cleanup">Voice cleanup</a></li>
               <li><a href="#music">Add music</a></li>
               <li><a href="#captions">Captions</a></li>
@@ -201,6 +202,17 @@
           <p>Drag an annotation in the preview to move it, and use its handles to resize or rotate it. Attach it to the recording to keep it on what it covers through zooms, or to the frame to keep it in place. To duplicate one, press <kbd>Ctrl</kbd>+<kbd>D</kbd> on Windows or <kbd>⌘</kbd>+<kbd>D</kbd> on macOS.</p>
           <p><span class="doc-tag">New in 3.0</span>Choose <strong>Annotate → Image</strong> or <strong>Annotate → Video</strong> to put an image or muted video over the recording. Resize, rotate, and time it like any other annotation. For video, set the starting point and choose whether it loops or holds its last frame. Studio copies the file into the project so it travels with it.</p>
           <p>Use the middle handle to bend an arrow, or <strong>Edit gradient</strong> to set two colors for an arrow, line, or shape. You can fade annotations in and out. Redactions never fade.</p>
+
+          <h2 id="spotlight">Spotlight</h2>
+          <p><span class="doc-tag">New in 3.1</span>In the <strong>Annotate</strong> tools, choose <strong>Spotlight</strong> and drag a rectangle or ellipse to dim everything outside it for the length of the annotation. It starts as black at 60% opacity.</p>
+          <ul class="legal-list">
+            <li><strong>Frame or screen.</strong> A new Spotlight is attached to the frame, so the opening stays where you drew it. Attach it to the screen to follow a recorded region through crop and zoom.</li>
+            <li><strong>Include background.</strong> On, everything outside the opening dims, including the background and padding. Off, only the screen and camera dim, and the backdrop, borders, and shadows stay as they are. Where the screen and camera overlap, the tint is applied once.</li>
+            <li><strong>Timing.</strong> Set the start and end like any annotation, and fade it in and out. Opacity and fades multiply.</li>
+            <li><strong>One at a time.</strong> Spotlights in the same clip can touch end to start but can't overlap in time. If an add, a retime, or a paste would overlap, Studio keeps the earlier edit and tells you.</li>
+            <li><strong>Layering.</strong> The dim sits above the recording and below other annotations, captions, and branding, so they stay legible. It also applies to previews, playback, and exports.</li>
+          </ul>
+          <p class="doc-note"><strong>Spotlight is not a privacy tool.</strong> It dims the rest of the picture, even at 100% opacity, and doesn't remove it. Use a redaction to hide sensitive content. Agents can add one to a project with one recording using <code>studio.project.edit</code>. See <a href="./agents.html">Agent Control</a>.</p>
 
           <h2 id="voice-cleanup">Voice cleanup</h2>
           <p><span class="doc-tag">New in 3.0</span>In the <strong>Sound</strong> inspector, turn on <strong>Reduce noise</strong> to lower steady noise such as fan hum, or <strong>Level voice</strong> to even out a quiet voice. Both are off by default and have separate strength controls for microphone tracks and narration.</p>

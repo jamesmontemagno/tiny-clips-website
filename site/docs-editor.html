@@ -88,6 +88,7 @@
               <li><a href="#open">Open the editor</a></li>
               <li><a href="#annotate">Annotate</a></li>
               <li><a href="#images">Add an image</a></li>
+              <li><a href="#spotlight">Spotlight</a></li>
               <li><a href="#redact">Redact sensitive content</a></li>
               <li><a href="#sensitive-text">Find sensitive text</a></li>
               <li><a href="#background">Add a background</a></li>
@@ -138,6 +139,17 @@
             <li><strong>Styles.</strong> For images, a style remembers only the corners and shadow, never the image or its rotation. <strong>Restyle existing markup</strong> applies those settings along with other tools' colors and stroke widths.</li>
           </ul>
           <p>Agents can overlay a saved PNG, JPEG, or WebP with <code>editor.annotate</code>. See <a href="./agents.html">Agent Control</a>.</p>
+
+          <h2 id="spotlight">Spotlight</h2>
+          <p><span class="doc-tag">New in 3.1</span>Choose <strong>Spotlight</strong> and drag a rectangle or ellipse around what viewers should look at. The area inside stays unchanged, and the rest of the picture dims. Your original capture is never changed.</p>
+          <ul class="legal-list">
+            <li><strong>Starts as.</strong> A rectangle, black at 60% opacity, with <strong>Include background</strong> on.</li>
+            <li><strong>Adjust it.</strong> Select the Spotlight and use the inspector to change the <strong>Shape</strong> (rectangle or ellipse), <strong>Tint</strong>, <strong>Opacity</strong> (0 to 100%), and <strong>Include background</strong>. Move or resize the opening like any other annotation. Only the opening and its handles can be selected, so the dimmed area doesn't get in the way of your other marks.</li>
+            <li><strong>Include background.</strong> On, everything outside the opening dims, including a background, padding, and shadow. Off, only the screenshot itself dims.</li>
+            <li><strong>One per screenshot.</strong> Choose Spotlight again to edit the one you have. Pasting a second one is refused.</li>
+            <li><strong>Above the picture, below your marks.</strong> Arrows, text, and other annotations stay bright on top of the dim.</li>
+          </ul>
+          <p class="doc-note"><strong>Spotlight is not a privacy tool.</strong> It dims the rest of the picture, even at 100% opacity, and doesn't remove it. Use <a href="#redact">Redact</a> to hide sensitive content. Agents can add a Spotlight with <code>editor.annotate</code>. See <a href="./agents.html">Agent Control</a>.</p>
 
           <h2 id="redact">Redact sensitive content</h2>
           <figure class="doc-figure">

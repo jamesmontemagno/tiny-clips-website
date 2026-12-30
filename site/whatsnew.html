@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>What's new — Tiny Clips</title>
-    <meta name="description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Studio music, image annotations, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
+    <meta name="description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Spotlight and image annotations, Studio music, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
     <meta name="author" content="Refractored LLC" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="color-scheme" content="light dark" />
@@ -14,11 +14,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinyclips.app/whatsnew.html" />
     <meta property="og:title" content="What's new — Tiny Clips" />
-    <meta property="og:description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Studio music, image annotations, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
+    <meta property="og:description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Spotlight and image annotations, Studio music, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
     <meta property="og:image" content="https://tinyclips.app/assets/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="What's new — Tiny Clips" />
-    <meta name="twitter:description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Studio music, image annotations, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
+    <meta name="twitter:description" content="What's new in Tiny Clips 3.1 for Windows and macOS: Spotlight and image annotations, Studio music, a language preview, and Agent Control with fewer tools. Plus 3.0's one take, every output." />
     <meta name="twitter:image" content="https://tinyclips.app/assets/og-image.png" />
     <link rel="icon" type="image/png" sizes="128x128" href="./assets/app-icon-128.png" />
     <link rel="icon" type="image/png" sizes="256x256" href="./assets/app-icon-256.png" />
@@ -83,7 +83,7 @@
           </nav>
 
           <article class="release-entry" id="v3-1" aria-labelledby="v3-1-title">
-            <h2 id="v3-1-title">3.1 — Add music. Add images. Use your language.</h2>
+            <h2 id="v3-1-title">3.1 — Spotlight it. Add music. Use your language.</h2>
             <p class="release-meta"><strong class="release-status">Available now</strong> Windows &amp; macOS</p>
 
             <div class="release-layout">
@@ -175,6 +175,49 @@
                   <li><strong>For agents.</strong> <code>editor.annotate</code> can place a saved PNG, JPEG, or WebP with rotation, rounded corners, and a shadow, and saves a new copy.</li>
                 </ul>
                 <p>See <a href="./docs-editor.html#images">Add an image</a> in the screenshot editor guide.</p>
+              </div>
+            </div>
+
+            <div class="release-layout">
+              <figure class="doc-figure release-figure">
+                <svg class="fg" viewBox="0 0 480 280" role="img" aria-labelledby="release-spotlight-art">
+                  <title id="release-spotlight-art">Illustration: a screenshot editor with a Spotlight. A rectangle around a Create PR button stays bright while the rest of the screenshot is dimmed. Labels below name rectangle or ellipse, tint and opacity, and include background.</title>
+                  <rect class="fg-win" x="24" y="20" width="432" height="244" rx="14" />
+                  <rect class="fg-bar" x="24" y="20" width="432" height="28" rx="14" />
+                  <text class="fg-t-title" x="44" y="39">Screenshot editor</text>
+                  <rect class="fg-panel" x="44" y="58" width="392" height="150" rx="8" />
+                  <rect class="fg-sk" x="60" y="76" width="130" height="8" rx="4" />
+                  <rect class="fg-sk" x="60" y="92" width="100" height="8" rx="4" />
+                  <rect class="fg-sk" x="60" y="108" width="150" height="8" rx="4" />
+                  <rect class="fg-primary" x="290" y="136" width="116" height="34" rx="8" />
+                  <text class="fg-t-on" x="348" y="158" text-anchor="middle">Create PR</text>
+                  <path d="M52 58h376a8 8 0 0 1 8 8v134a8 8 0 0 1-8 8H52a8 8 0 0 1-8-8V66a8 8 0 0 1 8-8zM270 118h156v70H270z" fill="#000" fill-rule="evenodd" opacity="0.6" />
+                  <rect class="fg-sel" x="270" y="118" width="156" height="70" />
+                  <rect class="fg-primary" x="266" y="114" width="8" height="8" rx="2" />
+                  <rect class="fg-primary" x="422" y="114" width="8" height="8" rx="2" />
+                  <rect class="fg-primary" x="266" y="184" width="8" height="8" rx="2" />
+                  <rect class="fg-primary" x="422" y="184" width="8" height="8" rx="2" />
+                  <rect class="fg-pill" x="44" y="218" width="134" height="26" rx="13" />
+                  <text class="fg-t-muted" x="58" y="235">Rectangle or ellipse</text>
+                  <rect class="fg-pill" x="188" y="218" width="112" height="26" rx="13" />
+                  <text class="fg-t-muted" x="202" y="235">Tint, opacity</text>
+                  <rect class="fg-pill" x="310" y="218" width="126" height="26" rx="13" />
+                  <text class="fg-t-muted" x="324" y="235">Include background</text>
+                </svg>
+                <figcaption><strong>Show where to look.</strong> Illustration of a Spotlight that dims everything outside a rectangle. Not an app screenshot.</figcaption>
+              </figure>
+
+              <div>
+                <h3>Spotlight what matters</h3>
+                <p>Choose <strong>Spotlight</strong> in the screenshot editor or Studio and drag a rectangle or ellipse around what viewers should look at. The area inside stays as it is, and the rest dims. It starts as black at 60%, and you can change the shape, tint, opacity, and whether it includes the background.</p>
+                <ul class="legal-list">
+                  <li><strong>One per screenshot.</strong> Choose the tool again to edit the one you have.</li>
+                  <li><strong>Timed in Studio.</strong> Attach a Spotlight to the frame to keep it where you drew it, or to the screen to follow a recorded region through crop and zoom. Fades work too. Spotlights can touch end to start but can't overlap in time.</li>
+                  <li><strong>Include background.</strong> On, everything outside the opening dims, including padding and backdrop. Off, only the screenshot, or Studio's screen and camera, dims.</li>
+                  <li><strong>Not for privacy.</strong> Spotlight dims, it doesn't hide, even at 100%. Use Redact for sensitive content.</li>
+                  <li><strong>For agents.</strong> Add one with <code>editor.annotate</code>, or to a Studio project with one recording using <code>studio.project.edit</code>.</li>
+                </ul>
+                <p>See Spotlight in the <a href="./docs-editor.html#spotlight">screenshot editor</a> and <a href="./docs-studio.html#spotlight">Studio</a> guides.</p>
               </div>
             </div>
 

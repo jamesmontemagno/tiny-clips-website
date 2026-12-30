@@ -28,7 +28,7 @@ test('homepage integrates 2.4 features into the existing lists, not a spotlight'
 test('release history shows 3.1 and 3.0 by default', async ({ page }) => {
   await page.goto('/whatsnew.html');
   await expect(page.locator('.release-entry:visible h2')).toHaveText([
-    '3.1 — Add music. Add images. Use your language.',
+    '3.1 — Spotlight it. Add music. Use your language.',
     '3.0 — One take. Every output you need.',
   ]);
   await expect(page.getByRole('link', { name: '3.1', exact: true })).toHaveAttribute('href', '#v3-1');
@@ -194,7 +194,7 @@ test('every release has labeled product artwork that follows the selected theme'
   await page.goto('/whatsnew.html');
   for (const version of ['3-1', '3-0', '2-5', '2-4', '2-3', '2-1', '2-0']) {
     const artwork = page.locator(`#v${version} .release-figure`);
-    await expect(artwork).toHaveCount(['3-0', '3-1', '2-4'].includes(version) ? 2 : 1);
+    await expect(artwork).toHaveCount(version === '3-1' ? 3 : ['3-0', '2-4'].includes(version) ? 2 : 1);
     for (const figure of await artwork.all()) {
       await expect(figure.locator('figcaption')).toContainText('Illustration');
     }
@@ -278,6 +278,9 @@ test('3.1 covers music, languages, Windows additions, and Agent Control, and lin
     'Take Screenshot…',
     'snap to 15° steps',
     'never the image or its rotation',
+    'Spotlight what matters',
+    'black at 60%',
+    "Spotlight dims, it doesn't hide",
     'crossfade',
     "agents don't see it",
     'Spanish, French, German, Brazilian Portuguese, Italian, Japanese, Simplified Chinese, and Korean',
@@ -303,6 +306,8 @@ test('3.1 covers music, languages, Windows additions, and Agent Control, and lin
     expect.arrayContaining([
       './docs-studio.html#music',
       './docs-editor.html#images',
+      './docs-editor.html#spotlight',
+      './docs-studio.html#spotlight',
       './docs-help.html#language',
       './docs-capture.html#shortcuts',
       './docs-editor.html#open',
@@ -321,6 +326,8 @@ test('3.1 docs sections are tagged as new in 3.1', async ({ page }) => {
     ['/docs-studio.html', 'music'],
     ['/docs-help.html', 'language'],
     ['/docs-editor.html', 'images'],
+    ['/docs-editor.html', 'spotlight'],
+    ['/docs-studio.html', 'spotlight'],
   ]) {
     await page.goto(path);
     const heading = page.locator(`article h2#${id}`);
