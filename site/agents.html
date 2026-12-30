@@ -90,6 +90,7 @@
             <ul>
               <li><a href="#what-agents-can-do">What agents can do</a></li>
               <li><a href="#whats-new-3">New for agents in 3.0</a></li>
+              <li><a href="#whats-new-mcp">New for MCP</a></li>
               <li><a href="#requirements">Requirements</a></li>
               <li><a href="#turn-on">Turn it on</a></li>
               <li><a href="#plugin">Install the plugin</a></li>
@@ -97,6 +98,7 @@
               <li><a href="#verify">Verify the connection</a></li>
               <li><a href="#first-screenshot">Take a first screenshot</a></li>
               <li><a href="#manual-mcp">Manual MCP setup</a></li>
+              <li><a href="#toolsets">Choose your tools</a></li>
               <li><a href="#cli-only">CLI-only setup</a></li>
               <li><a href="#prompts">Prompts to try</a></li>
               <li><a href="#security">Security model</a></li>
@@ -146,6 +148,17 @@
             <li><strong>Interactive only.</strong> Agents can't use Demo Kit, the floating screenshot preview, Pin to screen, or Show keyboard shortcuts, and they can't request Input Monitoring. Finished captions are reviewed and applied in Studio. Agents can't run Find sensitive text or Find name or phrase, so use <code>editor.annotate</code> with known bounds and solid redactions instead.</li>
           </ul>
 
+          <h2 id="whats-new-mcp">New for MCP</h2>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>These improvements to the MCP server ship in the next Agent CLI and plugin release after TinyClips 3.0.0. The setup steps below still work for today's release.</p>
+          <ul class="legal-list">
+            <li><strong>Choose your tools.</strong> List only the tools your agent needs with <code>--toolsets capture,library</code>. The default is still every tool, so existing setups don't change. <a href="#toolsets">Toolsets</a>.</li>
+            <li><strong>Read-only mode.</strong> List only the tools that don't change anything. <a href="#read-only">Read-only mode</a>.</li>
+            <li><strong>Pair from the agent.</strong> An MCP agent can ask for just the scopes it needs, and you approve in Tiny Clips. <a href="#pair">Pairing</a>.</li>
+            <li><strong>Skills and prompts.</strong> Clients that support MCP Skills get the five workflow Skills from the server. Clients that support MCP prompts show <code>setup</code>, <code>screenshot</code>, <code>record-demo</code>, <code>find-capture</code>, and <code>polish-studio-project</code>. <a href="#mcp-prompts">Prompts</a>.</li>
+            <li><strong>Progress and cancelling.</strong> When a client asks for progress, long media commands report it every 10 seconds, and a Studio export runs as a job with progress. Cancelling the call cancels the export, and no file is left. Older apps, and tokens without <code>read</code>, keep the one-request export.</li>
+            <li><strong>Clearer tools.</strong> Every tool has a title and read-only, destructive, and idempotent hints that clients can use to decide when to ask you. The server also reports the Tiny Clips name and icon, and now uses the official MCP C# SDK 2.5.0, with protocol versions through 2026-07-28.</li>
+          </ul>
+
           <h2 id="requirements">Requirements</h2>
           <ul class="legal-list">
             <li>A Tiny Clips release that includes Agent Control, running on the same Mac or Windows PC as your agent</li>
@@ -192,6 +205,8 @@
           </div>
           <h3>Other agents</h3>
           <p>Other Agent Plugins-compatible clients have their own install flow. If your agent doesn't support plugins, use the <a href="#manual-mcp">manual MCP setup</a>.</p>
+          <h3>Give it fewer tools</h3>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>The plugin lists every Tiny Clips tool. To trim the list, set <code>TINYCLIPS_MCP_TOOLSETS</code> (for example <code>capture,library</code>) or <code>TINYCLIPS_MCP_READ_ONLY=on</code> in the environment your client launches MCP servers with, if it passes your environment through. Otherwise, use the <a href="#manual-mcp">manual MCP setup</a> with <code>--toolsets</code>. See <a href="#toolsets">Choose your tools</a>. The plugin installs the workflow Skills as files, so it turns off serving them over MCP.</p>
 
           <h2 id="pair">Pair your agent</h2>
           <figure class="doc-figure">
@@ -213,6 +228,8 @@
             <button class="copy-command-btn" type="button" data-copy-command='dnx TinyClips --yes -- pair --name "My agent"'>Copy</button>
           </div>
           <p class="doc-after-command">Tiny Clips shows the requested permissions as checkboxes. By default the CLI asks for <code>read</code>, <code>capture</code>, <code>record</code>, <code>edit</code>, and <code>export</code>. Uncheck anything you don't want to grant, or check more, then approve. You can change them later in Settings without pairing again.</p>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>An MCP agent can also pair itself. It calls the <code>tinyclips_pair</code> tool with only the scopes it needs, such as <code>read</code> and <code>capture</code>, and you approve or decline in Tiny Clips. The token is saved to the same config as <code>pair</code> and is never returned to the agent.</p>
+          <p>Because <code>tinyclips_pair</code> replaces any saved pairing, your client may ask before it runs. If <code>TINYCLIPS_TOKEN</code> is set, the tool returns <code>invalid_config</code>, and read-only mode hides it. The <code>pair</code> command above keeps working either way.</p>
 
           <h2 id="verify">Verify the connection</h2>
           <p>Check the connection and find a capture target in Terminal or PowerShell:</p>
@@ -250,6 +267,87 @@
             <li>Let your MCP client launch <code>tinyclips mcp</code> rather than leaving it running in a terminal.</li>
           </ul>
           <p>For workflow guidance without the plugin, copy the folders you want from <a href="https://github.com/jamesmontemagno/tiny-clips/tree/main/skills" target="_blank" rel="noopener noreferrer">the <code>skills</code> folder</a> into the directory your agent supports, such as a repository's <code>.github/skills/</code> or <code>~/.claude/skills/</code> for Claude Code. Skills supply guidance only. They don't install the CLI, configure MCP, or approve access.</p>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>Clients that support MCP Skills can get the five workflow Skills straight from the server, so there's nothing to copy. The server offers only the Skills for the toolsets you enable.</p>
+
+          <h2 id="toolsets">Choose your tools</h2>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>By default, <code>tinyclips mcp</code> lists every tool for your platform, and their definitions take roughly 28K tokens of your agent's context. Choose toolsets when the server starts to give your agent a smaller, focused list.</p>
+          <figure class="doc-figure">
+            <svg class="fg" viewBox="0 0 560 196" role="img" aria-labelledby="fig-toolsets">
+              <title id="fig-toolsets">Illustration of a bar chart of tool definition size by toolset choice. All toolsets, the default, lists 92 tools in about 28K tokens. Capture, record, library, and editor lists 33 tools in about 9K tokens. Capture alone lists 14 tools in about 3K tokens.</title>
+              <text class="fg-t-title" x="24" y="30">All toolsets (default)</text><text class="fg-t-muted" x="536" y="30" text-anchor="end">92 tools · about 28K tokens</text>
+              <rect class="fg-sk" x="24" y="40" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="40" width="512" height="16" rx="8" />
+              <text class="fg-t-title" x="24" y="92">capture, record, library, editor</text><text class="fg-t-muted" x="536" y="92" text-anchor="end">33 tools · about 9K tokens</text>
+              <rect class="fg-sk" x="24" y="102" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="102" width="165" height="16" rx="8" />
+              <text class="fg-t-title" x="24" y="154">capture</text><text class="fg-t-muted" x="536" y="154" text-anchor="end">14 tools · about 3K tokens</text>
+              <rect class="fg-sk" x="24" y="164" width="512" height="16" rx="8" /><rect class="fg-primary" x="24" y="164" width="55" height="16" rx="8" />
+            </svg>
+            <figcaption>Illustration of approximate tool definition size, measured for the next Agent release. Counts and sizes vary by platform.</figcaption>
+          </figure>
+          <p>Pass <code>--toolsets</code> a comma-separated list, or <code>all</code>, which is the default, so existing setups don't change:</p>
+          <div class="shortcuts-table-wrap doc-table-wrap" role="region" aria-label="MCP toolsets" tabindex="0">
+            <table>
+              <caption class="visually-hidden">MCP toolsets and the tools each one lists</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Toolset</th>
+                  <th scope="col">Tools</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><code>core</code></th><td>App status and windows, settings, macOS notification permissions, and capture targets. Always on.</td></tr>
+                <tr><th scope="row"><code>capture</code></th><td>Screenshots, OCR, and scrolling captures.</td></tr>
+                <tr><th scope="row"><code>record</code></th><td>Video and GIF recordings: start, pause, restart, stop, discard, and status.</td></tr>
+                <tr><th scope="row"><code>library</code></th><td>Find, preview, reveal, copy, export, and delete saved captures.</td></tr>
+                <tr><th scope="row"><code>editor</code></th><td>Annotate screenshots, trim videos and GIFs, save frames, and manage screenshot editors.</td></tr>
+                <tr><th scope="row"><code>styles</code></th><td>Saved screenshot and Studio styles.</td></tr>
+                <tr><th scope="row"><code>studio</code></th><td>Studio projects: timeline, recording, overlays, audio, captions, highlights, zooms, and exports.</td></tr>
+                <tr><th scope="row"><code>studio-plan</code></th><td>Studio recording plans, takes, and plan templates.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="doc-after-command"><code>tinyclips_status</code> and <code>tinyclips_doctor</code> are always listed, and so is <code>tinyclips_pair</code> unless read-only mode is on. To choose toolsets, add an argument after <code>"mcp"</code>:</p>
+          <div class="doc-code-block">
+            <div class="doc-code-head">
+              <span id="mcp-toolsets-args-label">Toolsets as an argument</span>
+              <button class="copy-command-btn" type="button" aria-label="Copy the toolsets argument example" data-copy-target="mcp-config-toolsets">Copy</button>
+            </div>
+            <pre class="doc-code" id="mcp-config-toolsets" tabindex="0" role="region" aria-labelledby="mcp-toolsets-args-label"><code>{
+  "mcpServers": {
+    "tinyclips": {
+      "command": "dotnet",
+      "args": [
+        "dnx", "TinyClips", "--verbosity", "quiet", "--yes", "--",
+        "mcp", "--toolsets", "capture,library"
+      ]
+    }
+  }
+}</code></pre>
+          </div>
+          <p class="doc-after-command">Or set an environment variable for the server instead:</p>
+          <div class="doc-code-block">
+            <div class="doc-code-head">
+              <span id="mcp-toolsets-env-label">Toolsets as an environment variable</span>
+              <button class="copy-command-btn" type="button" aria-label="Copy the toolsets environment variable example" data-copy-target="mcp-config-toolsets-env">Copy</button>
+            </div>
+            <pre class="doc-code" id="mcp-config-toolsets-env" tabindex="0" role="region" aria-labelledby="mcp-toolsets-env-label"><code>{
+  "mcpServers": {
+    "tinyclips": {
+      "command": "dotnet",
+      "args": ["dnx", "TinyClips", "--verbosity", "quiet", "--yes", "--", "mcp"],
+      "env": { "TINYCLIPS_MCP_TOOLSETS": "capture,library" }
+    }
+  }
+}</code></pre>
+          </div>
+          <ul class="legal-list">
+            <li>The choice is fixed for each server process. Restart or reload your agent's MCP connection to change it.</li>
+            <li>A tool that isn't listed returns the same protocol error as an unknown tool. The server's instructions name the toolsets that aren't enabled, so your agent can ask you to add one.</li>
+            <li>An unversioned <code>dnx TinyClips</code> can reuse an older cached CLI and omit newer commands. To be sure your agent runs the new release, replace <code>TinyClips</code> in <code>args</code> with <code>TinyClips@&lt;version&gt;</code> for the release you want.</li>
+          </ul>
+
+          <h3 id="read-only">Read-only mode</h3>
+          <p>Add <code>"--read-only"</code> after <code>"mcp"</code>, or set <code>TINYCLIPS_MCP_READ_ONLY</code> to <code>on</code>, to list only tools that don't change Tiny Clips or your files: the <code>read</code> commands and <code>library.preview</code>. Read-only mode also hides <code>tinyclips_pair</code> and the prompts that change things.</p>
+          <p class="doc-note"><strong>Toolsets and read-only mode only filter what your agent sees.</strong> They don't grant or remove access. The permissions you chose when pairing still decide what the app allows, so to enforce read-only access, grant only <code>read</code>.</p>
 
           <h2 id="cli-only">CLI-only setup</h2>
           <p>For scripts and terminal use, you can install the standalone CLI:</p>
@@ -304,6 +402,9 @@
             </figure>
           </div>
           <p>Studio must be enabled for Studio commands. OS permissions still apply, and sensitive commands still ask for approval.</p>
+          <h3 id="mcp-prompts">Built-in MCP prompts</h3>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>The MCP server also offers prompts that start a workflow with its Skill attached: <code>setup</code>, <code>screenshot</code>, <code>record-demo</code>, <code>find-capture</code>, and <code>polish-studio-project</code>. Clients that support MCP prompts usually show them as slash commands.</p>
+          <p>A prompt is listed only when its toolset is enabled. Read-only mode keeps <code>setup</code> and <code>find-capture</code>.</p>
 
           <h2 id="security">Security model</h2>
           <ul class="legal-list">
@@ -331,6 +432,11 @@
             </table>
           </div>
           <p class="doc-after-command">The <code>discard</code> permission covers discarding or restarting a recording and discarding unsaved work.</p>
+          <p><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>Two things to know about the new MCP options:</p>
+          <ul class="legal-list">
+            <li><strong>Filtering isn't access control.</strong> <a href="#toolsets">Toolsets</a> and <a href="#read-only">read-only mode</a> only change what your agent sees. Your granted permissions still decide what the app allows.</li>
+            <li><strong>An agent can ask to pair, but you decide.</strong> It names the scopes it wants, and you approve or decline in Tiny Clips, where you can grant fewer. The token is saved for later calls and never returned to the agent.</li>
+          </ul>
           <p>Tiny Clips hands captures to the agent you connect, and that agent's own terms cover what happens next.</p>
 
           <h2 id="troubleshooting">Troubleshooting</h2>
@@ -352,6 +458,7 @@
                 <tr><th scope="row"><code>not_supported</code></th><td>Check your app's version and feature settings, and turn on Studio for Studio commands.</td></tr>
                 <tr><th scope="row">MCP connects but calls fail</th><td>Verify the server runs locally under the same account, can find the CLI or SDK, and shares the pairing configuration. Then restart or reload the MCP connection.</td></tr>
                 <tr><th scope="row">Studio edit returns <code>conflict</code></th><td>Read the project again and reconcile changes with its latest <code>modifiedAt</code> and <code>revision</code>. Don't resend the old patch as is.</td></tr>
+                <tr><th scope="row">A tool your agent needs isn't listed</th><td><span class="doc-tag" data-agent-release="next">Coming in the next Agent release</span>The server's instructions name the toolsets that aren't enabled and say when it's read-only. Add the toolset to <code>--toolsets</code> or <code>TINYCLIPS_MCP_TOOLSETS</code>, or remove <code>--read-only</code>, then restart the MCP connection.</td></tr>
               </tbody>
             </table>
           </div>

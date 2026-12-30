@@ -266,12 +266,14 @@
     helper.remove();
   };
 
-  document.querySelectorAll('.copy-command-btn[data-copy-command]').forEach((button) => {
+  document.querySelectorAll('.copy-command-btn:is([data-copy-command], [data-copy-target])').forEach((button) => {
     const original = button.textContent.trim() || 'Copy';
     let timer = 0;
     button.addEventListener('click', async () => {
       try {
-        await copyText(button.dataset.copyCommand || '');
+        // A target button copies the code block it points at, so the sample is only written once.
+        const target = button.dataset.copyTarget && document.getElementById(button.dataset.copyTarget);
+        await copyText(target ? target.textContent : button.dataset.copyCommand || '');
         button.textContent = 'Copied';
         button.classList.add('is-copied');
       } catch {

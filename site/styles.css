@@ -5129,6 +5129,30 @@ tbody td {
   line-height: 1.5;
 }
 
+.doc-code-block {
+  margin: 0.5rem 0 1rem;
+}
+
+.doc-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.doc-code-block .doc-code {
+  margin: 0;
+  border-radius: 0 0 var(--r-sm) var(--r-sm);
+}
+
 .doc-table-wrap {
   margin-top: 0.75rem;
 }
@@ -5584,6 +5608,12 @@ tbody td {
 li > .doc-tag,
 p > .doc-tag:first-child {
   margin: 0 0.4rem 0 0;
+}
+
+td > .doc-tag:first-child {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.4rem;
 }
 
 .handoff-story {

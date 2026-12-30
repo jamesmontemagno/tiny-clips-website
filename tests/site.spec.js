@@ -26,7 +26,7 @@ test.describe('Agent Control setup page', () => {
   test('states it is off by default and that Tiny Clips is not an AI model', async ({ page }) => {
     await page.goto('/agents.html', { waitUntil: 'load' });
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Set up Agent Control');
-    const note = page.locator('.doc-note');
+    const note = page.locator('.doc-note').first();
     await expect(note).toContainText('Agent Control is off by default.');
     await expect(note).toContainText('Tiny Clips provides the tools, not an AI model');
   });
@@ -36,6 +36,7 @@ test.describe('Agent Control setup page', () => {
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([
       'What agents can do',
       'New for agents in 3.0',
+      'New for MCP',
       'Requirements',
       'Turn it on',
       'Install the plugin',
@@ -43,6 +44,7 @@ test.describe('Agent Control setup page', () => {
       'Verify the connection',
       'Take a first screenshot',
       'Manual MCP setup',
+      'Choose your tools',
       'CLI-only setup',
       'Prompts to try',
       'Security model',
@@ -93,6 +95,50 @@ test.describe('Agent Control setup page', () => {
       command: 'dotnet',
       args: ['dnx', 'TinyClips', '--verbosity', 'quiet', '--yes', '--', 'mcp'],
     });
+  });
+
+  test('toolset examples are valid JSON, and their copy buttons copy exactly what is shown', async ({ page }) => {
+    await page.goto('/agents.html', { waitUntil: 'load' });
+    const base = JSON.parse(await page.locator('#mcp-config').textContent()).mcpServers.tinyclips;
+    const byArgument = JSON.parse(await page.locator('#mcp-config-toolsets').textContent()).mcpServers.tinyclips;
+    expect(byArgument.args).toEqual([...base.args, '--toolsets', 'capture,library']);
+    const byEnvironment = JSON.parse(await page.locator('#mcp-config-toolsets-env').textContent()).mcpServers.tinyclips;
+    expect(byEnvironment.args).toEqual(base.args);
+    expect(byEnvironment.env).toEqual({ TINYCLIPS_MCP_TOOLSETS: 'capture,library' });
+
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    for (const id of ['mcp-config-toolsets', 'mcp-config-toolsets-env']) {
+      const button = page.locator(`button[data-copy-target="${id}"]`);
+      await button.click();
+      await expect(button).toHaveText('Copied');
+      const shown = await page.locator(`#${id}`).textContent();
+      // The Windows clipboard returns CRLF line endings.
+      expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n')).toBe(shown);
+    }
+  });
+
+  test('lists every toolset and marks next-release content so it can be flipped', async ({ page }) => {
+    await page.goto('/agents.html', { waitUntil: 'load' });
+    const rows = page.getByRole('table', { name: 'MCP toolsets and the tools each one lists' }).locator('tbody th');
+    await expect(rows).toHaveText(['core', 'capture', 'record', 'library', 'editor', 'styles', 'studio', 'studio-plan']);
+    await expect(page.locator('svg[aria-labelledby="fig-toolsets"]')).toHaveAccessibleName(
+      /92 tools in about 28K tokens.*33 tools in about 9K tokens.*14 tools in about 3K tokens/
+    );
+    const tags = page.locator('[data-agent-release="next"]');
+    expect(await tags.count()).toBeGreaterThan(4);
+    for (const text of await tags.allTextContents()) {
+      expect(text).toContain('Coming in the next Agent release');
+    }
+    for (const id of ['toolsets', 'read-only', 'mcp-prompts', 'whats-new-mcp']) {
+      await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
+    }
+  });
+
+  test('docs home mentions the toolset options on the Agent Control card', async ({ page }) => {
+    await page.goto('/docs.html', { waitUntil: 'load' });
+    const card = page.locator('.docs-feature[href="./agents.html"]');
+    await expect(card).toContainText('Coming in the next Agent release');
+    await expect(card.locator('[data-agent-release="next"]')).toHaveCount(1);
   });
 
   test('uses the feature name consistently and does not mention Pro', async ({ page }) => {
@@ -504,6 +550,11 @@ test.describe('pages', () => {
         await expect(agentCaption).toContainText('Let your own AI agent take screenshots');
         await expect(agentCaption).toContainText('Agent Control is off by default');
         await expect(agentCaption.getByRole('link', { name: 'Set up Agent Control' })).toHaveAttribute('href', './agents.html');
+        await expect(agentCaption).toContainText('Coming in the next Agent release');
+        await expect(agentCaption.getByRole('link', { name: 'See the options' })).toHaveAttribute(
+          'href',
+          './agents.html#toolsets'
+        );
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
         const tabBar = await tabs.boundingBox();
         expect(tabBar.x).toBeGreaterThanOrEqual(0);

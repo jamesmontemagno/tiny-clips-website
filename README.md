@@ -103,6 +103,19 @@ Historical highlights summarize the major-version release family rather than eve
 The release page uses labeled inline SVG product illustrations for layered narration and Magnify, annotation tools, video plans, Studio projects, local captions and permissions, and the editable capture workflow.
 They reuse the documentation's `--mock-*` theme tokens, stay readable on mobile, and are explicitly identified as illustrations rather than app screenshots.
 
+### Next Agent release (MCP toolsets, pairing, prompts)
+
+The MCP improvements from the app repository's `agent/CHANGELOG.md` "Unreleased" section are written ahead of the Agent CLI and plugin release that follows TinyClips 3.0.0. Every place that describes them carries a `data-agent-release="next"` marker and the label "Coming in the next Agent release": the `#whats-new-mcp`, `#toolsets` (with `#read-only`), and `#mcp-prompts` sections of `site/agents.html`, plus short notes in its plugin, pairing, security, and troubleshooting sections, the homepage Agent Control caption, and the `docs.html` Agent Control card. The existing 3.0 setup steps are unchanged, so the labelled copy is safe to merge before the release.
+
+When the release ships:
+
+- Run `rg 'data-agent-release'` in `site/`. Remove each marker and its "Coming in the next Agent release" label, and reword the sentences that call the content upcoming (the `#whats-new-mcp` intro, the "measured for the next Agent release" chart caption, and the "next Agent release" notes in the homepage and docs card).
+- Add the shipped version to the Manual MCP setup pin note in `#toolsets`, and check the tool counts and token sizes in the chart against that release.
+- Update the heading and link checks in `tests/site.spec.js` if the sections move, and drop the `[data-agent-release]` assertions.
+- Refresh `lastmod` in `site/sitemap.xml` for the pages you touched.
+
+`whatsnew.html` is not updated for this: it tracks app releases, and this Agent release has no version or date yet. Add an entry once it ships.
+
 ### Tiny Clips 3.0
 
 This change is written to merge together with the 3.0 release, so the copy says 3.0 is available now ("Available now" in `site/whatsnew.html`, "New in 3.0" tags elsewhere) and names no release date. Do not merge it before 3.0 is live in the stores. The homepage `#handoffs` section, the `#v3-0` entry in `site/whatsnew.html`, the `.doc-tag` pills and page-level notes in the docs, and the 3.0 FAQ entry (with its JSON-LD twin) all carry that wording.
