@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy Policy — Tiny Clips</title>
-    <meta name="description" content="Privacy Policy for Tiny Clips on Windows and macOS. Tiny Clips does not collect any personal information; captures stay on your device." />
+    <meta name="description" content="Privacy Policy for Tiny Clips on Windows and macOS. Captures stay on your device; Tiny Clips sends diagnostic reports to Sentry by default, and you can turn them off in Settings." />
     <meta name="author" content="Refractored LLC" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="color-scheme" content="light dark" />
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinyclips.app/privacy.html" />
     <meta property="og:title" content="Privacy Policy — Tiny Clips" />
-    <meta property="og:description" content="Privacy Policy for Tiny Clips on Windows and macOS. Tiny Clips does not collect any personal information; captures stay on your device." />
+    <meta property="og:description" content="Privacy Policy for Tiny Clips on Windows and macOS. Captures stay on your device; Tiny Clips sends diagnostic reports to Sentry by default, and you can turn them off in Settings." />
     <meta property="og:image" content="https://tinyclips.app/assets/og-image.png" />
 
     <!-- Icons -->
@@ -60,25 +60,58 @@
       <section class="section">
         <div class="container legal-content">
           <h1 class="legal-title">Privacy Policy</h1>
-          <p class="legal-updated">Last updated: August 2026</p>
+          <p class="legal-updated">Last updated: December 2026</p>
 
           <p>
             Tiny Clips for Windows and Tiny Clips for Mac are developed and maintained by Refractored LLC. This Privacy Policy describes our practices regarding information when you use Tiny Clips on either platform, whether installed from the Microsoft Store, the Mac App Store, winget, Homebrew, TestFlight, or GitHub Releases.
           </p>
 
-          <h2>No Data Collection</h2>
+          <h2>Summary</h2>
           <p>
-            Tiny Clips does <strong>not</strong> collect, store, transmit, or share any personal information or
-            personally identifiable information (PII) of any kind. The app operates entirely on your device and does not
-            send any data to external servers.
+            Tiny Clips has no account and does not collect your name, email address, or contact information. Your
+            captures stay on your device unless you choose to share them. By default, the app sends the diagnostic reports
+            described below, which you can turn off at any time, and checks for updates as described under Third-Party
+            Services.
+          </p>
+
+          <h2>Diagnostic Reports</h2>
+          <p>
+            Tiny Clips sends diagnostic reports to
+            <a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">Sentry</a>, a crash and error
+            reporting service, by default on both Windows and macOS. We use these reports to fix crashes and failed
+            recordings and Studio exports, and to measure how long Tiny Clips takes to start on a sample of launches.
+          </p>
+          <p>Diagnostic reports contain:</p>
+          <ul class="legal-list">
+            <li>Error types and error codes</li>
+            <li>Stack traces</li>
+            <li>The stage at which a recording or Studio export failed</li>
+            <li>The Tiny Clips version and operating system version</li>
+            <li>For sampled launches, how long the app took to become ready to use</li>
+          </ul>
+          <p>Diagnostic reports do not contain:</p>
+          <ul class="legal-list">
+            <li>Screenshots, recordings, GIFs, audio, webcam footage, or any other capture content</li>
+            <li>Full file paths</li>
+            <li>Account or device identifiers</li>
+            <li>Error messages</li>
+          </ul>
+          <p>
+            As with any internet request, Sentry receives your network IP address in order to deliver the report. Sentry
+            is configured not to store that IP address, or a location derived from it, in reports.
+          </p>
+          <p>
+            To turn diagnostic reports off, open Tiny Clips Settings and go to
+            <strong>About → Privacy → Send diagnostic reports</strong> on macOS, or
+            <strong>About → Send diagnostic reports</strong> on Windows. When this setting is off, Tiny Clips stops
+            sending new reports.
           </p>
 
           <h2>What We Don't Collect</h2>
           <ul class="legal-list">
             <li>No name, email address, or contact information</li>
             <li>No location data</li>
-            <li>No usage analytics or telemetry</li>
-            <li>No crash reports sent to third-party services</li>
+            <li>No advertising, tracking, or usage analytics</li>
             <li>No screen content or captured media</li>
             <li>No device identifiers</li>
           </ul>
@@ -116,10 +149,22 @@
             <strong>File a Bug.</strong> The optional File a Bug action opens a pre-filled GitHub issue in your browser.
             Nothing is submitted unless you choose to post it on GitHub.
           </p>
+          <p>
+            <strong>Diagnostic reports.</strong> Sentry receives the diagnostic reports described above under
+            <a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">Sentry's privacy policy</a>.
+          </p>
+
+          <h2>This Website</h2>
+          <p>
+            Diagnostic reporting is part of the Tiny Clips app only. The tinyclips.app website does not use
+            analytics or advertising cookies. It saves your light or dark mode choice in your browser's local storage. The
+            site is hosted on GitHub Pages, and the homepage demo video is embedded from YouTube in privacy-enhanced mode;
+            those services process requests under their own privacy policies.
+          </p>
           <h2>Children's Privacy</h2>
           <p>
-            Tiny Clips does not knowingly collect personal information from children under the age of 13. Because the
-            app collects no data at all, it is safe for users of all ages.
+            Tiny Clips does not knowingly collect personal information from children under the age of 13. The app has no
+            account, and diagnostic reports are limited to the technical details described above.
           </p>
 
           <h2>Changes to This Policy</h2>
@@ -132,6 +177,9 @@
           <p>
             If you have any questions about this Privacy Policy, please reach out via
             <a href="https://github.com/jamesmontemagno/tiny-clips/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+            For more about Refractored LLC and its practices across its apps, see Refractored's
+            <a href="https://www.refractored.com/about" target="_blank" rel="noopener noreferrer">About &amp; Privacy</a> and
+            <a href="https://www.refractored.com/terms" target="_blank" rel="noopener noreferrer">Terms</a>.
           </p>
         </div>
       </section>
