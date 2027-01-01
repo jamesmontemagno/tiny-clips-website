@@ -1089,6 +1089,12 @@ p a,
     center / contain no-repeat;
 }
 
+.hero-web {
+  margin-top: 1rem;
+  color: var(--hero-copy);
+  text-wrap: balance;
+}
+
 .hero-alt-link {
   color: var(--hero-link);
   font-weight: 600;

@@ -660,6 +660,8 @@ test.describe('pages', () => {
       '#download'
     );
     await expect(hero.getByRole('link', { name: 'Windows and Mac downloads' })).toHaveAttribute('href', '#download');
+    const editor = hero.getByRole('link', { name: 'Try the web editor' });
+    await expect(editor).toHaveCount(process.env.TEST_PAGES === '1' ? 1 : 0);
     await expect(page.locator('.showcase-tabs')).toBeHidden();
     await expect(hero.getByRole('tabpanel')).toHaveCount(0);
     await expect(page.getByRole('img', { name: /Illustrative Tiny Clips screenshot editor/ })).toBeVisible();
