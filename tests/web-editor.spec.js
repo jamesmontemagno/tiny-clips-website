@@ -42,6 +42,55 @@ test('the Pages editor loads under /web/ and redacts a local image without uploa
   expect(errors).toEqual([]);
 });
 
+test('a proportional shape stays at Fit and its move and color form a single edit', async ({ page }) => {
+  await page.setViewportSize({ width: 1360, height: 866 });
+  await page.goto('/web/');
+  const button = (name) => page.getByRole('button', { name, exact: true });
+  const drag = async (x, y, dx, dy) => {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + dx, y + dy, { steps: 8 });
+    await page.mouse.up();
+  };
+  const chooser = page.waitForEvent('filechooser');
+  await button('Open image').click();
+  await (await chooser).setFiles('site/assets/app-icon-512.png');
+  await button('Shape').click();
+  await button('Rectangle').click();
+  await button('Yellow').click();
+  await page.getByRole('combobox', { name: 'Stroke width' }).selectOption({ label: '4 px' });
+  await expect(button('Undo')).toBeDisabled();
+  // At Fit the 512 px image spans 768 CSS pixels. A 120 x 60 drag should draw an 80 px square.
+  await drag(383, 314, 120, 60);
+  await button('1 Rectangle, selected').click();
+  await expect(button('Fit')).toBeVisible();
+  await button('More settings').click();
+  await expect(button('Width, 80')).toBeVisible();
+  await expect(button('Height, 80')).toBeVisible();
+  await button('Red').click();
+  // Grab the handle below the outline without waiting for the color preview.
+  await drag(443, 464, 60, 75);
+  await expect(button('X, 200')).toBeVisible();
+  await expect(button('Y, 210')).toBeVisible();
+  await button('Cancel').click();
+
+  await button('More settings').click();
+  await expect(button('Yellow, selected')).toBeVisible();
+  await expect(button('X, 160')).toBeVisible();
+  await button('Red').click();
+  await drag(443, 374, 60, 75);
+  await button('Apply').click();
+  await expect(button('Red, selected')).toBeVisible();
+  await button('More settings').click();
+  await expect(button('Y, 210')).toBeVisible();
+  await button('Cancel').click();
+  await button('Undo').click();
+  await button('More settings').click();
+  await expect(button('Yellow, selected')).toBeVisible();
+  await expect(button('X, 160')).toBeVisible();
+  await expect(button('Y, 160')).toBeVisible();
+});
+
 test.describe('narrow editor', () => {
   test.use({ locale: 'de-DE', viewport: { width: 390, height: 844 } });
 
