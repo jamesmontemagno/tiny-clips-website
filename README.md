@@ -129,8 +129,39 @@ Suggested launch assets (not yet present):
 - A Studio screenshot showing the Plan sidebar with scripts and alternate takes alongside a multi-clip timeline.
 - A short, captioned Studio walkthrough: start from a template, record or import segments, choose a take, reorder clips, and export.
 
+## Web editor preview
+
+`tiny-clips-mac` is the existing [submodule](.gitmodules) for the entire [app repository](https://github.com/jamesmontemagno/tiny-clips), despite its historical name. Its pinned `mobile/web` project is the Shiny WebAssembly photo editor, not the simulated desktop on the homepage. It reads a local image and downloads a flattened copy; there is no upload, backend, draft storage or device OCR.
+
+To build and test the combined site, use Node 22+ and the .NET SDK specified in `tiny-clips-mac/global.json`. Only the `wasm-tools` workload is required; the ordinary marketing site and its checks still need no .NET installation.
+
+```sh
+git submodule update --init --depth 1 -- tiny-clips-mac
+(cd tiny-clips-mac && dotnet workload install wasm-tools)
+npm ci
+npm run build:pages
+npx playwright install chromium
+TEST_PAGES=1 npx playwright test web-editor.spec.js
+npm run serve:pages
+```
+
+Open <http://127.0.0.1:8765/web/>. The directory redirect from `/web` preserves relative script, font and WebAssembly URLs. [The build](build-pages.js) recreates the ignored `_site/` directory from `site/` and places only published browser assets in `_site/web/`, including `_framework/`, `_content/` and the font license. No submodule source or unused sign-in callback is served. Stop the local server before running the Pages test.
+
 ## Deployment
 
-The website is deployed with GitHub Pages from this repository using the workflow in
-`.github/workflows/deploy-pages.yml`. On pushes to `main`, the workflow publishes the `site/` directory to
-https://tinyclips.app (custom domain with HTTPS enforced).
+Only this repository [deploys to GitHub Pages](.github/workflows/deploy-pages.yml) at https://tinyclips.app. Pull requests and manual runs on other branches build and smoke-test `/web/` on loopback with read-only permissions; they never upload a Pages artifact or deploy. Only pushes to `main` and manual runs on `main` can deploy, through `github-pages`.
+
+The editor is **opt-in**. Without the website repository Actions variable `APPROVED_WEB_EDITOR_SHA`, Pages deploys `site/` only. To release the editor:
+
+1. Merge the app change first. In a website branch, fetch the reviewed **merged** app commit and pin it, especially if the app PR was squash-merged:
+
+   ```sh
+   git -C tiny-clips-mac fetch origin main
+   git -C tiny-clips-mac switch --detach <merged-app-sha>
+   git add tiny-clips-mac
+   ```
+
+2. Review the gitlink change in a website PR and check the staged editor. App updates never roll out automatically.
+3. For promotion, set `APPROVED_WEB_EDITOR_SHA` to the full reviewed app SHA in the website repository's **Settings → Secrets and variables → Actions → Variables**. Merge the website change or run the Pages workflow on `main`. A nonempty SHA that differs from the pin stops deployment and leaves the live site unchanged. A match publishes the tested site with the editor at `/web/`.
+
+To roll back, restore the previous gitlink and approved SHA. To remove the editor only, clear the variable and redeploy `main`.

@@ -1,7 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const pages = process.env.TEST_PAGES === '1';
+
 export default defineConfig({
   testDir: './tests',
+  testIgnore: pages ? [] : '**/web-editor.spec.js',
   timeout: 60_000,
   fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
@@ -13,9 +16,9 @@ export default defineConfig({
     ...devices['Desktop Chrome'],
   },
   webServer: {
-    command: 'npm run serve',
+    command: pages ? 'npm run serve:pages' : 'npm run serve',
     url: 'http://127.0.0.1:8765/index.html',
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !pages && !process.env.CI,
     timeout: 30_000,
   },
 });
