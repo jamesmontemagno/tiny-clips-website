@@ -41,3 +41,38 @@ test('the Pages editor loads under /web/ and redacts a local image without uploa
   expect(center).toEqual([0, 0, 0, 255]);
   expect(errors).toEqual([]);
 });
+
+test.describe('narrow editor', () => {
+  test.use({ locale: 'de-DE', viewport: { width: 390, height: 844 } });
+
+  test('the translated color picker keeps focus inside nested sheets and returns to the color stop', async ({
+    page,
+  }) => {
+    await page.goto('/web/');
+    const button = (name) => page.getByRole('button', { name, exact: true });
+    const chooser = page.waitForEvent('filechooser');
+    await button('Bild öffnen').press('Enter');
+    await (await chooser).setFiles('site/assets/app-icon-128.png');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await button('Mehr').press('Enter');
+    await button('Hintergrund').press('Enter');
+    await button('Farbverlauf').press('Enter');
+    const start = page.getByRole('button', { name: /^Anfang, #/, includeHidden: true });
+    await start.press('Enter');
+    const picker = page.getByRole('dialog', { name: 'Eigene Farbe' });
+    await expect(picker).toBeFocused();
+    await start.focus();
+    await expect(picker).toBeFocused();
+    await page.keyboard.press('Tab');
+    const cancel = picker.getByRole('button', { name: 'Abbrechen' });
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(picker.getByRole('button', { name: 'Anwenden' })).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(cancel).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(start).toBeFocused();
+    await button('Abbrechen').press('Enter');
+    await expect(button('Mehr')).toBeFocused();
+  });
+});
