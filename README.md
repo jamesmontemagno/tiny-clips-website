@@ -144,7 +144,7 @@ Suggested launch assets (not yet present):
 
 ## Web editor preview
 
-`tiny-clips-mac` is the existing [submodule](.gitmodules) for the entire [app repository](https://github.com/jamesmontemagno/tiny-clips), despite its historical name. Its pinned `mobile/web` project is the Shiny WebAssembly photo editor, not the simulated desktop on the homepage. Open a local image or paste a screenshot with **Paste image**, ⌘V or Ctrl+V. Download a flattened copy before closing the tab; there is no upload, backend, draft storage or device OCR. The first download request offers a link back to the Mac and Windows install options in a new tab.
+`tiny-clips-mac` is the existing [submodule](.gitmodules) for the entire [app repository](https://github.com/jamesmontemagno/tiny-clips), despite its historical name. Its pinned `mobile/web` project is the Shiny WebAssembly photo editor, not the simulated desktop on the homepage. Open a local image or paste a screenshot with **Paste image**, ⌘V or Ctrl+V. Edits stay in memory unless you confirm **Save draft**. That draft then autosaves to IndexedDB, including the full source and editable layers. Version markers in local storage keep outdated previews out of other tabs. Reopen, rename or delete the draft in **Drafts in this browser**. The [privacy policy](site/privacy.html#web-editor) explains who can access drafts and when they can be lost. **Download** creates a flattened copy, not an editable backup. There is no upload, sync, backend or device OCR. The first download request offers a link back to the Mac and Windows install options in a new tab.
 
 To build and test the combined site, use Node 22+ and the .NET SDK specified in `tiny-clips-mac/global.json`. Only the `wasm-tools` workload is required; the ordinary marketing site and its checks still need no .NET installation.
 
@@ -158,7 +158,7 @@ TEST_PAGES=1 npx playwright test web-editor.spec.js
 npm run serve:pages
 ```
 
-Open <http://127.0.0.1:8765/web/>. The directory redirect from `/web` preserves relative script, font and WebAssembly URLs. [The build](build-pages.js) recreates the ignored `_site/` directory from `site/` and places only published browser assets in `_site/web/`, including `_framework/`, `_content/` and the font license. It also inserts **Try the web editor** and the paste instructions in the homepage hero. The standalone `site/` has no editor link, so clearing approval removes both the link and its destination. No submodule source or unused sign-in callback is served. Stop the local server before running the Pages test.
+Open <http://127.0.0.1:8765/web/>. The directory redirect from `/web` preserves relative script, font and WebAssembly URLs. [The build](build-pages.js) recreates the ignored `_site/` directory from `site/` and places only published browser assets in `_site/web/`, including `_framework/`, `_content/` and the font license. It also inserts **Try the web editor** and explains paste and local autosave in the homepage hero. The standalone `site/` has no editor link, so clearing approval removes both the link and its destination. No submodule source or unused sign-in callback is served. Stop the local server before running the Pages test.
 
 ## Deployment
 

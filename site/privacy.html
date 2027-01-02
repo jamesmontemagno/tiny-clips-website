@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy Policy — Tiny Clips</title>
-    <meta name="description" content="How Tiny Clips handles photos and captures on your device. Learn what mobile crash reports and desktop diagnostics send to Sentry and how to turn them off." />
+    <meta name="description" content="How Tiny Clips handles photos, captures and browser drafts. Learn what mobile and desktop reports send to Sentry and how to turn them off." />
     <meta name="author" content="Refractored LLC" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="color-scheme" content="light dark" />
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinyclips.app/privacy.html" />
     <meta property="og:title" content="Privacy Policy — Tiny Clips" />
-    <meta property="og:description" content="How Tiny Clips handles photos and captures on your device. Learn what mobile crash reports and desktop diagnostics send to Sentry and how to turn them off." />
+    <meta property="og:description" content="How Tiny Clips handles photos, captures and browser drafts. Learn what mobile and desktop reports send to Sentry and how to turn them off." />
     <meta property="og:image" content="https://tinyclips.app/assets/og-image.png" />
 
     <!-- Icons -->
@@ -60,7 +60,7 @@
       <section class="section">
         <div class="container legal-content">
           <h1 class="legal-title">Privacy Policy</h1>
-          <p class="legal-updated">Last updated: January 2027</p>
+          <p class="legal-updated">Last updated: January 2, 2027</p>
 
           <p>
             Refractored LLC develops Tiny Clips. This policy covers the Windows, macOS, iPhone, iPad and Android apps,
@@ -72,6 +72,10 @@
             You don’t need an account. Tiny Clips processes photos and screen captures on your device. It doesn’t
             upload them to Refractored or Sentry. If you save or share a copy through another service, that service
             handles the copy under its own privacy policy.
+          </p>
+          <p>
+            If you <a href="#web-editor">save a draft in the web editor</a>, it stays in your browser profile
+            and keeps the original pixels, even after you crop or redact them.
           </p>
           <p>
             You can turn off <a href="#mobile-reports">mobile crash reports</a> or
@@ -202,12 +206,35 @@
             <a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">Sentry's privacy policy</a>.
           </p>
 
-          <h2>This Website and the Web Editor</h2>
+          <h2 id="web-editor">This Website and the Web Editor</h2>
           <p>
-            The web editor keeps the image and edits in browser memory. It doesn’t upload images or save drafts.
-            It requests clipboard access only when you choose <strong>Paste image</strong>. Download a copy before
-            closing the tab to keep your edit.
+            Opening or pasting an image keeps it and your edits in memory until you choose <strong>Save draft</strong>
+            and confirm. The editor requests clipboard access only when you choose <strong>Paste image</strong>.
+            Tiny Clips doesn’t upload or sync your images, edits or drafts.
           </p>
+          <ul class="legal-list">
+            <li>
+              <strong>Saving is optional for each image.</strong> After the first save, edits to that draft save
+              automatically in this browser on this device (IndexedDB). Anyone using the same browser profile can
+              reopen the draft.
+            </li>
+            <li>
+              <strong>A draft is not a redacted copy.</strong> It keeps the full source image, including cropped or
+              covered pixels, editable layers, added images and backgrounds, the draft name and the last edit time.
+              Before sharing, use solid redaction for sensitive details, check the result and download a flattened image.
+            </li>
+            <li>
+              <strong>Gallery previews</strong> reflect saved edits. Drafts with a replaced source have no preview.
+              Open tabs use random draft IDs and version markers in local storage to hide outdated previews. These
+              markers contain no names, edits or images. If the browser blocks storage, an earlier preview may still
+              show details you just hid.
+            </li>
+            <li>
+              <strong>Delete</strong> a draft from <strong>Drafts in this browser</strong> to remove it and its preview,
+              not your original file or downloads. Clearing site data, ending a private browsing session or the
+              browser freeing up space can erase drafts. A download keeps the finished image, not the editable layers.
+            </li>
+          </ul>
           <p>
             The tinyclips.app website does not use
             analytics or advertising cookies. It saves your light or dark mode choice in your browser's local storage. The

@@ -25,7 +25,7 @@ try {
     home,
     html.replace(
       slot,
-      '<p class="hero-web"><a class="hero-alt-link" href="./web/">Try the web editor</a> to paste and mark up a screenshot without uploading it.</p>'
+      '<p class="hero-web"><a class="hero-alt-link" href="./web/">Try the web editor</a> to paste and mark up a screenshot without uploading it. Saved drafts update automatically in this browser.</p>'
     )
   );
 } finally {
