@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Privacy Policy — Tiny Clips</title>
-    <meta name="description" content="Privacy Policy for Tiny Clips on Windows and macOS. Captures stay on your device; Tiny Clips sends diagnostic reports to Sentry by default, and you can turn them off in Settings." />
+    <meta name="description" content="How Tiny Clips handles photos and captures on your device. Learn what mobile crash reports and desktop diagnostics send to Sentry and how to turn them off." />
     <meta name="author" content="Refractored LLC" />
     <meta name="theme-color" content="#f8fafc" />
     <meta name="color-scheme" content="light dark" />
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tinyclips.app/privacy.html" />
     <meta property="og:title" content="Privacy Policy — Tiny Clips" />
-    <meta property="og:description" content="Privacy Policy for Tiny Clips on Windows and macOS. Captures stay on your device; Tiny Clips sends diagnostic reports to Sentry by default, and you can turn them off in Settings." />
+    <meta property="og:description" content="How Tiny Clips handles photos and captures on your device. Learn what mobile crash reports and desktop diagnostics send to Sentry and how to turn them off." />
     <meta property="og:image" content="https://tinyclips.app/assets/og-image.png" />
 
     <!-- Icons -->
@@ -60,21 +60,73 @@
       <section class="section">
         <div class="container legal-content">
           <h1 class="legal-title">Privacy Policy</h1>
-          <p class="legal-updated">Last updated: December 2026</p>
+          <p class="legal-updated">Last updated: January 2027</p>
 
           <p>
-            Tiny Clips for Windows and Tiny Clips for Mac are developed and maintained by Refractored LLC. This Privacy Policy describes our practices regarding information when you use Tiny Clips on either platform, whether installed from the Microsoft Store, the Mac App Store, winget, Homebrew, TestFlight, or GitHub Releases.
+            Refractored LLC develops Tiny Clips. This policy covers the Windows, macOS, iPhone, iPad and Android apps,
+            including beta builds, and the web editor.
           </p>
 
           <h2>Summary</h2>
           <p>
-            Tiny Clips has no account and does not collect your name, email address, or contact information. Your
-            captures stay on your device unless you choose to share them. By default, the app sends the diagnostic reports
-            described below, which you can turn off at any time, and checks for updates as described under Third-Party
-            Services.
+            You don’t need an account. Tiny Clips processes photos and screen captures on your device. It doesn’t
+            upload them to Refractored or Sentry. If you save or share a copy through another service, that service
+            handles the copy under its own privacy policy.
+          </p>
+          <p>
+            You can turn off <a href="#mobile-reports">mobile crash reports</a> or
+            <a href="#desktop-reports">desktop diagnostic reports</a> in Settings. As with any internet request,
+            Sentry receives your IP address when you send a report. Sentry is configured not to store that address
+            or a location derived from it in reports.
           </p>
 
-          <h2>Diagnostic Reports</h2>
+          <h2 id="mobile-reports">Crash Reports on iPhone, iPad and Android</h2>
+          <p>
+            Tap the settings gear in the library or choose <strong>More → Settings</strong> while editing. Turn off
+            <strong>Send crash reports</strong> to stop new reports immediately. Your choice stays on this device.
+            This does not delete reports already sent.
+          </p>
+          <p>
+            Reporting is on by default in releases configured to use Sentry. The full app sends a report over HTTPS
+            only if an unhandled .NET error ends the app. It includes the error type, stack trace, information to
+            match the affected code to a build, and app and operating system versions. We use it to find and fix
+            crashes. The debug symbols that help us locate the failing line come from our build system, not your device.
+          </p>
+          <p>
+            Reports exclude images, edits, recognized text, error messages, file paths, account and device identifiers,
+            and attachments. The app does not send memory dumps, session recordings, logs or performance traces.
+            The Photos share extension, web editor and builds without reporting configured do not send crash reports.
+          </p>
+
+          <h2>Photos and Drafts on Mobile</h2>
+          <ul class="legal-list">
+            <li>
+              Tiny Clips reads images you pick, paste, take with the camera or share with it. It doesn’t need access
+              to your whole photo library. On iOS, permission to save to Photos is add-only.
+            </li>
+            <li>
+              <strong>Drafts keep the original</strong>, including cropped or covered pixels, and editable layers in
+              private storage excluded from backups. Delete a draft in the library to remove that copy. This doesn’t
+              delete the original in Photos or Files, or any exports.
+            </li>
+            <li>
+              <strong>Quick Edit</strong> saves no draft or thumbnail. Incoming shared images can include metadata
+              and wait in a private inbox until opened or discarded. In the iOS share sheet, only
+              <strong>Continue in Tiny Clips</strong> puts a flattened copy in that inbox.
+            </li>
+            <li>
+              Text recognition runs on-device using Apple Vision or the bundled Google ML Kit model. Tiny Clips
+              doesn’t save recognized text or searches. Use solid redaction for sensitive details and check the
+              result; recognition can miss text, and blur or pixelation can leave it readable.
+            </li>
+            <li>
+              Exports are flattened copies without the original metadata. The app may keep a temporary file to
+              complete a handoff. On Android, shared or copied images older than a day are removed from the cache
+              the next time the app starts or hands off an image.
+            </li>
+          </ul>
+
+          <h2 id="desktop-reports">Diagnostic Reports on Windows and macOS</h2>
           <p>
             Tiny Clips sends diagnostic reports to
             <a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">Sentry</a>, a crash and error
@@ -97,10 +149,6 @@
             <li>Error messages</li>
           </ul>
           <p>
-            As with any internet request, Sentry receives your network IP address in order to deliver the report. Sentry
-            is configured not to store that IP address, or a location derived from it, in reports.
-          </p>
-          <p>
             To turn diagnostic reports off, open Tiny Clips Settings and go to
             <strong>About → Privacy → Send diagnostic reports</strong> on macOS, or
             <strong>About → Send diagnostic reports</strong> on Windows. When this setting is off, Tiny Clips stops
@@ -116,13 +164,13 @@
             <li>No device identifiers</li>
           </ul>
 
-          <h2>Local Storage</h2>
+          <h2>Desktop Storage</h2>
           <p>
             Any captures (screenshots, videos, GIFs) you create with Tiny Clips are saved locally to a folder of your
             choosing on your Windows PC or Mac. Optional capture statistics (daily counts of screenshots, videos, and GIFs shown in Settings → Analytics) are stored only on your device and can be reset at any time. Refractored LLC has no access to these files or statistics.
           </p>
 
-          <h2>Microphone, Camera, and Screen Access</h2>
+          <h2>Desktop Microphone, Camera, and Screen Access</h2>
           <p>
             Tiny Clips records your screen only when you start a capture. Microphone and camera access are requested
             only when you enable those options for a video recording, and the audio and webcam footage are written into
@@ -132,31 +180,36 @@
 
           <h2>Third-Party Services</h2>
           <p>
-            <strong>Updates.</strong> Microsoft Store and Mac App Store installs are updated by those stores under their
-            own privacy policies. Direct-download builds on macOS use
+            <strong>Updates.</strong> Microsoft Store, Apple App Store, TestFlight and Google Play installations
+            receive updates under those services’ privacy policies. Direct-download builds on macOS use
             <a href="https://sparkle-project.org" target="_blank" rel="noopener noreferrer">Sparkle</a> to check for
             updates; that request includes your app version and macOS version but no personally identifiable information.
             Direct builds on Windows check GitHub Releases for a newer version number and nothing more.
           </p>
           <p>
-            <strong>Optional Uploadcare sharing.</strong> If you choose to connect your own
+            <strong>Optional desktop sharing.</strong> If you choose to connect your own
             <a href="https://uploadcare.com" target="_blank" rel="noopener noreferrer">Uploadcare</a> account, clips you
             explicitly upload are sent to your Uploadcare project under Uploadcare's terms and privacy policy. Your API
             keys are stored locally (in the Windows Credential Locker or macOS Keychain) and are never sent to Refractored
             LLC. This feature is off until you configure it.
           </p>
           <p>
-            <strong>File a Bug.</strong> The optional File a Bug action opens a pre-filled GitHub issue in your browser.
+            <strong>File a Bug.</strong> On desktop, this action opens a pre-filled GitHub issue in your browser.
             Nothing is submitted unless you choose to post it on GitHub.
           </p>
           <p>
-            <strong>Diagnostic reports.</strong> Sentry receives the diagnostic reports described above under
+            <strong>Reporting.</strong> Sentry receives the mobile crash and desktop diagnostic reports described above under
             <a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">Sentry's privacy policy</a>.
           </p>
 
-          <h2>This Website</h2>
+          <h2>This Website and the Web Editor</h2>
           <p>
-            Diagnostic reporting is part of the Tiny Clips app only. The tinyclips.app website does not use
+            The web editor keeps the image and edits in browser memory. It doesn’t upload images or save drafts.
+            It requests clipboard access only when you choose <strong>Paste image</strong>. Download a copy before
+            closing the tab to keep your edit.
+          </p>
+          <p>
+            The tinyclips.app website does not use
             analytics or advertising cookies. It saves your light or dark mode choice in your browser's local storage. The
             site is hosted on GitHub Pages, and the homepage demo video is embedded from YouTube in privacy-enhanced mode;
             those services process requests under their own privacy policies.
