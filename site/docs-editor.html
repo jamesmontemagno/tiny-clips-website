@@ -87,6 +87,8 @@
             <ul>
               <li><a href="#open">Open the editor</a></li>
               <li><a href="#annotate">Annotate</a></li>
+              <li><a href="#images">Add an image</a></li>
+              <li><a href="#spotlight">Spotlight</a></li>
               <li><a href="#redact">Redact sensitive content</a></li>
               <li><a href="#sensitive-text">Find sensitive text</a></li>
               <li><a href="#background">Add a background</a></li>
@@ -102,7 +104,8 @@
           <p class="doc-note"><strong>New in Tiny Clips 3.0.</strong> Sections marked <span class="doc-tag">New in 3.0</span> describe features added in 3.0. Read <a href="./whatsnew.html#v3-0">what's new in 3.0</a> for the full list.</p>
 
           <h2 id="open">Open the editor</h2>
-          <p>The editor opens after a screenshot when it's turned on in Settings. To change this on Windows, use <strong>Open editor after capture</strong> in <strong>Settings → Screenshot</strong>. You can also reopen a screenshot from <strong>Recent Captures</strong> or the <a href="./docs-library.html">Clips Library</a>, and open PNG, JPG, and WebP files with Tiny Clips.</p>
+          <p>The editor opens after a screenshot when it's turned on in Settings. To change this on Windows, use <strong>Open editor after capture</strong> in <strong>Settings → Screenshot</strong>. You can also reopen a screenshot from <strong>Recent Captures</strong> or the <a href="./docs-library.html">Clips Library</a>, to open PNG, JPG, and WebP files with Tiny Clips.</p>
+          <p class="os-windows-only"><span class="doc-tag">New in 3.1</span><strong>Close all screenshot editors.</strong> Choose it in the editor's <strong>More</strong> menu, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd>, to close every open screenshot editor, oldest first. An editor with unsaved edits or an unsaved screenshot comes forward and asks with its usual discard prompt, and <strong>Keep editing</strong> stops and leaves it and the rest open. Editors that are saving, busy, or still opening stay open. Agents can list editors with <code>editor.list</code> and close only those with nothing to lose with <code>editor.closeAll</code>. See <a href="./agents.html">Agent Control</a>.</p>
 
           <h2 id="annotate">Annotate</h2>
           <figure class="doc-figure">
@@ -126,6 +129,27 @@
             <li>Undo steps back through every change.</li>
             <li>Zoom from 25% to 400%, and pan around while zoomed in.</li>
           </ul>
+
+          <h2 id="images">Add an image</h2>
+          <p><span class="doc-tag">New in 3.1</span>Open <strong>Image</strong> beside Emoji and choose <strong>Choose Image…</strong> (PNG, JPEG, or WebP), <strong>From Clipboard</strong>, or <strong>Take Screenshot…</strong>. A new region, window, or screen capture goes straight into the draft without saving a separate screenshot or changing your clipboard.</p>
+          <ul class="legal-list">
+            <li><strong>Several images.</strong> Repeat to add more. Each starts selected in the center of the current crop.</li>
+            <li><strong>Move, resize, and rotate.</strong> Drag the image to move it, or a corner to resize it freely. Hold <kbd>Shift</kbd> while resizing to restore the original proportions, even after stretching. Drag the rotation handle with <kbd>Shift</kbd> held to snap to 15° steps.</li>
+            <li><strong>Corners and shadow.</strong> In the inspector, round the corners, or turn on <strong>Drop shadow</strong> and adjust its blur, opacity, and horizontal and vertical offsets.</li>
+            <li><strong>Styles.</strong> For images, a style remembers only the corners and shadow, never the image or its rotation. <strong>Restyle existing markup</strong> applies those settings along with other tools' colors and stroke widths.</li>
+          </ul>
+          <p>Agents can overlay a saved PNG, JPEG, or WebP with <code>editor.annotate</code>. See <a href="./agents.html">Agent Control</a>.</p>
+
+          <h2 id="spotlight">Spotlight</h2>
+          <p><span class="doc-tag">New in 3.1</span>Choose <strong>Spotlight</strong> and drag a rectangle or ellipse around what viewers should look at. The area inside stays unchanged, and the rest of the picture dims. Your original capture is never changed.</p>
+          <ul class="legal-list">
+            <li><strong>Starts as.</strong> A rectangle, black at 60% opacity, with <strong>Include background</strong> on.</li>
+            <li><strong>Adjust it.</strong> Select the Spotlight and use the inspector to change the <strong>Shape</strong> (rectangle or ellipse), <strong>Tint</strong>, <strong>Opacity</strong> (0 to 100%), and <strong>Include background</strong>. Move or resize the opening like any other annotation. Only the opening and its handles can be selected, so the dimmed area doesn't get in the way of your other marks.</li>
+            <li><strong>Include background.</strong> On, everything outside the opening dims, including a background, padding, and shadow. Off, only the screenshot itself dims.</li>
+            <li><strong>One per screenshot.</strong> Choose Spotlight again to edit the one you have. Pasting a second one is refused.</li>
+            <li><strong>Above the picture, below your marks.</strong> Arrows, text, and other annotations stay bright on top of the dim.</li>
+          </ul>
+          <p class="doc-note"><strong>Spotlight is not a privacy tool.</strong> It dims the rest of the picture, even at 100% opacity, and doesn't remove it. Use <a href="#redact">Redact</a> to hide sensitive content. Agents can add a Spotlight with <code>editor.annotate</code>. See <a href="./agents.html">Agent Control</a>.</p>
 
           <h2 id="redact">Redact sensitive content</h2>
           <figure class="doc-figure">

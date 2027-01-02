@@ -94,7 +94,7 @@ When a new Tiny Clips release ships, check:
 - `lastmod` dates in `site/sitemap.xml`.
 
 The homepage's Polish and Studio feature lists highlight new 2.4 features and mark 3.0 features as "New in 3.0".
-The release history in `site/whatsnew.html` shows the two newest entries by default: 3.0, then 2.5.0 and 2.5.1 together.
+The release history in `site/whatsnew.html` shows the two newest entries by default: 3.1, then 3.0.
 Keep articles newest first and move older links into **Past releases**. Their fragment links reveal the selected article without JavaScript. Check the app's
 [macOS changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/CHANGELOG.md)
 and [Windows changelog](https://github.com/jamesmontemagno/tiny-clips/blob/main/windows/CHANGELOG.md)
@@ -102,6 +102,19 @@ when updating release details. Keep the availability copy in sync on both pages.
 Historical highlights summarize the major-version release family rather than every patch, and retain platform-specific limitations.
 The release page uses labeled inline SVG product illustrations for layered narration and Magnify, annotation tools, video plans, Studio projects, local captions and permissions, and the editable capture workflow.
 They reuse the documentation's `--mock-*` theme tokens, stay readable on mobile, and are explicitly identified as illustrations rather than app screenshots.
+
+### Tiny Clips & Agent Control 3.1 (MCP toolsets, pairing, prompts)
+
+The MCP improvements from the app repository's `agent/CHANGELOG.md` "Unreleased" section are written as available in Tiny Clips & Agent Control 3.1, with "New in 3.1" tags: the `#whats-new-mcp`, `#toolsets` (with `#read-only`), and `#mcp-prompts` sections of `site/agents.html`, plus short notes in its plugin, pairing, security, and troubleshooting sections, the homepage Agent Control caption, and the `docs.html` Agent Control card. Do not merge before 3.1 is live. The existing setup steps are unchanged.
+
+Before or when merging:
+
+- Confirm the tool counts and token sizes in the `#toolsets` chart against the shipped release (92 is the Windows count, counted with the o200k tokenizer), and confirm the app's Agent Control settings tips (pair from your agent, the `essentials` hint, MCP Skills) shipped in 3.1.
+- Add the shipped version to the unversioned `dnx TinyClips` pin note in `#toolsets` if you want to name it.
+- Refresh `lastmod` in `site/sitemap.xml` for the pages you touched.
+- The `#v3-1` entry in `site/whatsnew.html` and the "New in 3.1" tags in `docs-studio.html` (`#music`), `docs-help.html` (`#language`), `docs-editor.html` (`#open`, `#images`), `docs-capture.html` (`#shortcuts`) and `agents.html` (What agents can do) are written from the app's Unreleased changelogs. Confirm each against the shipped 3.1 changelogs, especially the language list (the changelogs call the translations in progress, so the copy says "preview"). Image annotations were written from the app's in-progress `agents/screenshot-editor-image-annotation` branch, and Spotlight from the plan and shared spec in `agents/spotlight-annotation-planning` (no UI or changelog yet), so re-check their menu labels, defaults and agent details once they merge. For Spotlight, that means the tool name, the inspector labels (Shape, Tint, Opacity, Include background), the black 60% default, the one-per-screenshot and no-overlap-in-time rules, and whether Studio's Spotlight sits under Annotate.
+- The homepage hero's "What's new" link still points at `#v3-0`. Repoint it to `#v3-1` if you want the hero to lead with 3.1.
+- The 3D app icon is in `site/assets/app-icon-128.png`, `-256.png` and `-512.png`, resized from the app repo's `docs/icon.png` (the macOS-grid 3D master, which `shared/app_icons.py` writes). Regenerate them from that file if the icon changes, then run `python site/assets/generate_og_image.py` for the social card. The OG card and favicons use the same files.
 
 ### Tiny Clips 3.0
 
